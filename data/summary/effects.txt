@@ -1,0 +1,17 @@
+# Relative effect of the stealthy arrangement (chi = 0.3, rho_O = 0.2) against its paired fluid in every stage that compared them,
+# and of the stealthy with its hyperuniformity removed above L a (stage T4) against the stealthy; written by scripts/tables/make_effects.py.
+# effect = stealthy / fluid - 1 (no HU: lr / stealthy - 1), in percent; lo and hi: 95 % interval, from the interval of the source.
+# n: arrangements per class (stealthy/fluid when two numbers), runs where marked, or the total of both classes where the source gives only a total.
+# (*) interval built from the two class half-widths in quadrature, without the uncertainty of the denominator.
+# regime | observable | effect | lo | hi | n | source
+dilute | trapped fraction | -7.66 | -9.58 | -5.72 | 100 | lx_series/compare_Lx358.019.txt, trapped_fraction, Lx = 358
+dilute | capture per trap, equal shape | -4.94 | -5.57 | -4.30 | 800 (both classes) | lx_series/trap_capture.txt, model width+shape+surroundings: ratio fluid/stealthy
+dilute | capture per trap, equal depth | -4.86 | -5.79 | -3.92 | 406 (both classes) | t2/barrier_capture_confirm.txt, model width+shape+surroundings+neighbours+barrier: ratio fluid/stealthy
+dilute | capture per visit, equal arrival | -2.23 | -3.68 | -0.75 | 108 (both classes) | t2/arrival_confirm.txt, T2c class ratio M1: ratio fluid/stealthy
+dilute | $D_{\mathrm{eff}}$ | +1.08 | -0.29 | +2.50 | 100 | lx_series/compare_Lx358.019.txt, D_eff, Lx = 358
+dilute | spread of $\Delta x$, $d'=1$ | -0.90 | -6.00 | +4.60 | 12/5 runs | s1/sieve_confirm.txt, S1c, sd ratio stealthy/fluid at d' = 1
+dilute | two-source segregation $I_{35}$ | +0.32 | -1.75 | +2.38 | 30 | x1/mixing.txt, X1a at rho 0.2 over the mean I35 of the fluid
+dense | $T_\infty$, $\Phi=0.03$ | +3.44 | +1.75 | +5.13 | 16 | b1c/confirm.txt, C1 over the mean T_inf of the fluid at Phi = 0.03
+dense | pile share, $\Phi=0.01$ | -44.01 | -48.62 | -39.40 | 112/64 | dense_flow/classes.dat, pile share at feed rate 0.01, intervals in quadrature (*)
+no HU | $T_\infty$, HU removed above $20a$ | -0.67 | -1.82 | +0.47 | 16 | t4/confirm.txt, T4a over the mean T_inf of the stealthy at Phi = 0.03
+no HU | $T_\infty$, HU removed above $5a$ | +0.55 | -0.69 | +1.81 | 16 | t4/confirm.txt, T4b over the mean T_inf of the stealthy at Phi = 0.03

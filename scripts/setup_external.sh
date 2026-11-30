@@ -8,7 +8,7 @@
 # hyperuniform2D  (hyper2D): generator of stealthy hyperuniform patterns, pinned at tag v2.2.0.
 #                 Needs only g++ and cmake.
 # persistence2D   persistent homology of the free space of an arrangement (stage T2), pinned at
-#                 commit dc74dfd. Needs the GUDHI headers (>= 3.10; not packaged in Debian) and the
+#                 commit 40a973b (persistence2D 0.2.0 with the height_exact filtration; the parent dc74dfd lacks it). Needs the GUDHI headers (>= 3.10; not packaged in Debian) and the
 #                 Boost headers (libboost-dev). If GUDHI is not in a standard prefix, point CMake
 #                 to it with GUDHI_DIR=<dir with GUDHIConfig.cmake> or GUDHI_INCLUDE_DIRS=<include
 #                 dir> in the environment. With "all", a failure to configure persistence2D is a

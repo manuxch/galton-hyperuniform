@@ -37,7 +37,7 @@ anything in this repository:
 
 (or `git submodule update --init` in an existing clone). The submodules in `external/` are the
 generators written by the same author and pinned to the versions used for the paper:
-`hyperuniform2D` (tag `v2.2.0`, MIT licence) and `persistence2D` (commit `dc74dfd`).
+`hyperuniform2D` (tag `v2.2.0`, MIT licence) and `persistence2D` (commit `40a973b`, version 0.2.0; the earlier `dc74dfd` has no `height_exact` filtration).
 
 ## Build and test
 

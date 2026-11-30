@@ -1,5 +1,5 @@
 # Event-driven runs (event_galton, git 0922b2a); for these the "their rule" columns repeat the model when e_n = 0.35, e_t = 0.7.
-# Collision diagnostics of the G1 runs (scripts/g1_collisions.py runs/g1_event).
+# Collision diagnostics of the single-particle runs (scripts/g1_collisions.py runs/g1_event).
 # Their collision rule: e_n = 0.35, e_t = 0.7, no rotation.
 # columns: geometry contacts deff xi xi_enc repeat e_eff t_eff dvx2 dvx2_B up up_B down1 down2 same_row up_row lx0 rho1 lxK lx
 L5.4_d0.4  ev_en0.2_et0.7  0.080   3.77   4.30  0.122  0.200  0.700  0.180  0.235  0.531  0.622  0.181  0.762  0.057  0.000   1.28  0.041   1.45   1.83

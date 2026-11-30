@@ -1,4 +1,4 @@
-# G1 transient against Bruno et al. (2003), Fig. 4 inset (L = 5.4 cm, d = 1 cm); scripts/g1_transient.py
+# Transient against Bruno et al. (2003), Fig. 4 inset (L = 5.4 cm, d = 1 cm); scripts/g1_transient.py
 # their points: c_exp 0.300, c_sim 0.325 (d^2/tau^2; caption 293.4 cm^2/s^2 = 0.299)
 # contacts          vy*      c   c_lo   c_hi  c/c_exp    r_y  r_lo  r_hi
   e0.1_mu0.3        0.882  0.366  0.344  0.387     1.22   0.57  0.55  0.60

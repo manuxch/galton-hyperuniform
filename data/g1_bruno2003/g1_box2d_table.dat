@@ -1,4 +1,4 @@
-# G1 against Bruno et al. (2003), Box2D runs of the test document (git 6eda4e9 and 1f0e370), 2000 grains, seed 1729.
+# Box2D runs against Bruno et al. (2003) (git 6eda4e9 and 1f0e370 of the development repository), 2000 grains, seed 1729.
 # scripts/g1_bruno2003_table.py runs/g1_bruno2003. Columns as printed by that script.
 # contacts     geometry        a      R  d_eff            vy*  curve  ratio           lx/L  model  ratio        c trapped
   e0.1_mu0.3   L5.4_d0.4  13.500  0.500  0.080   1.305 ± 0.016  0.849  1.537    2.82 ± 0.23   4.05   0.70    1.562  0.0000

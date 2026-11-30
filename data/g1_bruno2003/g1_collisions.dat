@@ -1,4 +1,4 @@
-# Collision diagnostics of the G1 runs (scripts/g1_collisions.py runs/g1_collisions).
+# Collision diagnostics of the single-particle runs (scripts/g1_collisions.py runs/g1_collisions).
 # Their collision rule: e_n = 0.35, e_t = 0.7, no rotation.
 # columns: geometry contacts deff xi xi_enc repeat e_eff t_eff dvx2 dvx2_B up up_B down1 down2 same_row up_row lx0 rho1 lxK lx
 L5.4_d0.4  e0.5_mu0.3    0.080   3.20   3.29  0.025  0.500  0.781  0.378  0.318  0.659  0.597  0.149  0.569  0.167  0.115   2.77 -0.024   2.85   3.42

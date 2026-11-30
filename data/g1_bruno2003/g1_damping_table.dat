@@ -1,4 +1,4 @@
-# G1 with plate drag (git a52fb8a), 2000 grains, seed 1729; scripts/g1_bruno2003_table.py runs/g1_damping; contacts e<e>_mu<mu>[_g<gamma>]. Columns as printed by that script.
+# Single-particle test with plate drag (git a52fb8a), 2000 grains, seed 1729; scripts/g1_bruno2003_table.py runs/g1_damping; contacts e<e>_mu<mu>[_g<gamma>]. Columns as printed by that script.
 # contacts     geometry        a      R  d_eff            vy*  curve  ratio           lx/L  model  ratio        c trapped
   e0.1_mu0.3_g0.03 L5.4_d1.0   5.400  0.200  0.200   0.844 ± 0.008  0.636  1.327    1.86 ± 0.19   2.32   0.80    0.600  0.0000
   e0.1_mu0.3_g0.1 L5.4_d1.0   5.400  0.200  0.200   0.746 ± 0.007  0.636  1.172    0.84 ± 0.08   2.32   0.36    0.116  0.0000

@@ -1,4 +1,4 @@
-# G1 transient with plate drag (plate_damping = plate_angular_damping = gamma, git a52fb8a), L = 5.4 cm, d = 1 cm; scripts/g1_transient.py runs/g1_damping
+# Transient with plate drag (plate_damping = plate_angular_damping = gamma, git a52fb8a), L = 5.4 cm, d = 1 cm; scripts/g1_transient.py runs/g1_damping
 # their points: c_exp 0.300, c_sim 0.325 (d^2/tau^2; caption 293.4 cm^2/s^2 = 0.299)
 # contacts          vy*      c   c_lo   c_hi  c/c_exp    r_y  r_lo  r_hi
   e0.1_mu0.3_g0.03  0.844  0.600  0.570  0.631     2.00   0.90  0.87  0.94

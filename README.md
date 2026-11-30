@@ -6,8 +6,9 @@ disks falling under gravity through a periodic-x channel of circular obstacles, 
 the tools that generate and analyse obstacle arrangements (stealthy hyperuniform, matched fluid,
 perturbed and perfect lattices, RSA), and the tests of both.
 
-This is the initial import of the build system, simulator, tools and tests. The analysis scripts,
-sweep definitions, data tables and figure scripts of the paper are added in later commits.
+The repository holds the build system, the simulator, the tools and their tests, the scripts of every
+stage of the study (arrangement generation, sweep definitions, analyses) and the tables they produce.
+The figure scripts and the reproduction guide are added in later commits.
 
 ## Requirements
 
@@ -63,6 +64,22 @@ A first run, with the canonical parameter file and the example obstacle arrangem
     ../../bin/hyperGalton2D ../../examples/params.in
 
 Reduced units everywhere: grain diameter d = 1, gravity g = 1, grain mass m = 1.
+
+## Scripts and data
+
+- `scripts/<stage>/`: arrangement generators (`make_arrays.py`), analyses and self-tests of each stage
+  (`pilot`, `lx_series`, `topology`, `t1`, `t2`, `s1`, `x1`, `b1`, `b1c`, `t3` to `t8`, `local`, `hp2`,
+  `hp3`, `r1`); `scripts/sweeps/*.toml`: the sweep definitions, run with `scripts/launch.py` (locally
+  or as SLURM job arrays) and bundled for a cluster with `scripts/bundle.py`.
+- `data/<stage>/`: the tables the analyses produced for the paper (expected results; the scripts
+  write them with the same names, see `scripts/hgpaths.py`).
+- Locations are set in `scripts/hgpaths.py`: `HG_DATA` (default `data/`), `HG_RUNS` (`runs/`, where
+  arrangements and sweep outputs go), `HG_BIN` and `HG_BIN_STATIC` (`bin/`, `bin-static/`), and
+  `HYPER2D`, `P2D` for the external programs (default: those built by `scripts/setup_external.sh`).
+  Sweep files may use `${HG_RUNS}`, `${HG_BIN_STATIC}`, ... in their paths. `python3 scripts/hgpaths.py`
+  prints the resolved locations.
+- The digitised points of Figs. 2-5 of Bruno et al. (Eur. Phys. J. E 11, 131 (2003)) are not
+  distributed; `data/g1_bruno2003/README.md` says how to supply them.
 
 ## Reproducing the paper
 

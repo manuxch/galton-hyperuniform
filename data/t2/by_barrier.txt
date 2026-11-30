@@ -1,4 +1,4 @@
-# capture probability per barrier bin (exploratory, not part of the frozen protocol)
+# capture probability per barrier bin (exploratory, not part of the preregistered tests)
 # p = captures / (N flux) summed over the traps of the bin; 95 % intervals cluster-robust by arrangement
 # adjusted: the class ratio per bin from the full model (width+shape+surroundings+neighbours+barrier) with the
 # class term replaced by class x barrier-bin terms

@@ -93,6 +93,7 @@ if(Python3_Interpreter_FOUND)
     add_test(NAME ${selftest_name}_py
              COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/scripts/${selftest}.py --selftest)
   endforeach()
+  add_test(NAME hgpaths_py COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_hgpaths.py ${PROJECT_SOURCE_DIR})
   add_test(NAME launch_py
            COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_launch.py ${PROJECT_SOURCE_DIR} ${HG_BIN_DIR})
 endif()

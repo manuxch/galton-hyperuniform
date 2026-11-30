@@ -1,0 +1,9 @@
+# program: hyperGalton2D 0.1.0
+# git: b5-frozen-17-g14727a0
+# box2d: 3.2.0 (double)
+# params_sha256: 6ab9d0e0d5f0200d3b89920ad2a06ec3b2463d168ffb6078d1ae2c0191dc9c7b
+# obstacle_sha256_body: aa8d284f016ac4ba82ac8e496568a1c267b6a3c80ad54b0966c746621f66cb94
+# seed: 1729
+# n_grains: 40
+# exited: 29
+# trapped: 11

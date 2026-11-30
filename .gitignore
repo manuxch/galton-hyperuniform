@@ -1,0 +1,22 @@
+# Build trees and executables (CMake writes the executables to bin/)
+/build*/
+/bin*/
+CMakeCache.txt
+CMakeFiles/
+compile_commands.json
+
+# External generators: the submodules are tracked, their build products are not
+/external/*/build/
+/external/*/bin/
+
+# Simulation output, bundles and archived results
+/runs/
+/figures/
+
+# Python and editors
+__pycache__/
+*.pyc
+.vscode/
+.idea/
+*~
+*.swp

@@ -10,6 +10,7 @@
 #include <chrono>
 #include <cmath>
 #include <exception>
+#include <filesystem>
 #include <format>
 #include <fstream>
 #include <iostream>
@@ -175,7 +176,7 @@ int main(int argc, char** argv) {
         if (!pot_in.empty()) {
             pot = hg::potential_from_text(slurp(pot_in), pot_in);
             if (pot.r_core < 2 * o.R) throw std::runtime_error(pot_in + ": its core is below 2R of the references");
-            fit_note = "potential from " + pot_in + " (sha256 " + hg::sha256_hex(slurp(pot_in)).substr(0, 16) + ")";
+            fit_note = "potential from " + std::filesystem::path(pot_in).filename().string() + " (sha256 " + hg::sha256_hex(slurp(pot_in)).substr(0, 16) + ")";
         } else {
             const double dr = a / bins;
             const double r_cut = dr * std::round(rcut_a * bins);

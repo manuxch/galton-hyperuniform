@@ -9,6 +9,7 @@
 #include <chrono>
 #include <cmath>
 #include <exception>
+#include <filesystem>
 #include <format>
 #include <fstream>
 #include <iostream>
@@ -233,7 +234,7 @@ int main(int argc, char** argv) {
         h += std::format("# notes: trap-separated fluid: Monte Carlo from the start pattern with the potential {} (sha256 {}) plus "
                          "a penalty (kT per pair of V-trap sites closer than r grain diameters, r:kT) {}, {:g} kT less per trap and {:g} kT per passage a trapped grain closes{}{}; {} sweeps, acceptance "
                          "{:.2f}\n",
-                         pot_in, hg::sha256_hex(slurp(pot_in)).substr(0, 16), penalty_text(steps), reward, block,
+                         std::filesystem::path(pot_in).filename().string(), hg::sha256_hex(slurp(pot_in)).substr(0, 16), penalty_text(steps), reward, block,
                          triplet != 0.0 ? std::format(" and {:g} kT per third obstacle next to a trap holder", triplet) : std::string(),
                          narrow != 0.0 ? std::format(" and {:g} kT per pair of obstacles with a free gap in [DG, 1.5 DG)", narrow) : std::string(),
                          sweeps, mc.acceptance());

@@ -1,0 +1,51 @@
+# Stage T1 (order map).
+# Arrangements: scripts/t1/make_arrays.py --rho R --out runs/arrays/t1 --reuse runs/arrays/pilot/rhoR
+# writes runs/arrays/t1/rho<R>/<family>/ in the box of the pilot. Three families per density
+# (stealthy-chi0.3, perturbed-matchv, fluid) are the pilot's own files: their runs are those of
+# scripts/sweeps/pilot.toml (same simulator, same fixed values and seeds), so they are
+# not repeated here. This sweep runs the six new families at both densities: 30 arrangements x 2
+# seeds (n = 2000 trajectories) each, and the lattice (one arrangement) with 60 seeds.
+#   720 runs, 720 000 trajectories; ~370 s per run of 1000 grains: ~74 core-hours.
+# Bundle for the cluster (static binaries: -DHYPERGALTON_STATIC=ON -DHYPERGALTON_NATIVE=OFF -DHG_BIN_DIR=bin-static):
+#   scripts/bundle.py scripts/sweeps/t1.toml runs/bundles
+
+base = "../../examples/params.in"
+output = "${HG_RUNS}/t1"
+binary = "${HG_BIN_STATIC}/hyperGalton2D"
+galton_stats = "${HG_BIN_STATIC}/galton_stats"
+
+[arrays]
+files = [
+  {glob = "${HG_RUNS}/arrays/t1/rho0.2/lattice/*.obs", seeds_per_array = 60},
+  {glob = "${HG_RUNS}/arrays/t1/rho0.2/perturbed-matchw/*.obs", label = "matchw"},
+  {glob = "${HG_RUNS}/arrays/t1/rho0.2/perturbed-matchs/*.obs", label = "matchs"},
+  {glob = "${HG_RUNS}/arrays/t1/rho0.2/stealthy-chi0.1/*.obs", label = "chi0.1"},
+  {glob = "${HG_RUNS}/arrays/t1/rho0.2/stealthy-chi0.45/*.obs", label = "chi0.45"},
+  {glob = "${HG_RUNS}/arrays/t1/rho0.2/rsa/*.obs"},
+  {glob = "${HG_RUNS}/arrays/t1/rho0.1/lattice/*.obs", seeds_per_array = 60},
+  {glob = "${HG_RUNS}/arrays/t1/rho0.1/perturbed-matchw/*.obs", label = "matchw"},
+  {glob = "${HG_RUNS}/arrays/t1/rho0.1/perturbed-matchs/*.obs", label = "matchs"},
+  {glob = "${HG_RUNS}/arrays/t1/rho0.1/stealthy-chi0.1/*.obs", label = "chi0.1"},
+  {glob = "${HG_RUNS}/arrays/t1/rho0.1/stealthy-chi0.45/*.obs", label = "chi0.45"},
+  {glob = "${HG_RUNS}/arrays/t1/rho0.1/rsa/*.obs"},
+]
+seeds_per_array = 2
+seed_base = 1
+
+[fixed]
+n_grains = 1000
+max_time = 2000
+sample_depths = [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70]
+trajectory_format = "columnar"
+
+[slurm]
+template = "../slurm/submit.tpl"
+partition = "general"
+time = "04:00:00"
+mem_per_cpu = "512M"
+max_array = 1001
+runs_per_task = 4
+max_running = 0
+
+[collect]
+options = ["--bootstrap", "1000"]

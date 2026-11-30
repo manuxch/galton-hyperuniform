@@ -1,0 +1,39 @@
+# T2, second part: the arrival of the grains at the
+# V traps. Stealthy chi = 0.3 against the matched fluid at rho_O = 0.2, Lx/a = 80 (Lx = 177.808), 100
+# arrangements per class (those of the Lx series), 4 seeds of 1000 grains each, the seeds of the Lx series (the
+# seed depends on the arrangement and its index, not on the sweep): the trajectories are the same as there, and
+# trap_file only observes. 2 x 100 x 4 = 800 runs, 8.0e5 trajectories, ~83 core-hours.
+# Bundle: scripts/bundle.py scripts/sweeps/t2_arrival.toml runs/bundles
+# Result: python3 scripts/launch.py sweep.toml pack --light  (keeps traps.dat, drops trajectories.dat)
+
+base = "../../examples/params.in"
+output = "${HG_RUNS}/t2_arrival"
+binary = "${HG_BIN_STATIC}/hyperGalton2D"
+galton_stats = "${HG_BIN_STATIC}/galton_stats"
+
+[arrays]
+files = [
+  {glob = "${HG_RUNS}/arrays/lx_series/Lx80/rho0.2/stealthy/*_arr*.obs", seeds_per_array = 4},
+  {glob = "${HG_RUNS}/arrays/lx_series/Lx80/rho0.2/fluid/*_arr*.obs", seeds_per_array = 4},
+]
+seed_base = 1
+
+[fixed]
+n_grains = 1000
+max_time = 2000
+sample_depths = [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70]
+trajectory_format = "columnar"
+trap_file = "traps.dat"
+trap_radius = 1.5
+
+[slurm]
+template = "../slurm/submit.tpl"
+partition = "general"
+time = "04:00:00"
+mem_per_cpu = "512M"
+max_array = 1001
+runs_per_task = 4
+max_running = 0
+
+[collect]
+options = ["--bootstrap", "1000"]

@@ -1,0 +1,7 @@
+# Single against double precision of the Box2D positions (tests/test_board.cpp and tests/test_simulation.cpp)
+double: translation invariance: worst deviation 0.000e+00 over 8000 steps, 553 edge contacts
+double: free fall: y = 31.468382400, symplectic Euler 31.468378709, exact 31.468503709
+double: 0 failed checks
+single: translation invariance: worst deviation 4.264e-03 over 8000 steps, 552 edge contacts
+single: free fall: y = 31.468385696, symplectic Euler 31.468378709, exact 31.468503709
+single: 3 failed checks

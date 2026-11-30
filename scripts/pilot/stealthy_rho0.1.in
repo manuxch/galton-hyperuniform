@@ -1,0 +1,35 @@
+# hyper2D 2.2 parameter file: stealthy patterns of the pilot, rho_O = 0.1.
+# Run in an empty output directory (hyper2D writes there):
+#   mkdir -p OUT && (cd OUT && "$HYPER2D" "$REPO/scripts/pilot/stealthy_rho0.1.in")
+#   with REPO the repository root and HYPER2D=$REPO/external/build/hyperuniform2D/hyper2D (scripts/setup_external.sh)
+# 30 realizations (seeds 4000..4029) of 2444 obstacles in the box of the perturbed lattice of the
+# same density (scripts/pilot/make_arrays.py), so that the three pilot classes share Lx, Ly and N.
+# Same mask as the matched-fluid control (data/fluid_control): kappa = 0.618 (chi_point ~ 0.30), a = rho_O^(-1/2) = 3.16.
+
+mode: continuum
+
+# --- Box and obstacles (grain diameter d = 1) ----------------------------------------------
+Lx: 319.420318
+Ly: 76.513605
+rho_O: 0.1
+R: 0.2
+boundary: periodic_x
+
+# --- Mask -------------------------------------------------------------------------------------
+kappa: 0.618
+weight_power: 2
+
+# --- Minimization -----------------------------------------------------------------------------
+minimizer: lbfgs
+residual_tol: 1e-20
+max_iterations: 100000
+
+# --- Run --------------------------------------------------------------------------------------
+seed: 4000
+num_threads: 0
+realizations: 30
+
+# --- Output -----------------------------------------------------------------------------------
+obs_file: auto
+annealing_file: stealthy_rho0.1_min.dat
+sk_file: stealthy_rho0.1_sk.dat

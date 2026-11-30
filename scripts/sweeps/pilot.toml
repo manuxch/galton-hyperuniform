@@ -1,0 +1,40 @@
+# pilot: stealthy chi = 0.3, perturbed lattice and matched fluid at rho_O = 0.2 and
+# 0.1, 30 arrangements each, 2 x 1000 trajectories per arrangement: 360 runs.
+# Arrangements: scripts/pilot/make_arrays.py writes runs/arrays/pilot/rho<rho>/{stealthy,perturbed,fluid}.
+# Bundle for the cluster (static binaries: -DHYPERGALTON_STATIC=ON -DHYPERGALTON_NATIVE=OFF -DHG_BIN_DIR=bin-static):
+#   scripts/bundle.py scripts/sweeps/pilot.toml runs/bundles
+# On the cluster ~460 s per run of 1000 grains (node measured 05/11/2026), 4 runs per array task:
+# 90 tasks of about half an hour, ~50 core-hours in all.
+
+base = "../../examples/params.in"
+output = "${HG_RUNS}/pilot"
+binary = "${HG_BIN_STATIC}/hyperGalton2D"
+galton_stats = "${HG_BIN_STATIC}/galton_stats"
+
+[arrays]
+files = ["${HG_RUNS}/arrays/pilot/rho0.2/stealthy/*.obs",
+         "${HG_RUNS}/arrays/pilot/rho0.2/perturbed/*.obs",
+         "${HG_RUNS}/arrays/pilot/rho0.2/fluid/*.obs",
+         "${HG_RUNS}/arrays/pilot/rho0.1/stealthy/*.obs",
+         "${HG_RUNS}/arrays/pilot/rho0.1/perturbed/*.obs",
+         "${HG_RUNS}/arrays/pilot/rho0.1/fluid/*.obs"]
+seeds_per_array = 2
+seed_base = 1
+
+[fixed]
+n_grains = 1000
+max_time = 2000
+sample_depths = [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70]
+trajectory_format = "columnar"
+
+[slurm]
+template = "../slurm/submit.tpl"
+partition = "general"
+time = "04:00:00"
+mem_per_cpu = "512M"
+max_array = 1001
+runs_per_task = 4
+max_running = 0
+
+[collect]
+options = ["--bootstrap", "1000"]

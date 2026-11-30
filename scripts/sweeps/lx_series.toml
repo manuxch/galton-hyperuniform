@@ -1,0 +1,47 @@
+# Pilot of the Lx series: stealthy chi = 0.3 against the matched fluid at
+# rho_O = 0.2, Lx/a = 20, 40, 80, 160 (a = rho_O^(-1/2); boxes of 19, 37, 74 and 149 lattice columns,
+# Ly and depths of the pilot), M = 100 arrangements per class and width.
+# n per arrangement grows with Lx (1000, 2000, 4000, 8000 trajectories, in runs of 1000 grains),
+# so that the sampling noise stays a fixed fraction of the between-arrangement variance if that
+# variance falls as 1/Lx.
+# 2 x 100 x (1 + 2 + 4 + 8) = 3000 runs, 3.0e6 trajectories, ~180 core-hours on the cluster.
+# For the first half only (M = 50, ~90 core-hours), replace "*_arr*.obs" by "*_arr0[0-4]?.obs";
+# restoring the globs later adds the second half without touching the first.
+# Arrangements: scripts/lx_series/make_arrays.sh (hyper2D with scripts/lx_series/stealthy_Lx*.in, then
+# scripts/pilot/make_arrays.py --classes fluid). Bundle: scripts/bundle.py scripts/sweeps/lx_series.toml runs/bundles
+
+base = "../../examples/params.in"
+output = "${HG_RUNS}/lx_series"
+binary = "${HG_BIN_STATIC}/hyperGalton2D"
+galton_stats = "${HG_BIN_STATIC}/galton_stats"
+
+[arrays]
+files = [
+  {glob = "${HG_RUNS}/arrays/lx_series/Lx20/rho0.2/stealthy/*_arr*.obs", seeds_per_array = 1},
+  {glob = "${HG_RUNS}/arrays/lx_series/Lx20/rho0.2/fluid/*_arr*.obs", seeds_per_array = 1},
+  {glob = "${HG_RUNS}/arrays/lx_series/Lx40/rho0.2/stealthy/*_arr*.obs", seeds_per_array = 2},
+  {glob = "${HG_RUNS}/arrays/lx_series/Lx40/rho0.2/fluid/*_arr*.obs", seeds_per_array = 2},
+  {glob = "${HG_RUNS}/arrays/lx_series/Lx80/rho0.2/stealthy/*_arr*.obs", seeds_per_array = 4},
+  {glob = "${HG_RUNS}/arrays/lx_series/Lx80/rho0.2/fluid/*_arr*.obs", seeds_per_array = 4},
+  {glob = "${HG_RUNS}/arrays/lx_series/Lx160/rho0.2/stealthy/*_arr*.obs", seeds_per_array = 8},
+  {glob = "${HG_RUNS}/arrays/lx_series/Lx160/rho0.2/fluid/*_arr*.obs", seeds_per_array = 8},
+]
+seed_base = 1
+
+[fixed]
+n_grains = 1000
+max_time = 2000
+sample_depths = [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70]
+trajectory_format = "columnar"
+
+[slurm]
+template = "../slurm/submit.tpl"
+partition = "general"
+time = "04:00:00"
+mem_per_cpu = "512M"
+max_array = 1001
+runs_per_task = 4
+max_running = 0
+
+[collect]
+options = ["--bootstrap", "1000"]

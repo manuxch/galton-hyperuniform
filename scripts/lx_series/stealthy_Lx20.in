@@ -1,0 +1,35 @@
+# hyper2D 2.2 parameter file: stealthy patterns of the Lx-series pilot, rho_O = 0.2,
+# Lx/a = 20 with a = rho_O^(-1/2) = 2.2361. Run in an empty output directory (hyper2D writes there):
+#   mkdir -p OUT && (cd OUT && "$HYPER2D" "$REPO/scripts/lx_series/stealthy_Lx20.in")
+#   with REPO the repository root and HYPER2D=$REPO/external/build/hyperuniform2D/hyper2D (scripts/setup_external.sh)
+# 100 realizations (seeds 20000..20099) of 684 obstacles in the box of the triangular lattice of the
+# same density (19 columns x 36 rows of spacing 2.402811; Lx/a = 20.42), as in the pilot, so that
+# scripts/pilot/make_arrays.py accepts the box; Ly is the pilot's. Same mask as the pilot: kappa = 0.618.
+
+mode: continuum
+
+# --- Box and obstacles (grain diameter d = 1) ----------------------------------------------
+Lx: 45.653417
+Ly: 74.912246
+rho_O: 0.2
+R: 0.2
+boundary: periodic_x
+
+# --- Mask -------------------------------------------------------------------------------------
+kappa: 0.618
+weight_power: 2
+
+# --- Minimization -----------------------------------------------------------------------------
+minimizer: lbfgs
+residual_tol: 1e-20
+max_iterations: 100000
+
+# --- Run --------------------------------------------------------------------------------------
+seed: 20000
+num_threads: 0
+realizations: 100
+
+# --- Output -----------------------------------------------------------------------------------
+obs_file: auto
+annealing_file: stealthy_Lx20_min.dat
+sk_file: stealthy_Lx20_sk.dat

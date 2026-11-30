@@ -1,0 +1,120 @@
+# hyperGalton2D parameter file (canonical example). See README.md.
+# Format: "key: value"; '#' starts a comment. An unknown or repeated key, an invalid value or a
+# missing required key stops the program with an error. To validate only:
+#   hyperGalton2D --check params.in
+# Reduced units: grain diameter d = 1, gravity g = 1, grain mass m = 1; time in sqrt(d/g).
+
+# --- Run -------------------------------------------------------------------------------------
+# Obstacle arrangement (format v1, see README.md). A relative path is taken
+# relative to this file.
+obstacle_file: example_obstacles.obs
+# dilute: grains do not interact with each other; dense: they do
+mode: dilute
+n_grains: 1000
+# Recycling (optional): at most n_live grains in the world at once; each one that leaves is replaced
+# at the top by the next until n_grains are done. Unset: all n_grains at once.
+# n_live: 100
+seed: 1729
+# Dilute: residence-time limit of each grain (after its injection); a grain still inside is trapped.
+# Dense: the run ends max_time after the last injection; the grains still inside are trapped.
+max_time: 2000
+
+# --- Geometry --------------------------------------------------------------------------------
+# Obstacle-free zones above and below the obstacle band, in mean spacings a = rho_O^(-1/2)
+# (optional, default 5; at least 5 is advised)
+entry_zone: 5
+exit_zone: 5
+# Point injection (optional): grains start at injection_x + u, u uniform in
+# [-injection_spread, injection_spread] (default 0.5), reduced modulo Lx. Without injection_x the
+# injection x is uniform in [0, Lx).
+# injection_x: 8
+# injection_spread: 0.5
+# One point source per species instead (two-source mixing): one entry per species, needs species_diameter,
+# excludes injection_x; injection_spread applies to every source.
+# species_injection_x: 150 160
+
+# Dense mode: mode: dense, with restitution_grain and friction_grain, n_live (the most grains in the world
+# at once) and feed_rate, in grains per unit time and width: grains enter at the top at rest, at that rate, with no
+# overlap. See README ("Dense mode").
+# feed_rate: 0.01
+# Dense mode, optional early end: once no grain is due and every grain inside has been slower than rest_speed
+# (default 0.001) for rest_window time units (default 0: never)
+# rest_window: 20
+# rest_speed: 0.001
+# Dense mode, optional early end: once all grains are fed and none has left for quiet_window time units (default 0: never)
+# quiet_window: 200
+
+# Species of grain: lists with one entry per species. Diameters in d, masses in units of
+# the reference grain, shares by number. Default: one species, d = 1 and m = 1. The species of grain i
+# follows from its id (src/species.hpp), so the trajectory file needs no extra column: its header
+# repeats the lists. trap_file records one grain size and cannot be used with several species.
+# species_diameter: 1 0.6
+# species_mass: 1 0.36
+# species_fraction: 1 1
+# Contact coefficients per species (one entry per species; each pair of lists together): against obstacles and walls,
+# and against grains (a pair of species takes the mean of the two). Unset: restitution_obstacle / friction_obstacle and
+# restitution_grain / friction_grain. Friction up to 2.
+# species_restitution: 0.5 0.8
+# species_friction: 0.3 0.3
+# species_restitution_grain: 0.5 0.8
+# species_friction_grain: 0.3 0.3
+# Depths below the top of the band, in d, where the lateral displacement is recorded (optional,
+# strictly increasing)
+sample_depths: 2 4 8
+
+# --- Contacts (grain against each partner) ---------------------------------------------------
+# Production values: e = 0.5, mu = 0.3.
+restitution_obstacle: 0.5
+friction_obstacle: 0.3
+# Side walls, walls_x only (optional, both or neither; default: the obstacle values)
+# restitution_wall: 0.5
+# friction_wall: 0.3
+# Grain against grain: required in dense mode, ignored in dilute mode
+# restitution_grain: 0.5
+# friction_grain: 0.3
+# Rolling resistance of the grains (optional, default 0)
+rolling_resistance: 0
+# Drag of the board plates on each grain, as linear and angular damping rates in 1/tau (optional,
+# default 0: no plates): dv/dt = -plate_damping v, domega/dt = -plate_angular_damping omega
+plate_damping: 0
+plate_angular_damping: 0
+
+# --- Solver (Box2D 3.2) ----------------------------------------------------------------------
+time_step: 0.001
+sub_steps: 4
+# Normal speed below which a collision does not bounce. Required: Box2D's default (1) is a large
+# speed in reduced units. Calibrate with `hyperGalton2D --calibrate`.
+restitution_threshold: 0.01
+# Box2D length units per meter (b2SetLengthUnitsPerMeter). Required. It scales the linear slop
+# (0.005 x this value) and with it the speculative contact distance. Box2D's default, 1, tilts the
+# contact normal of oblique impacts and makes the beam-averaged effective restitution 4 % too
+# high; 0.1 keeps it below 0.5 % (hyperGalton2D --calibrate). Smaller values approach float
+# precision at large x: the slop must stay well above Lx * 1.2e-7.
+length_units_per_meter: 0.1
+# Optional, Box2D defaults shown
+restitution_iterations: 2
+restitution_propagation: false
+contact_hertz: 30
+contact_damping_ratio: 10
+contact_speed: 3
+maximum_linear_speed: 400
+continuous: true
+workers: 1
+
+# --- Output ----------------------------------------------------------------------------------
+output_dir: .
+log_file: log.out
+trajectory_file: trajectories.dat
+# text (default) or columnar: compact binary body, float32 values (README, "Trajectory file formats")
+# trajectory_format: columnar
+# Steps between .xy frames for granular_render (0: no frames)
+frame_interval: 0
+# Per-collision record, one row per contact episode (optional, diagnostic; default: none)
+# collision_file: collisions.dat
+# Record of the visits of grains to the V traps of the arrangement (optional, default: none), and the
+# radius of the visit disc around each trap's rest point, in grain diameters (default 1.5)
+# trap_file: traps.dat
+# trap_radius: 1.5
+# Final state of every grain (optional, default: none): species, injection time, exited or trapped, and position and
+# velocity at exit or at the end of the run
+# state_file: state.dat

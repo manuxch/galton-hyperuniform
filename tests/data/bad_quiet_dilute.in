@@ -1,0 +1,12 @@
+obstacle_file: obstacles.obs
+mode: dilute
+n_grains: 10
+quiet_window: 5
+seed: 1
+max_time: 10
+restitution_obstacle: 0.5
+friction_obstacle: 0.3
+time_step: 0.001
+sub_steps: 4
+restitution_threshold: 0.01
+length_units_per_meter: 0.1

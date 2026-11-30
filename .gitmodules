@@ -1,0 +1,6 @@
+[submodule "external/hyperuniform2D"]
+	path = external/hyperuniform2D
+	url = https://github.com/manuxch/hyperuniform2D
+[submodule "external/persistence2D"]
+	path = external/persistence2D
+	url = https://github.com/manuxch/persistence2D

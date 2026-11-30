@@ -6,8 +6,7 @@ CMakeFiles/
 compile_commands.json
 
 # External generators: the submodules are tracked, their build products are not
-/external/*/build/
-/external/*/bin/
+/external/build/
 
 # Simulation output, bundles and archived results
 /runs/

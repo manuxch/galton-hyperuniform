@@ -12,9 +12,10 @@ that the layout can be changed without editing code. Defaults assume the layout 
     HYPER2D     external/build/hyperuniform2D/hyper2D            (environment variable HYPER2D)
     P2D         external/build/persistence2D/persistence2D       (environment variable P2D)
     BRUNO_DATA  <DATA>/g1_bruno2003          digitised data of Bruno et al. (HG_BRUNO_DATA)
+    FIGURES     <repo>/figures               output of scripts/figures/figures.py (HG_FIGURES)
 
 The two external programs are built by scripts/setup_external.sh. Sweep files (scripts/sweeps/*.toml)
-may use ${HG_RUNS}, ${HG_DATA}, ${HG_BIN}, ${HG_BIN_STATIC} and ${HG_ROOT}; scripts/launch.py expands
+may use ${HG_RUNS}, ${HG_DATA}, ${HG_BIN}, ${HG_BIN_STATIC}, ${HG_FIGURES} and ${HG_ROOT}; scripts/launch.py expands
 them with expand() below.
 
     python3 scripts/hgpaths.py      # print the resolved locations
@@ -38,13 +39,14 @@ BIN_STATIC = _path('HG_BIN_STATIC', ROOT / 'bin-static')
 HYPER2D = _path('HYPER2D', ROOT / 'external' / 'build' / 'hyperuniform2D' / 'hyper2D')
 P2D = _path('P2D', ROOT / 'external' / 'build' / 'persistence2D' / 'persistence2D')
 BRUNO_DATA = _path('HG_BRUNO_DATA', DATA / 'g1_bruno2003')
+FIGURES = _path('HG_FIGURES', ROOT / 'figures')
 EXAMPLES = ROOT / 'examples'
 
-_VARIABLES = {'HG_ROOT': ROOT, 'HG_DATA': DATA, 'HG_RUNS': RUNS, 'HG_BIN': BIN, 'HG_BIN_STATIC': BIN_STATIC}
+_VARIABLES = {'HG_ROOT': ROOT, 'HG_DATA': DATA, 'HG_RUNS': RUNS, 'HG_BIN': BIN, 'HG_BIN_STATIC': BIN_STATIC, 'HG_FIGURES': FIGURES}
 
 
 def expand(text):
-    """Replace ${HG_ROOT}, ${HG_DATA}, ${HG_RUNS}, ${HG_BIN} and ${HG_BIN_STATIC} in a string."""
+    """Replace ${HG_ROOT}, ${HG_DATA}, ${HG_RUNS}, ${HG_BIN}, ${HG_BIN_STATIC} and ${HG_FIGURES} in a string."""
     return re.sub(r'\$\{(HG_[A-Z_]+)\}', lambda m: str(_VARIABLES[m.group(1)]) if m.group(1) in _VARIABLES else m.group(0),
                   text)
 
@@ -58,5 +60,5 @@ def require(path, what):
 
 
 if __name__ == '__main__':
-    for name in ('ROOT', 'DATA', 'RUNS', 'BIN', 'BIN_STATIC', 'HYPER2D', 'P2D', 'BRUNO_DATA'):
+    for name in ('ROOT', 'DATA', 'RUNS', 'BIN', 'BIN_STATIC', 'HYPER2D', 'P2D', 'BRUNO_DATA', 'FIGURES'):
         print(f'{name:11s} {globals()[name]}')

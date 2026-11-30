@@ -1,0 +1,74 @@
+# galton-hyperuniform
+
+Code to regenerate the numbers and figures of the paper *Does hyperuniformity matter for a
+granular Galton board?* (Physical Review E). It contains the simulator `hyperGalton2D` (finite-size
+disks falling under gravity through a periodic-x channel of circular obstacles, Box2D 3.2 contacts),
+the tools that generate and analyse obstacle arrangements (stealthy hyperuniform, matched fluid,
+perturbed and perfect lattices, RSA), and the tests of both.
+
+This is the initial import of the build system, simulator, tools and tests. The analysis scripts,
+sweep definitions, data tables and figure scripts of the paper are added in later commits.
+
+## Requirements
+
+Debian testing packages:
+
+    sudo apt install g++ cmake git python3-numpy python3-scipy python3-matplotlib libboost-dev
+
+(C++20 compiler, CMake >= 3.21, Python >= 3.11.) Not packaged in Debian, and not installed by
+anything in this repository:
+
+- **Box2D 3.2.0**, built with double-precision positions. CMake fetches the official tag `v3.2.0`
+  from <https://github.com/erincatto/box2d> and builds it inside the build tree, so the first
+  configure needs network access. To build offline, give CMake a checkout of that tag with
+  `-DFETCHCONTENT_SOURCE_DIR_BOX2D=/path/to/box2d`, or a tree you built yourself with
+  `-DBOX2D_ROOT=/path/to/box2d` (its double-precision build tree is expected in
+  `${BOX2D_ROOT}/build-double`, or give `-DBOX2D_BUILD_DIR`). The configuration refuses a
+  single-precision Box2D build.
+- **GUDHI** headers (>= 3.10), needed only to build `persistence2D` (stage T2); `libboost-dev`
+  provides the Boost headers it also needs. The Python module `gudhi` 3.13.0 (from pip) is needed
+  only for the T2 cross-check and for the `cells` descriptor of the HP2 analysis.
+
+## Get the code
+
+    git clone --recurse-submodules <repository URL>
+    cd galton-hyperuniform
+
+(or `git submodule update --init` in an existing clone). The submodules in `external/` are the
+generators written by the same author and pinned to the versions used for the paper:
+`hyperuniform2D` (tag `v2.2.0`, MIT licence) and `persistence2D` (commit `dc74dfd`).
+
+## Build and test
+
+    cmake -S . -B build
+    cmake --build build -j
+    ctest --test-dir build
+
+The executables (`hyperGalton2D`, `galton_stats`, `array_stats`, `make_fluid`, `make_lattice`,
+`make_rsa`, `separate_traps`, `traj_convert`, `event_galton`) are written to `bin/`.
+`hyperGalton2D --version` must report `Box2D 3.2.0 (double)`. Options: `-DHYPERGALTON_NATIVE=OFF`
+(no `-march=native`), `-DHYPERGALTON_STATIC=ON` (static executables), `-DCMAKE_BUILD_TYPE=Debug`
+(address and undefined-behaviour sanitizers).
+
+The external generators are built separately, under `external/build/`, without installing
+anything:
+
+    scripts/setup_external.sh                # hyper2D, and persistence2D if GUDHI is found
+    scripts/setup_external.sh persistence2D  # only persistence2D (set GUDHI_DIR if needed)
+
+A first run, with the canonical parameter file and the example obstacle arrangement:
+
+    bin/hyperGalton2D --check examples/params.in
+    mkdir -p runs/example && cd runs/example
+    ../../bin/hyperGalton2D ../../examples/params.in
+
+Reduced units everywhere: grain diameter d = 1, gravity g = 1, grain mass m = 1.
+
+## Reproducing the paper
+
+To be written.
+
+## Licence
+
+GPL-3.0 (see `LICENSE`). `src/sha256.cpp` comes from hyperuniform2D 2.2.0 (MIT licence, same
+author).

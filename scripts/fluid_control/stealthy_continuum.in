@@ -1,0 +1,47 @@
+# hyper2D 2.2 parameter file: the eight stealthy patterns (chi_point = 0.3, rho_O = 0.2, 320 x 76.5625 box) from
+# which the matched-fluid potential data/fluid_control/fluid_rho0.2_chi0.3.pot was fitted and against which the
+# control fluids are compared. Same file as hyperuniform2D/examples/continuum.in with seed 2026 and 8 realizations.
+# Run in an empty output directory (scripts/fluid_control/make_arrays.sh does it):
+#   mkdir -p OUT && (cd OUT && "$HYPER2D" "$REPO/scripts/fluid_control/stealthy_continuum.in")
+#
+# 4 900 obstacles in a periodic 320 x 76.5625 box (grain diameters), density 0.2 (mean spacing 2.24 d),
+# radius 0.2, so the free gap between obstacles is about 0.84 d; chi_point = 0.3.
+
+mode: continuum
+
+# --- Box and obstacles (grain diameter d = 1) ----------------------------------------------
+Lx: 320
+Ly: 76.5625
+# Number density of obstacles; N = round(rho_O Lx Ly)
+rho_O: 0.2
+# Obstacle radius; no two centres closer than 2R (hard core)
+R: 0.2
+# Declared in the obstacle file (the pattern is generated on the torus)
+boundary: periodic_x
+
+# --- Mask -------------------------------------------------------------------------------------
+# kappa = K a / 2pi, a = rho_O^(-1/2) = 2.24; chi_point ~ pi kappa^2 / 4 (0.618 -> 0.30, 0.757 -> 0.45, 0.357 -> 0.10)
+kappa: 0.618
+# Mode weights w(k) ~ |k|^(-weight_power): 2 converges several times faster than 0
+weight_power: 2
+
+# --- Minimization -----------------------------------------------------------------------------
+minimizer: lbfgs
+# Stop when the mean S(k) in the mask is below this
+residual_tol: 1e-20
+max_iterations: 100000
+
+# --- Run --------------------------------------------------------------------------------------
+seed: 2026
+# Threads: 0 = automatic (min(4, CPUs available)); best = number of physical cores
+num_threads: 0
+# Number of independent realizations (seeds seed, seed + 1, ...); file names get _arrNNN
+realizations: 8
+
+# --- Output -----------------------------------------------------------------------------------
+# auto: stealthy_rho<rho>_Lx<Lx>_Ly<Ly>_arr<NNN>.obs, plus the .sk companion
+obs_file: auto
+# Minimization log: iteration, objective, largest gradient component
+annealing_file: continuum_min.dat
+# Radially averaged S(k) up to 3K, k in 1/d
+sk_file: continuum_sk.dat

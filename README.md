@@ -7,8 +7,8 @@ the tools that generate and analyse obstacle arrangements (stealthy hyperuniform
 perturbed and perfect lattices, RSA), and the tests of both.
 
 The repository holds the build system, the simulator, the tools and their tests, the scripts of every
-stage of the study (arrangement generation, sweep definitions, analyses) and the tables they produce.
-The figure scripts and the reproduction guide are added in later commits.
+stage of the study (arrangement generation, sweep definitions, analyses), the tables they produce and
+the figure scripts. The reproduction guide is added in a later commit.
 
 ## Requirements
 
@@ -73,8 +73,16 @@ Reduced units everywhere: grain diameter d = 1, gravity g = 1, grain mass m = 1.
   or as SLURM job arrays) and bundled for a cluster with `scripts/bundle.py`.
 - `data/<stage>/`: the tables the analyses produced for the paper (expected results; the scripts
   write them with the same names, see `scripts/hgpaths.py`).
+- Some tables are compiled from the run outputs by `scripts/<stage>/tables.py` (`fluid_control`, `s1`,
+  `b1`, `b1c`, `t3` to `t8`, `hp3`, `dense_flow`; each needs the results of its sweeps under `runs/`),
+  and the summary table of Fig. 7 by `scripts/tables/make_effects.py` from the tables of the stages.
+- Figures: `python3 scripts/figures/figures.py [1 ... 7 S1 S2]` draws the figures of the paper and of
+  the supplement from `data/` alone into `figures/` (`--out DIR` or `HG_FIGURES` to change it; needs
+  numpy, scipy and matplotlib). The sketch of Fig. 1 (`data/figure1/sketch_paths.dat`) comes from
+  `scripts/figures/make_sketch.sh`. Fig. S1 also draws the digitised points of Bruno et al. when they
+  are in `HG_BRUNO_DATA` (below); without them it shows our data alone and prints a notice.
 - Locations are set in `scripts/hgpaths.py`: `HG_DATA` (default `data/`), `HG_RUNS` (`runs/`, where
-  arrangements and sweep outputs go), `HG_BIN` and `HG_BIN_STATIC` (`bin/`, `bin-static/`), and
+  arrangements and sweep outputs go), `HG_BIN` and `HG_BIN_STATIC` (`bin/`, `bin-static/`), `HG_FIGURES`, and
   `HYPER2D`, `P2D` for the external programs (default: those built by `scripts/setup_external.sh`).
   Sweep files may use `${HG_RUNS}`, `${HG_BIN_STATIC}`, ... in their paths. `python3 scripts/hgpaths.py`
   prints the resolved locations.

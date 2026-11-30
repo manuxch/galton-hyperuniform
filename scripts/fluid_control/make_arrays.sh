@@ -11,10 +11,11 @@
 #                   with the potential POT (default: data/fluid_control/fluid_rho0.2_chi0.3.pot, or OUT/fit/fluid.pot
 #                   with FIT=1)
 #   OUT/*/*.stats   array_stats --grain 0.4,0.6,...,2.4 of every pattern
-# The tables data/fluid_control/{summary,gr,sk}.dat are drawn from the .stats files of OUT/stealthy and OUT/fluid.
+# The tables data/fluid_control/{summary,gr,sk}.dat are compiled from the .stats files of OUT/stealthy and OUT/fluid:
+#   scripts/fluid_control/tables.py OUT/stealthy OUT/fluid
 # Needs the executables of the build (bin/) and hyper2D (scripts/setup_external.sh, or HYPER2D=...).
 set -euo pipefail
-if [[ ${1:-} == -h || ${1:-} == --help ]]; then sed -n 2,15p "$0"; exit 2; fi
+if [[ ${1:-} == -h || ${1:-} == --help ]]; then sed -n 2,16p "$0"; exit 2; fi
 
 root=$(cd "$(dirname "$0")/../.." && pwd)
 out=${1:-${HG_RUNS:-$root/runs}/arrays/fluid_control}

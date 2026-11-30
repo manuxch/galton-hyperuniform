@@ -234,6 +234,17 @@ options = ["--bootstrap", "20", "--inner", "10"]
     r = run(bad, 'generate', ok=False)
     expect(r.returncode != 0 and 'set by the launcher' in r.stderr, 'params cannot set a launcher key')
 
+    # ${HG_RUNS} and ${HG_BIN} in a sweep file are expanded from the environment (scripts/hgpaths.py).
+    (tmp / 'rs' / 'arrs').mkdir(parents=True)
+    (tmp / 'rs' / 'arrs' / 'a.obs').write_bytes((root / 'examples/example_obstacles.obs').read_bytes())
+    vsweep = tmp / 'sweep7.toml'
+    vsweep.write_text(text.replace('files = ["arr/*.obs"]', 'files = ["${HG_RUNS}/arrs/*.obs"]')
+                      .replace('output = "out"', 'output = "${HG_RUNS}/vars"')
+                      .replace(f'binary = "{bindir}/hyperGalton2D"', 'binary = "${HG_BIN}/hyperGalton2D"')
+                      .replace(f'galton_stats = "{bindir}/galton_stats"', 'galton_stats = "${HG_BIN}/galton_stats"'))
+    r = run(vsweep, 'generate', env=dict(os.environ, HG_RUNS=str(tmp / 'rs'), HG_BIN=str(bindir)))
+    expect('4 runs' in r.stdout and (tmp / 'rs' / 'vars' / 'runs').is_dir(), 'sweep file variables ${HG_RUNS}, ${HG_BIN} are expanded')
+
     (tmp / 'arr' / 'c.obs').write_bytes((tmp / 'arr' / 'a.obs').read_bytes())
     r = run(sweep, 'generate', ok=False)
     expect(r.returncode != 0 and 'duplicate arrangement' in r.stderr, 'duplicate arrangement rejected')

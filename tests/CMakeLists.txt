@@ -78,30 +78,23 @@ set_tests_properties(trajectory_io PROPERTIES FIXTURES_SETUP columnar_small)
 add_test(NAME cli_galton_stats_columnar COMMAND galton_stats --bootstrap 50 --inner 20 ${COLUMNAR_SMALL})
 set_tests_properties(cli_galton_stats_columnar PROPERTIES FIXTURES_REQUIRED columnar_small
                                                           PASS_REGULAR_EXPRESSION "v_y 4-8 [0-9]")
-# Python tests: each one runs only when the script it exercises is present in scripts/.
+# Python tests: the scripts of scripts/ exercised with synthetic inputs and the small test files.
 find_package(Python3 COMPONENTS Interpreter)
 if(Python3_Interpreter_FOUND)
-  if(EXISTS ${PROJECT_SOURCE_DIR}/scripts/hg_trajectories.py)
-    add_test(NAME hg_trajectories_py
-             COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_hg_trajectories.py
-                     ${CMAKE_CURRENT_SOURCE_DIR}/data/trajectories_small.dat ${COLUMNAR_SMALL})
-    set_tests_properties(hg_trajectories_py PROPERTIES FIXTURES_REQUIRED columnar_small)
-  endif()
-  if(EXISTS ${PROJECT_SOURCE_DIR}/scripts/compare_classes.py)
-    add_test(NAME compare_classes_py
-             COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_compare_classes.py ${PROJECT_SOURCE_DIR})
-  endif()
+  add_test(NAME hg_trajectories_py
+           COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_hg_trajectories.py
+                   ${CMAKE_CURRENT_SOURCE_DIR}/data/trajectories_small.dat ${COLUMNAR_SMALL})
+  set_tests_properties(hg_trajectories_py PROPERTIES FIXTURES_REQUIRED columnar_small)
+  add_test(NAME compare_classes_py
+           COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_compare_classes.py ${PROJECT_SOURCE_DIR})
+  # Self-tests of the analysis scripts (synthetic data; some read the tables of data/).
   foreach(selftest t1/collapse t2/arrival s1/sieve s1/rescale_arrays)
-    if(EXISTS ${PROJECT_SOURCE_DIR}/scripts/${selftest}.py)
-      string(REPLACE "/" "_" selftest_name ${selftest})
-      add_test(NAME ${selftest_name}_py
-               COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/scripts/${selftest}.py --selftest)
-    endif()
+    string(REPLACE "/" "_" selftest_name ${selftest})
+    add_test(NAME ${selftest_name}_py
+             COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/scripts/${selftest}.py --selftest)
   endforeach()
-  if(EXISTS ${PROJECT_SOURCE_DIR}/scripts/launch.py)
-    add_test(NAME launch_py
-             COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_launch.py ${PROJECT_SOURCE_DIR} ${HG_BIN_DIR})
-  endif()
+  add_test(NAME launch_py
+           COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_launch.py ${PROJECT_SOURCE_DIR} ${HG_BIN_DIR})
 endif()
 
 add_executable(test_lattice test_lattice.cpp)

@@ -1,0 +1,44 @@
+# Example sweep for scripts/launch.py. Relative paths are relative to this file.
+#
+#   scripts/launch.py scripts/sweep_example.toml generate      # write and --check the runs
+#   scripts/launch.py scripts/sweep_example.toml submit        # job arrays with sbatch
+#   scripts/launch.py scripts/sweep_example.toml local -j 8    # or run them here
+#   scripts/launch.py scripts/sweep_example.toml status [--list failed]
+#   scripts/launch.py scripts/sweep_example.toml collect       # galton_stats per condition
+#
+# Every key of [fixed] and [sweep] is a key of the parameter file (src/params.in); lists become
+# space-separated values (sample_depths). obstacle_file, seed, output_dir, log_file and
+# trajectory_file are set by the launcher.
+
+base = "../examples/params.in"
+output = "${HG_RUNS}/sweep_example"     # on the cluster: a scratch directory
+binary = "${HG_BIN}/hyperGalton2D"      # copied into OUTPUT/bin at the first generate
+galton_stats = "${HG_BIN}/galton_stats"
+
+[arrays]
+# Glob patterns; every file is one arrangement (duplicates by sha256_body are rejected). An entry
+# may be a table {glob = "...", seeds_per_array = N} that overrides the default below for its files.
+files = ["../examples/example_obstacles.obs"]
+seeds_per_array = 2                     # n realizations of the injection per arrangement (default)
+seed_base = 1
+
+[fixed]
+n_grains = 1000
+sample_depths = [2, 4, 8]
+trajectory_format = "columnar"
+
+[sweep]                                 # Cartesian product
+restitution_obstacle = [0.3, 0.5]
+friction_obstacle = [0.1, 0.3]
+
+[slurm]
+template = "slurm/submit.tpl"
+partition = "general"
+time = "24:00:00"
+mem_per_cpu = "512M"
+max_array = 1001                        # MaxArraySize of the cluster: tasks per job array
+runs_per_task = 1                       # runs done one after another by each array task
+max_running = 0                         # %N throttle of the array (0: none)
+
+[collect]
+options = ["--bootstrap", "1000"]

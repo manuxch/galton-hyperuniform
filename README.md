@@ -25,7 +25,7 @@ anything in this repository:
   `-DBOX2D_ROOT=/path/to/box2d` (its double-precision build tree is expected in
   `${BOX2D_ROOT}/build-double`, or give `-DBOX2D_BUILD_DIR`). The configuration refuses a
   single-precision Box2D build.
-- **GUDHI** headers (>= 3.10), needed only to build `persistence2D` (stage T2); `libboost-dev`
+- **GUDHI** headers (>= 3.10), needed only to build `persistence2D` (trap-depth analysis, stage T2 of the sweeps); `libboost-dev`
   provides the Boost headers it also needs. The Python module `gudhi` 3.13.0 (from pip) is needed
   only for the T2 cross-check and for the `cells` descriptor of the HP2 analysis.
 

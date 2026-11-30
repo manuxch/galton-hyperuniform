@@ -1,4 +1,4 @@
-"""One style for every figure of paper 1 (Physical Review E, revtex two-column): STIXGeneral (Times-like, as revtex; bundled with matplotlib), ticks in,
+"""One style for every figure of the paper (Physical Review E, revtex two-column): STIXGeneral (Times-like, as revtex; bundled with matplotlib), ticks in,
 column widths of PRE, and one colour and marker per family that every figure uses."""
 CM = 1 / 2.54
 ONE = 8.6 * CM       # single column (3.375 in)

@@ -1,0 +1,11 @@
+# T4: 240 runs; arrangements stealthy 16, fluid 16, lr20 16, lr5 16, lr2.5 16
+# preregistered tests
+T4a inconclusive: T_inf(lr20) - T_inf(stealthy), paired, Phi = 0.03, against -H = -0.0145: -0.0058 [-0.0158, +0.0041]
+T4b kept: T_inf(lr5) - T_inf(stealthy), paired, Phi = 0.03, against -H = -0.0145: +0.0048 [-0.0060, +0.0157]
+# descriptive: per Phi, paired lr - stealthy for each cutoff; stealthy - fluid (Welch); share kept; means T T_inf pile
+Phi 0.01: stealthy-fluid +0.0166 [+0.0050, +0.0281] | lr20 -0.0007 [-0.0092, +0.0078] kept 0.96 | lr5 +0.0003 [-0.0085, +0.0090] kept 1.02 | lr2.5 -0.0107 [-0.0171, -0.0043] kept 0.35
+   means: stealthy 0.837 0.903 0.16 | fluid 0.816 0.886 0.30 | lr20 0.838 0.902 0.17 | lr5 0.834 0.903 0.19 | lr2.5 0.818 0.892 0.26
+Phi 0.03: stealthy-fluid +0.0289 [+0.0147, +0.0431] | lr20 -0.0058 [-0.0158, +0.0041] kept 0.80 | lr5 +0.0048 [-0.0060, +0.0157] kept 1.17 | lr2.5 -0.0193 [-0.0314, -0.0072] kept 0.33
+   means: stealthy 0.812 0.869 0.28 | fluid 0.783 0.840 0.41 | lr20 0.809 0.863 0.29 | lr5 0.812 0.873 0.27 | lr2.5 0.789 0.849 0.35
+Phi 0.1: stealthy-fluid +0.0324 [+0.0078, +0.0570] | lr20 +0.0014 [-0.0184, +0.0213] kept 1.04 | lr5 +0.0054 [-0.0255, +0.0363] kept 1.17 | lr2.5 -0.0226 [-0.0494, +0.0043] kept 0.30
+   means: stealthy 0.680 0.672 0.59 | fluid 0.646 0.639 0.65 | lr20 0.681 0.673 0.58 | lr5 0.680 0.677 0.58 | lr2.5 0.656 0.649 0.61

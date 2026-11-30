@@ -1,0 +1,17 @@
+# M4: stealthy (chi = 0.3, rho_O = 0.2) against its paired fluid, every stage that compared them.
+# effect = stealthy / fluid - 1, in percent; lo hi = 95 % interval; columns separated by '|'.
+# regime | observable | effect | lo | hi | n arrangements per class | source
+# Intervals marked (*) are built from the two class half-widths in quadrature, without the denominator's uncertainty.
+diluido | fracción atrapada ($L_x=358$) | -7.65 | -9.58 | -5.72 | 100 | lx_series/data/compare_Lx358.019.txt
+diluido | captura por trampa, igual forma y entorno | -4.94 | -5.57 | -4.31 | 100 | lx_series v1.1 (cociente 1.052 [1.045, 1.059])
+diluido | captura por trampa, igual profundidad | -4.86 | -5.79 | -3.91 | 108 | t2, primera parte (1.0511 [1.0408, 1.0615])
+diluido | captura por visita, igual llegada | -2.25 | -3.66 | -0.79 | 108 | t2, segunda parte, M1 (1.023 [1.008, 1.038])
+diluido | $D_{\rm eff}$ ($L_x=358$) | +1.08 | -0.29 | +2.50 | 100 | lx_series/data/compare_Lx358.019.txt
+diluido | desvío de $\Delta x$, $d'=1$ | -0.90 | -6.00 | +4.60 | 10 | s1/data/sieve_confirm.txt (S1c)
+diluido | segregación de dos fuentes $I_{35}$ | +0.33 | -1.83 | +2.50 | 30 | x1/data/mixing.txt (X1a, I_35 ~ 0.06)
+denso | $T_\infty$, $\Phi=0.03$ | +3.44 | +1.78 | +5.10 | 16 | b1c (C1, +0.029 [0.015, 0.043] sobre 0.843)
+denso | pilas, $\Phi=0.01$ | -44.0 | -48.6 | -39.3 | 112/64 | flujo_denso, cuadro de clases (*)
+denso | segregación de dos fuentes $I_{70}$, $Q=1$ | -3.13 | -20.8 | +15.1 | 12 | x2 (X2d, -0.006 [-0.040, 0.029] sobre 0.192)
+# The stealthy with its hyperuniformity removed above L a (T4), against the stealthy: effect = lr / stealthy - 1.
+sin HU | $T_\infty$, $\Phi=0.03$, sin HU sobre $20\,a$ | -0.67 | -1.82 | +0.47 | 16 | t4/data/confirm.txt (T4a, -0.0058 [-0.0158, 0.0041] sobre 0.869)
+sin HU | $T_\infty$, $\Phi=0.03$, sin HU sobre $5\,a$ | +0.55 | -0.69 | +1.81 | 16 | t4/data/confirm.txt (T4b, +0.0048 [-0.0060, 0.0157] sobre 0.869)

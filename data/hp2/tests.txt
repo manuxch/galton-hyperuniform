@@ -1,0 +1,28 @@
+# HP level 2: 180 arrangements
+# preregistered tests (outcome: pile share at Phi = 0.01)
+H2a wall: differs: -0.0749 -0.0996 -0.0502
+H2a width: differs: -0.0578 -0.0802 -0.0353
+H2a cells: no difference shown: +0.0000 +nan +nan
+H2b M0 gap: reference: -0.0488 -0.0684 -0.0292
+H2b wall: explains the gap: -0.0120 -0.0295 +0.0056
+H2b width: explains the gap: -0.0167 -0.0338 +0.0004
+H2c wall: validated: +0.0018 +0.0160 +0.5597
+H2c width: validated: +0.0022 +0.0157 +0.4873
+# H2c wall: |error| M0 stealthy 0.008 fluid 0.029 perturbed 0.575 | M1 stealthy 0.002 fluid 0.016 perturbed 0.560
+# H2c width: |error| M0 stealthy 0.008 fluid 0.029 perturbed 0.575 | M1 stealthy 0.002 fluid 0.016 perturbed 0.487
+# reported, not tested: the same with T_inf at Phi = 0.03
+T_inf H2b M0 gap: reference: +0.0117 +0.0002 +0.0231
+T_inf H2b wall: explains the gap: +0.0004 -0.0113 +0.0121
+T_inf H2b width: explains the gap: +0.0020 -0.0095 +0.0134
+# descriptive: set class n | block | wall width cells | pile T_inf (means)
+B1 fluid n 12 | 0.165 | 2.317 1.234 0.0000 | 0.322 0.834
+B1 perturbed n 12 | 0.829 | 3.292 1.569 0.0006 | 0.446 0.806
+B1 stealthy n 12 | 0.060 | 2.106 1.117 0.0000 | 0.170 0.874
+B1C fluid n 16 | 0.163 | 2.311 1.231 0.0000 | 0.302 0.840
+B1C stealthy n 16 | 0.065 | 2.109 1.115 0.0000 | 0.163 0.869
+T3 sep n 32 | 0.148 | 2.250 1.172 0.0001 | 0.267 0.845
+T4 lr2.5 n 16 | 0.116 | 2.224 1.186 0.0000 | 0.257 0.849
+T4 lr20 n 16 | 0.064 | 2.104 1.111 0.0000 | 0.169 0.863
+T4 lr5 n 16 | 0.081 | 2.143 1.132 0.0000 | 0.193 0.873
+T5 bhi n 16 | 0.247 | 2.419 1.283 0.0000 | 0.381 0.831
+T5 blo n 16 | 0.063 | 2.184 1.173 0.0000 | 0.209 0.857

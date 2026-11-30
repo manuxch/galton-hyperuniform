@@ -1,0 +1,30 @@
+# HP level 3: 212 arrangements
+# preregistered tests (outcome: pile share at Phi = 0.01)
+H3a s_c: no difference shown: -0.0084 -0.0179 +0.0012
+H3a blockable: differs: -0.0106 -0.0152 -0.0060
+H3a single: differs: -0.0102 -0.0143 -0.0062
+H3b M0 gap: reference: -0.0274 -0.0558 +0.0011
+H3b blockable: does not explain the gap: -0.0206 -0.0493 +0.0081
+H3b single: does not explain the gap: -0.0187 -0.0471 +0.0097
+# reported, not tested: the same with T_inf at Phi = 0.03
+T_inf H3b M0 gap: reference: +0.0081 -0.0042 +0.0203
+T_inf H3b blockable: does not explain the gap: +0.0116 -0.0007 +0.0239
+T_inf H3b single: does not explain the gap: +0.0086 -0.0037 +0.0209
+# descriptive: stealthy - blo and stealthy - fluid (B1C), Welch 95 %
+s_c: stealthy-blo -0.0036 -0.0146 +0.0073 | stealthy-fluid -0.0081 -0.0174 +0.0012
+blockable: stealthy-blo -0.0065 -0.0104 -0.0026 | stealthy-fluid -0.0084 -0.0123 -0.0044
+single: stealthy-blo -0.0091 -0.0120 -0.0062 | stealthy-fluid -0.0099 -0.0131 -0.0067
+# descriptive: set class n | block tri | s_c blockable single | pile T_inf (means)
+B1 fluid n 12 | 0.165 0.093 | 1.6163 0.6027 0.3121 | 0.322 0.834
+B1 perturbed n 12 | 0.829 0.362 | 1.6949 0.6886 0.3700 | 0.446 0.806
+B1 stealthy n 12 | 0.060 0.028 | 1.6237 0.5918 0.3027 | 0.170 0.874
+B1C fluid n 16 | 0.163 0.089 | 1.6235 0.6021 0.3134 | 0.302 0.840
+B1C stealthy n 16 | 0.065 0.026 | 1.6153 0.5937 0.3035 | 0.163 0.869
+T3 sep n 32 | 0.148 0.041 | 1.6217 0.6045 0.3133 | 0.267 0.845
+T4 lr2.5 n 16 | 0.116 0.055 | 1.6305 0.5972 0.3091 | 0.257 0.849
+T4 lr20 n 16 | 0.064 0.027 | 1.6213 0.5939 0.3036 | 0.169 0.863
+T4 lr5 n 16 | 0.081 0.033 | 1.6288 0.5964 0.3064 | 0.193 0.874
+T5 bhi n 16 | 0.247 0.103 | 1.6197 0.6056 0.3151 | 0.381 0.831
+T5 blo n 16 | 0.063 0.074 | 1.6190 0.6002 0.3126 | 0.209 0.857
+T6 thi n 16 | 0.071 0.159 | 1.6231 0.6009 0.3121 | 0.305 0.852
+T6 tlo n 16 | 0.062 0.030 | 1.6237 0.6044 0.3137 | 0.191 0.861

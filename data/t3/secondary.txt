@@ -1,0 +1,10 @@
+# T3, exploratory: secondary V traps (a trapped grain of d' = 1.2 as an obstacle), per primary trap
+# columns: class n_arrangements per_trap sd share_with_one sd
+stealthy 16 0.424 0.027 0.408 0.024
+fluid 16 0.491 0.021 0.452 0.019
+sep 32 0.478 0.028 0.443 0.026
+# Pearson r over the arrangements of the secondary traps per trap with the observable: pooled, per class, fluid + sep
+pile Phi=0.01: all +0.61  stealthy +0.34  fluid -0.04  sep +0.13  fluid+sep +0.15 (p 0.314)
+pile Phi=0.03: all +0.64  stealthy +0.26  fluid +0.26  sep +0.22  fluid+sep +0.29 (p 0.043)
+T_inf Phi=0.03: all -0.35  stealthy +0.14  fluid -0.41  sep +0.06  fluid+sep -0.09 (p 0.562)
+T_inf Phi=0.1: all -0.27  stealthy -0.19  fluid -0.43  sep +0.20  fluid+sep -0.03 (p 0.829)

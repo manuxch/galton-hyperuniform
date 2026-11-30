@@ -1,0 +1,12 @@
+# T5: 192 runs; arrangements stealthy 16, blo 16, fluid 16, bhi 16
+# preregistered tests
+T5a supported: T_inf(blo) - T_inf(bhi) at Phi = 0.03: +0.0266 [+0.0128, +0.0403]
+T5b supported: pile(blo) - pile(bhi) at Phi = 0.01: -0.1715 [-0.1980, -0.1449]
+T5c inconclusive: T_inf(stealthy) - T_inf(blo) at Phi = 0.03, against H = 0.0145: +0.0112 [+0.0000, +0.0225]
+# descriptive: per Phi, blo - bhi, blo - fluid, fluid - bhi, stealthy - blo (T_inf); means T T_inf pile per class
+Phi 0.01: blo-bhi +0.0104 [-0.0014, +0.0223] | blo-fluid +0.0069 [-0.0051, +0.0188] | fluid-bhi +0.0036 [-0.0095, +0.0166] | stealthy-blo +0.0097 [-0.0005, +0.0198]
+   means: stealthy 0.837 0.903 0.16 | blo 0.823 0.893 0.21 | fluid 0.816 0.886 0.30 | bhi 0.812 0.883 0.38
+Phi 0.03: blo-bhi +0.0266 [+0.0128, +0.0403] | blo-fluid +0.0177 [+0.0029, +0.0325] | fluid-bhi +0.0089 [-0.0073, +0.0250] | stealthy-blo +0.0112 [+0.0000, +0.0225]
+   means: stealthy 0.812 0.869 0.28 | blo 0.796 0.857 0.31 | fluid 0.783 0.840 0.41 | bhi 0.777 0.831 0.47
+Phi 0.1: blo-bhi +0.0153 [-0.0084, +0.0391] | blo-fluid +0.0129 [-0.0121, +0.0380] | fluid-bhi +0.0024 [-0.0207, +0.0254] | stealthy-blo +0.0194 [-0.0058, +0.0447]
+   means: stealthy 0.680 0.672 0.59 | blo 0.660 0.652 0.60 | fluid 0.646 0.639 0.65 | bhi 0.645 0.637 0.68

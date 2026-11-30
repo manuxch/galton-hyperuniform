@@ -1,0 +1,10 @@
+# T6 structure at d' = 1.2 (reference units), per class: n, then mean[sd] of block, traps, sec, nn15, narrow, tri, tri_share, S(k a < 1)
+# columns: class n block traps sec nn15 narrow tri tri_share S_low
+stealthy 48 0.0626[0.0106] 0.0252[0.0010] 0.4266[0.0208] 0.0216[0.0096] 0.6313[0.0110] 0.0257[0.0101] 0.0256[0.0100] 0.0000[0.0000]
+tlo 48 0.0616[0.0113] 0.0251[0.0009] 0.4256[0.0213] 0.0246[0.0083] 0.6448[0.0088] 0.0341[0.0091] 0.0338[0.0090] 0.0236[0.0038]
+fluid 48 0.1616[0.0187] 0.0252[0.0010] 0.4857[0.0248] 0.0662[0.0149] 0.6435[0.0091] 0.0861[0.0179] 0.0847[0.0174] 0.0240[0.0031]
+# rms over r < 3 a of the difference of the class-mean g(r): row minus column
+# stealthy tlo fluid
+stealthy 0.0000 0.0188 0.0202
+tlo 0.0188 0.0000 0.0096
+fluid 0.0202 0.0096 0.0000

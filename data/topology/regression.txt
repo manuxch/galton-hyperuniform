@@ -1,0 +1,8 @@
+# R^2 of least-squares fits of each per-arrangement observable, within class and width (mean over the 8 groups)
+# traps: passages, V traps and accessible fraction at d = 1; persistence: h1_death_sd, h1_death_q99, big_holes_density, h0_death_mean, cluster_weighted_size, frac_in_clusters_ge3, h1_density, h1_pers_mean, h1_death_mean
+# columns: observable R2_traps R2_persistence R2_both
+trapped_fraction 0.503 0.282 0.502
+v_y_fit 0.122 0.080 0.137
+t_exit_mean 0.149 0.070 0.151
+D_eff -0.004 -0.008 -0.012
+l_x 0.011 0.012 0.016

@@ -1,0 +1,27 @@
+# T8: 576 runs; arrangements stealthy 96, tlo 96, tnr 96
+# preregistered tests
+T8a gap exists: pile(tnr) - pile(stealthy) at Phi = 0.01, G = 0.023: +0.0206 [+0.0088, +0.0323]
+T8b inconclusive: pile(tlo) - pile(tnr) at Phi = 0.01: +0.0019 [-0.0103, +0.0141]
+T8c gap exists: pile(tnr) - pile(stealthy) at Phi = 0.03, G = 0.023: +0.0136 [+0.0009, +0.0264]
+# descriptive: differences per Phi (Welch); tlo - tnr paired by parent fluid; means T T_inf pile per class
+Phi 0.01 pile: tlo-stealthy +0.0225 [+0.0108, +0.0341] | tnr-stealthy +0.0206 [+0.0088, +0.0323] | tlo-tnr +0.0019 [-0.0103, +0.0141]
+Phi 0.01 T_inf: tlo-stealthy -0.0047 [-0.0082, -0.0012] | tnr-stealthy -0.0065 [-0.0102, -0.0028] | tlo-tnr +0.0018 [-0.0018, +0.0053]
+   tlo - tnr pile, paired by parent fluid (96 pairs): +0.0019 [-0.0112, +0.0150]
+   means: stealthy 0.838 0.905 0.168 | tlo 0.833 0.900 0.190 | tnr 0.828 0.899 0.188
+Phi 0.03 pile: tlo-stealthy +0.0148 [+0.0002, +0.0295] | tnr-stealthy +0.0136 [+0.0009, +0.0264] | tlo-tnr +0.0012 [-0.0130, +0.0154]
+Phi 0.03 T_inf: tlo-stealthy -0.0043 [-0.0103, +0.0016] | tnr-stealthy -0.0078 [-0.0134, -0.0023] | tlo-tnr +0.0035 [-0.0025, +0.0095]
+   tlo - tnr pile, paired by parent fluid (96 pairs): +0.0012 [-0.0137, +0.0161]
+   means: stealthy 0.811 0.867 0.277 | tlo 0.807 0.863 0.292 | tnr 0.801 0.859 0.291
+# manipulation check: structure per class (scripts/t6/structure.py, reference units)
+# T6 structure at d' = 1.2 (reference units), per class: n, then mean[sd] of block, traps, sec, nn15, narrow, tri, tri_share, S(k a < 1)
+# columns: class n block traps sec nn15 narrow tri tri_share S_low
+stealthy 96 0.0628[0.0095] 0.0252[0.0009] 0.4283[0.0212] 0.0208[0.0088] 0.6316[0.0101] 0.0247[0.0090] 0.0246[0.0089] 0.0000[0.0000]
+fluid 96 0.1624[0.0188] 0.0253[0.0009] 0.4871[0.0250] 0.0668[0.0143] 0.6428[0.0101] 0.0868[0.0168] 0.0850[0.0162] 0.0240[0.0035]
+tlo 96 0.0620[0.0107] 0.0251[0.0009] 0.4232[0.0220] 0.0230[0.0088] 0.6453[0.0095] 0.0322[0.0093] 0.0319[0.0093] 0.0229[0.0033]
+tnr 96 0.0625[0.0111] 0.0257[0.0008] 0.4195[0.0197] 0.0231[0.0086] 0.6279[0.0095] 0.0328[0.0098] 0.0324[0.0096] 0.0223[0.0030]
+# rms over r < 3 a of the difference of the class-mean g(r): row minus column
+# stealthy fluid tlo tnr
+stealthy 0.0000 0.0184 0.0176 0.0168
+fluid 0.0184 0.0000 0.0077 0.0108
+tlo 0.0176 0.0077 0.0000 0.0115
+tnr 0.0168 0.0108 0.0115 0.0000

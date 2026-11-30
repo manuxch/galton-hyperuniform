@@ -1,0 +1,10 @@
+# R1 timing probes, 28/11/2026, home machine (12 cores, 4 runs at once plus the repetition of two twins); not part of the tests.
+# columns: run pair wall_s_local outcome | production on this machine (repetition of a twin, same binary)
+stealthy-e0.7mu0.3_rho0.2_Lx319.574_arr11f85677_seed0 e0.7mu0.3 101.3 exited 875 trapped 125 | twin (e0.5mu0.3) 132.2 s, trapped 213
+fluid-e0.5mu0.6_rho0.2_Lx319.574_arr00a20ec4_seed0 e0.5mu0.6 182.6 exited 713 trapped 287 | twin on the cluster 406.3 s, trapped 244
+fluid-d1.2e0.3mu0.3_..._feed_rate0.03_arr11464bd8 (tlo arr042) e0.3mu0.3 116.2 exited 1821 trapped 679 | twin on the cluster 221.9 s, trapped 506
+stealthy-d1.2e0.5mu0.6_..._feed_rate0.01_arr4b8c0d4d (arr045) e0.5mu0.6 172.6 exited 2043 trapped 457 | twin on the cluster 389.9 s, trapped 427
+# Cluster / local ratio of the two repeated twins: 330.9 / 132.2 = 2.5 (dilute), 324.1 / 143.0 = 2.3 (dense). With it the probes
+# sit within -25 % to +25 % of their twins' cluster times: the production estimate (~68 core-hours) holds within about 20 %.
+# Reproducibility: the repeated pilot twin (stealthy arr020 seed 0) and T7 twin (stealthy arr056, Phi = 0.01) are byte-identical to
+# the originals in the bodies of trajectories.dat and state.dat.

@@ -1,0 +1,42 @@
+# R1: robustness of the stealthy-fluid comparisons to the contact model
+# preregistered
+R1 verdict: holds
+R1-D pooled ratio fluid/stealthy over the four pairs: 1.0332 [1.0140, 1.0527] -> holds
+R1-P e0.3mu0.3: pile(stealthy) - pile(fluid) at Phi = 0.01: -0.1140 [-0.1396, -0.0885] -> pass (band [-0.2126, -0.0532])
+R1-P e0.7mu0.3: pile(stealthy) - pile(fluid) at Phi = 0.01: -0.1334 [-0.1593, -0.1074] -> pass (band [-0.2126, -0.0532])
+R1-P e0.5mu0.1: pile(stealthy) - pile(fluid) at Phi = 0.01: -0.1062 [-0.1348, -0.0776] -> pass (band [-0.2126, -0.0532])
+R1-P e0.5mu0.6: pile(stealthy) - pile(fluid) at Phi = 0.01: -0.0960 [-0.1299, -0.0621] -> pass (band [-0.2126, -0.0532])
+# descriptive, dilute (production = pilot runs)
+# pair ratio_fluid_over_stealthy lo hi trapped_stealthy trapped_fluid arrangements
+e0.5mu0.3 1.0304 1.0001 1.0615 0.2294 0.2405 30+30
+e0.3mu0.3 1.0117 0.9862 1.0379 0.3553 0.3602 30+30
+e0.7mu0.3 1.0677 1.0381 1.0982 0.1251 0.1362 30+30
+e0.5mu0.1 1.0360 1.0040 1.0691 0.2189 0.2300 30+30
+e0.5mu0.6 1.0455 1.0148 1.0772 0.2302 0.2440 30+30
+heterogeneity of the ratio over the four pairs: Wald 17.71, 3 df, p = 0.000505
+# descriptive, dense (production = T7 arr030-045)
+# pair Phi pile_s-f T_inf_s-f pile_gap_change_from_production tlo_share
+e0.5mu0.3 0.01 -0.1063 [-0.1403, -0.0723] +0.0152 [+0.0040, +0.0265] production 0.933
+e0.5mu0.3 0.03 -0.1004 [-0.1380, -0.0628] +0.0204 [+0.0075, +0.0333] production 0.920
+e0.3mu0.3 0.01 -0.1140 [-0.1396, -0.0885] +0.0259 [+0.0160, +0.0357] -0.0077 [-0.0398, +0.0244] 0.915
+e0.3mu0.3 0.03 -0.0735 [-0.1033, -0.0437] +0.0227 [+0.0050, +0.0403] +0.0269 [-0.0108, +0.0646] 0.868
+e0.7mu0.3 0.01 -0.1334 [-0.1593, -0.1074] +0.0099 [+0.0019, +0.0180] -0.0271 [-0.0557, +0.0016] 0.878
+e0.7mu0.3 0.03 -0.1380 [-0.1766, -0.0993] +0.0176 [+0.0087, +0.0265] -0.0376 [-0.0728, -0.0024] 0.487
+e0.5mu0.1 0.01 -0.1062 [-0.1348, -0.0776] +0.0101 [+0.0026, +0.0176] +0.0001 [-0.0326, +0.0327] 0.921
+e0.5mu0.1 0.03 -0.1111 [-0.1408, -0.0814] +0.0104 [+0.0012, +0.0195] -0.0107 [-0.0412, +0.0199] 1.041
+e0.5mu0.6 0.01 -0.0960 [-0.1299, -0.0621] +0.0152 [+0.0007, +0.0297] +0.0103 [-0.0326, +0.0532] 0.909
+e0.5mu0.6 0.03 -0.0738 [-0.0991, -0.0485] +0.0437 [+0.0198, +0.0677] +0.0266 [-0.0082, +0.0613] 0.650
+# R1b: share of the between-run variance that is frozen disorder (two seeds per arrangement)
+# class Phi observable share sigma_b2 sigma_w2 arrangements
+stealthy 0.01 pile 0.020 2.68e-05 0.00133 16
+stealthy 0.01 T_inf 0.537 0.000108 9.31e-05 16
+stealthy 0.03 pile 0.250 0.000541 0.00162 16
+stealthy 0.03 T_inf 0.253 7.49e-05 0.000221 16
+fluid 0.01 pile 0.678 0.00231 0.0011 16
+fluid 0.01 T_inf 0.529 0.000195 0.000174 16
+fluid 0.03 pile 0.425 0.00106 0.00143 16
+fluid 0.03 T_inf -0.165 -6.79e-05 0.000479 16
+tlo 0.01 pile 0.062 0.000159 0.0024 16
+tlo 0.01 T_inf -0.109 -1.66e-05 0.000169 16
+tlo 0.03 pile 0.146 0.0004 0.00234 16
+tlo 0.03 T_inf 0.108 4.77e-05 0.000393 16

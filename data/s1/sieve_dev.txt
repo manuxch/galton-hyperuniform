@@ -1,0 +1,101 @@
+# sieve.py half=dev: 775 runs
+S1a best (epsilon, sizes) on dev: eps0.4 1.6 vs 1.8 (dev d' 3.56); on this half d' 3.56 [3.46, 3.66] -> supported
+sieve: largest d' between two sizes, per class: eps0.1 0.72 (1.2 vs 1.7); eps0.15 0.93 (1.2 vs 1.7); eps0.2 1.19 (1.2 vs 1.7); eps0.25 1.55 (1.2 vs 1.7); eps0.3 1.55 (1.2 vs 1.7); eps0.4 3.56 (1.6 vs 1.8); stealthy 0.02 (0.4 vs 0.6); fluid 0.02 (0.4 vs 0.6); perturbed 0.01 (0.6 vs 0.8)
+S1b mean dx / sd (95 % interval), per class and size -> supported
+    stealthy   d'=0.4  -0.013 [-0.052, +0.026]
+    stealthy   d'=0.6  +0.010 [-0.020, +0.040]
+    stealthy   d'=0.8  +0.005 [-0.023, +0.034]
+    stealthy   d'=1    -0.013 [-0.060, +0.035]
+    stealthy   d'=1.2  +0.023 [-0.040, +0.087]
+    fluid      d'=0.4  +0.008 [-0.021, +0.037]
+    fluid      d'=0.6  -0.014 [-0.038, +0.009]
+    fluid      d'=0.8  -0.008 [-0.040, +0.023]
+    fluid      d'=1    -0.003 [-0.040, +0.035]
+    fluid      d'=1.2  +0.002 [-0.046, +0.049]
+    perturbed  d'=0.4  -0.003 [-0.025, +0.019]
+    perturbed  d'=0.6  -0.014 [-0.046, +0.018]
+    perturbed  d'=0.8  -0.004 [-0.032, +0.024]
+    perturbed  d'=1    +0.013 [-0.017, +0.043]
+    perturbed  d'=1.2  -0.009 [-0.058, +0.039]
+S1c sd ratio stealthy/fluid, per size -> supported
+    d'=0.4  1.014 [0.986, 1.042]
+    d'=0.6  1.001 [0.971, 1.032]
+    d'=0.8  1.027 [0.994, 1.062]
+    d'=1    0.996 [0.968, 1.026]
+    d'=1.2  0.969 [0.934, 1.005]
+cells (kind, size): T, mean dx, sd dx, runs
+    eps0.1     0.4  T=1.000 mean=-7.72 sd=15.71 runs=10
+    eps0.1     0.6  T=1.000 mean=-6.86 sd=13.31 runs=10
+    eps0.1     0.8  T=1.000 mean=-7.31 sd=11.31 runs=10
+    eps0.1     1    T=1.000 mean=-6.36 sd=10.07 runs=10
+    eps0.1     1.2  T=1.000 mean=-4.25 sd=8.37 runs=10
+    eps0.1     1.4  T=1.000 mean=-6.41 sd=6.61 runs=10
+    eps0.1     1.5  T=1.000 mean=-7.57 sd=6.30 runs=10
+    eps0.1     1.6  T=1.000 mean=-8.23 sd=6.21 runs=10
+    eps0.1     1.7  T=1.000 mean=-9.54 sd=6.16 runs=10
+    eps0.1     1.8  T=1.000 mean=-7.38 sd=5.88 runs=10
+    eps0.15    0.4  T=1.000 mean=-8.89 sd=16.60 runs=10
+    eps0.15    0.6  T=1.000 mean=-8.28 sd=13.82 runs=10
+    eps0.15    0.8  T=1.000 mean=-9.07 sd=12.33 runs=10
+    eps0.15    1    T=1.000 mean=-7.06 sd=10.68 runs=10
+    eps0.15    1.2  T=1.000 mean=-5.99 sd=8.74 runs=10
+    eps0.15    1.4  T=1.000 mean=-8.40 sd=7.25 runs=10
+    eps0.15    1.5  T=1.000 mean=-11.15 sd=6.48 runs=10
+    eps0.15    1.6  T=1.000 mean=-12.45 sd=6.15 runs=10
+    eps0.15    1.7  T=1.000 mean=-13.01 sd=6.15 runs=10
+    eps0.15    1.8  T=1.000 mean=-11.02 sd=5.88 runs=10
+    eps0.2     0.4  T=1.000 mean=-10.93 sd=17.07 runs=10
+    eps0.2     0.6  T=1.000 mean=-11.23 sd=14.50 runs=10
+    eps0.2     0.8  T=1.000 mean=-9.83 sd=12.74 runs=10
+    eps0.2     1    T=1.000 mean=-6.97 sd=11.44 runs=10
+    eps0.2     1.2  T=1.000 mean=-7.07 sd=9.80 runs=10
+    eps0.2     1.4  T=1.000 mean=-10.07 sd=7.85 runs=10
+    eps0.2     1.5  T=1.000 mean=-13.31 sd=6.96 runs=10
+    eps0.2     1.6  T=1.000 mean=-16.46 sd=6.18 runs=10
+    eps0.2     1.7  T=1.000 mean=-16.76 sd=6.11 runs=10
+    eps0.2     1.8  T=1.000 mean=-14.83 sd=5.87 runs=10
+    eps0.25    0.4  T=1.000 mean=-9.04 sd=18.62 runs=10
+    eps0.25    0.6  T=1.000 mean=-11.72 sd=15.90 runs=10
+    eps0.25    0.8  T=1.000 mean=-13.08 sd=13.84 runs=10
+    eps0.25    1    T=1.000 mean=-9.14 sd=12.15 runs=10
+    eps0.25    1.2  T=1.000 mean=-6.94 sd=10.35 runs=10
+    eps0.25    1.4  T=1.000 mean=-10.80 sd=8.36 runs=10
+    eps0.25    1.5  T=1.000 mean=-13.88 sd=7.88 runs=10
+    eps0.25    1.6  T=1.000 mean=-18.84 sd=6.57 runs=10
+    eps0.25    1.7  T=1.000 mean=-20.15 sd=6.13 runs=10
+    eps0.25    1.8  T=1.000 mean=-18.84 sd=6.01 runs=10
+    eps0.3     0.4  T=1.000 mean=-7.89 sd=19.43 runs=10
+    eps0.3     0.6  T=1.000 mean=-12.56 sd=17.10 runs=10
+    eps0.3     0.8  T=1.000 mean=-14.53 sd=14.86 runs=10
+    eps0.3     1    T=1.000 mean=-11.45 sd=12.63 runs=10
+    eps0.3     1.2  T=1.000 mean=-8.15 sd=12.00 runs=10
+    eps0.3     1.4  T=1.000 mean=-11.45 sd=10.10 runs=10
+    eps0.3     1.5  T=1.000 mean=-11.98 sd=9.81 runs=10
+    eps0.3     1.6  T=1.000 mean=-18.82 sd=7.05 runs=10
+    eps0.3     1.7  T=1.000 mean=-22.88 sd=5.97 runs=10
+    eps0.3     1.8  T=1.000 mean=-22.41 sd=5.89 runs=10
+    eps0.4     0.4  T=1.000 mean=-4.01 sd=20.27 runs=10
+    eps0.4     0.6  T=1.000 mean=-8.39 sd=18.08 runs=10
+    eps0.4     0.8  T=1.000 mean=-10.13 sd=16.40 runs=10
+    eps0.4     1    T=1.000 mean=-10.12 sd=15.05 runs=10
+    eps0.4     1.2  T=1.000 mean=-8.67 sd=14.47 runs=10
+    eps0.4     1.4  T=1.000 mean=-12.10 sd=13.25 runs=10
+    eps0.4     1.5  T=1.000 mean=-10.55 sd=11.90 runs=10
+    eps0.4     1.6  T=1.000 mean=+0.77 sd=10.07 runs=10
+    eps0.4     1.7  T=1.000 mean=-17.86 sd=7.96 runs=10
+    eps0.4     1.8  T=1.000 mean=-28.84 sd=6.08 runs=10
+    fluid      0.4  T=0.996 mean=+0.15 sd=18.44 runs=15
+    fluid      0.6  T=0.984 mean=-0.23 sd=16.27 runs=15
+    fluid      0.8  T=0.931 mean=-0.12 sd=14.51 runs=15
+    fluid      1    T=0.762 mean=-0.05 sd=13.12 runs=15
+    fluid      1.2  T=0.430 mean=-0.00 sd=12.23 runs=15
+    perturbed  0.4  T=1.000 mean=-0.05 sd=18.93 runs=12
+    perturbed  0.6  T=0.995 mean=-0.23 sd=16.68 runs=12
+    perturbed  0.8  T=0.953 mean=-0.06 sd=15.06 runs=12
+    perturbed  1    T=0.776 mean=+0.18 sd=13.51 runs=12
+    perturbed  1.2  T=0.427 mean=-0.12 sd=12.63 runs=12
+    stealthy   0.4  T=0.998 mean=-0.25 sd=18.67 runs=8
+    stealthy   0.6  T=0.986 mean=+0.16 sd=16.28 runs=8
+    stealthy   0.8  T=0.934 mean=+0.08 sd=14.89 runs=8
+    stealthy   1    T=0.764 mean=-0.16 sd=13.07 runs=8
+    stealthy   1.2  T=0.426 mean=+0.29 sd=11.82 runs=8

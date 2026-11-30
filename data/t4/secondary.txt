@@ -1,0 +1,7 @@
+# T4: secondary V traps per primary trap (scripts/t3/secondary_traps.py, function secondary), grain d' = 1.2
+# columns: class n per_trap sd share_with_one sd
+stealthy 16 0.424 0.027 0.408 0.024
+fluid 16 0.491 0.021 0.452 0.019
+lr20 16 0.422 0.022 0.407 0.020
+lr5 16 0.435 0.015 0.416 0.014
+lr2.5 16 0.454 0.023 0.426 0.021

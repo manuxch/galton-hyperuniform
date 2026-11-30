@@ -1,0 +1,7 @@
+# barrier_capture.py half=dev: V traps 63546 (31798 stealthy, 31748 fluid), captures 355821, arrangements 394
+# ratio = exp(beta_class) = capture probability of fluid over stealthy at equal covariates; cluster-robust SE
+# columns: model ratio ratio_lo95 ratio_hi95 beta se z
+width 1.0587 1.0412 1.0766 0.05708 0.00855 6.68
+width+shape+surroundings+neighbours 1.0520 1.0426 1.0614 0.05065 0.00458 11.06
+width+barrier 1.0500 1.0402 1.0599 0.04877 0.00479 10.17
+width+shape+surroundings+neighbours+barrier 1.0528 1.0434 1.0622 0.05141 0.00455 11.29

@@ -1,0 +1,17 @@
+# trap_capture.py runs/r1_ref/pilot_sites: V traps 18225 (9065 stealthy, 9160 fluid), captures 28140
+# ratio = exp(beta_class): capture probability of fluid over stealthy at equal covariates; cluster-robust standard errors (by arrangement)
+# columns: model ratio ratio_lo95 ratio_hi95 beta se z
+width 1.0428 1.0049 1.0822 0.04195 0.01890 2.22
+width+shape 1.0404 1.0104 1.0712 0.03957 0.01489 2.66
+width+shape+surroundings 1.0304 1.0001 1.0615 0.02992 0.01521 1.97
+width+shape+surroundings+neighbour_traps 1.0306 1.0003 1.0619 0.03019 0.01523 1.98
+# up2: beta per sd +0.0523 +- 0.0094
+# down2: beta per sd +0.0184 +- 0.0080
+# up4: beta per sd -0.0205 +- 0.0094
+# down4: beta per sd +0.0101 +- 0.0079
+# up8: beta per sd +0.0668 +- 0.0115
+# down8: beta per sd +0.0025 +- 0.0081
+# vup1.5: beta per sd +0.0059 +- 0.0050
+# vdown1.5: beta per sd +0.0055 +- 0.0071
+# vup3: beta per sd -0.0108 +- 0.0077
+# vdown3: beta per sd +0.0036 +- 0.0087

@@ -1,0 +1,24 @@
+# traps_vs_structure.py: trapped_fraction, runs/lx_series_results/lx_series/collect, runs/arrays/lx_series, rho 0.2
+# class effect = mean(fluid) - mean(stealthy) at equal predictors
+# columns: Lx/a predictors M c_class se rel_to_mean_A R2
+20 none 200 0.01848 0.00717 +0.0824 0.032
+20 v_traps_1 200 0.010646 0.00518 +0.0475 0.505
+20 passages_1+v_traps_1+accessible_1 200 0.011588 0.00522 +0.0517 0.509
+20 passages_1+v_traps_1+accessible_1+nn_sd+v_traps_0.6+v_traps_2 200 0.011632 0.00574 +0.0519 0.539
+40 none 200 0.013425 0.00487 +0.0590 0.037
+40 v_traps_1 200 0.012247 0.00352 +0.0538 0.500
+40 passages_1+v_traps_1+accessible_1 200 0.012068 0.00355 +0.0530 0.507
+40 passages_1+v_traps_1+accessible_1+nn_sd+v_traps_0.6+v_traps_2 200 0.014401 0.0041 +0.0633 0.551
+80 none 200 0.011717 0.0034 +0.0511 0.057
+80 v_traps_1 200 0.010761 0.00237 +0.0470 0.545
+80 passages_1+v_traps_1+accessible_1 200 0.011492 0.00238 +0.0502 0.555
+80 passages_1+v_traps_1+accessible_1+nn_sd+v_traps_0.6+v_traps_2 200 0.012914 0.00292 +0.0564 0.576
+160 none 200 0.018634 0.00238 +0.0830 0.236
+160 v_traps_1 200 0.011679 0.00177 +0.0520 0.614
+160 passages_1+v_traps_1+accessible_1 200 0.011438 0.00174 +0.0510 0.633
+160 passages_1+v_traps_1+accessible_1+nn_sd+v_traps_0.6+v_traps_2 200 0.013897 0.00289 +0.0619 0.657
+# pooled over widths (inverse variance): predictors c_class se
+pooled none 0.0161 0.00176
+pooled v_traps_1 0.011425 0.00128
+pooled passages_1+v_traps_1+accessible_1 0.011542 0.00127
+pooled passages_1+v_traps_1+accessible_1+nn_sd+v_traps_0.6+v_traps_2 0.013427 0.00175

@@ -1,0 +1,5 @@
+# V traps whose pair belongs to a group of 3 or more: stealthy 0.00039, fluid 0.01169
+# capture ratio fluid/stealthy per trap (Poisson, cluster-robust se); columns: model ratio se
+width+shape+surroundings 1.0520 0.0036
++group_of_3_or_more 1.0516 0.0036
+isolated_pairs_only 1.0513 0.0036

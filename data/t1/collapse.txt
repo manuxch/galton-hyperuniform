@@ -1,0 +1,105 @@
+# collapse.py: preregistered tests of T1; Holm at alpha = 0.05 over the 6 cases of each test, MDE for M = 30, n = 2000, power 0.8; 10000 bootstrap resamplings, seed 1
+
+## rho_O = 0.2, trapped_fraction: MDE 0.01373
+# family mean s_f residual_H1a residual_H1b
+lattice 0 1.67e-05 (not fitted)
+perturbed-matchw 0.111433 0.00221 +0.1107 -0.02321
+perturbed-matchv 0.2258 0.00323 +0.1763 +0.01358
+perturbed-matchs 0.548633 0.00396 +0.1171 +0.04794
+stealthy-chi0.45 0 1.67e-05 -9.023e-06 +1.17e-06
+stealthy-chi0.3 0.229417 0.00333 -0.112 -0.02383
+stealthy-chi0.1 0.56775 0.00476 -0.01147 +0.02995
+fluid 0.240533 0.00357 -0.08528 -0.02311
+rsa 0.718517 0.00387 +0.04119 -0.01731
+# H1a: beta +7.9502 -94.994 +283; Q = 8.19e+03 (chi2, 5 dof), p = 0, Holm rejects, max |r| = 0.1763 > MDE -> refutes
+# H1b: beta -1.2368 +6.4094 +1.2925 -0.52837; Q = 428 (chi2, 4 dof), p = 3.16e-91, Holm rejects, max |r| = 0.04794 > MDE -> refutes
+# pair perturbed-matchw - stealthy-chi0.45 (same w_1): +0.1114, p = 0.0001 -> refutes H1a
+# pair perturbed-matchs - stealthy-chi0.1 minus the H1b prediction: +0.018, p = 0.0056 -> refutes H1b
+# H2 raw differences: perturbed-matchw - stealthy-chi0.45 +0.1114 (p 0.0001), perturbed-matchs - stealthy-chi0.1 -0.01912 (p 0.0016)
+
+## rho_O = 0.2, D_eff: MDE 0.1485
+# family mean s_f residual_H1a residual_H1b
+lattice 2.48141 0.0272 (not fitted)
+perturbed-matchw 2.37145 0.0249 -0.08166 -0.03671
+perturbed-matchv 2.39639 0.0341 -0.07431 +0.003426
+perturbed-matchs 2.37313 0.0313 -0.0511 +0.02414
+stealthy-chi0.45 2.68649 0.0371 +0.2339 +0.1015
+stealthy-chi0.3 2.54132 0.0377 +0.09706 -0.02131
+stealthy-chi0.1 2.50411 0.0481 +0.1177 +0.1344
+fluid 2.44571 0.0385 -0.001725 -0.09458
+rsa 2.31636 0.033 -0.04252 -0.02304
+# H1a: beta -2.6221 +53.928 -142.65; Q = 72.1 (chi2, 5 dof), p = 3.71e-14, Holm rejects, max |r| = 0.2339 > MDE -> refutes
+# H1b: beta +2.1762 +3.2272 -2.0768 +1.9726; Q = 24.9 (chi2, 4 dof), p = 5.32e-05, Holm rejects, max |r| = 0.1344 <= MDE -> does not refute
+# pair perturbed-matchw - stealthy-chi0.45 (same w_1): -0.3145, p = 0.0001 -> refutes H1a
+# pair perturbed-matchs - stealthy-chi0.1 minus the H1b prediction: -0.109, p = 0.0582 -> does not refute H1b
+# H2 raw differences: perturbed-matchw - stealthy-chi0.45 -0.3145 (p 0.0001), perturbed-matchs - stealthy-chi0.1 -0.1301 (p 0.0248)
+
+## rho_O = 0.2, v_y_fit: MDE 0.004415
+# family mean s_f residual_H1a residual_H1b
+lattice 0.830169 0.000491 (not fitted)
+perturbed-matchw 0.852599 0.000457 -0.006032 -0.003419
+perturbed-matchv 0.869853 0.00058 +0.022 +0.001029
+perturbed-matchs 0.952096 0.00134 +0.03538 +0.01597
+stealthy-chi0.45 0.855059 0.000612 -0.003928 +0.006134
+stealthy-chi0.3 0.874044 0.000705 -0.01888 -0.005279
+stealthy-chi0.1 0.952296 0.00112 -0.007524 +0.01048
+fluid 0.875477 0.000901 -0.01357 -0.004173
+rsa 1.05469 0.00207 +0.06418 -0.0191
+# H1a: beta +5.7091 -52.371 +141.04; Q = 4.3e+03 (chi2, 5 dof), p = 0, Holm rejects, max |r| = 0.06418 > MDE -> refutes
+# H1b: beta +0.66845 +1.0679 -0.16082 +0.77057; Q = 551 (chi2, 4 dof), p = 6.43e-118, Holm rejects, max |r| = 0.0191 > MDE -> refutes
+# pair perturbed-matchw - stealthy-chi0.45 (same w_1): -0.002455, p = 0.0002 -> does not refute H1a
+# pair perturbed-matchs - stealthy-chi0.1 minus the H1b prediction: +0.005508, p = 0.0036 -> refutes H1b
+# H2 raw differences: perturbed-matchw - stealthy-chi0.45 -0.002455 (p 0.0002), perturbed-matchs - stealthy-chi0.1 -0.0002194 (p 0.917)
+
+## rho_O = 0.1, trapped_fraction: MDE 0.006747
+# family mean s_f residual_H1a residual_H1b
+lattice 0 1.67e-05 (not fitted)
+perturbed-matchw 0 1.67e-05 -8.375e-05 -1.028e-06
+perturbed-matchv 0.0147667 0.000853 +0.0254 -0.002214
+perturbed-matchs 0.0816167 0.00168 +0.03608 +0.01294
+stealthy-chi0.45 0 1.67e-05 +8.071e-05 +1.927e-06
+stealthy-chi0.3 0.0113167 0.000642 -0.01107 -0.001716
+stealthy-chi0.1 0.0892167 0.00208 +0.01762 +0.0197
+fluid 0.0119667 0.000598 -0.007292 -0.0009941
+rsa 0.174183 0.00373 +0.09003 -0.03279
+# H1a: beta +4.1305 -31.491 +59.858; Q = 2.5e+03 (chi2, 5 dof), p = 0, Holm rejects, max |r| = 0.09003 > MDE -> refutes
+# H1b: beta -0.09156 +0.42863 -0.18247 +0.45101; Q = 242 (chi2, 4 dof), p = 2.93e-51, Holm rejects, max |r| = 0.03279 > MDE -> refutes
+# pair perturbed-matchw - stealthy-chi0.45 (same w_1): +0, p = 1 -> does not refute H1a
+# pair perturbed-matchs - stealthy-chi0.1 minus the H1b prediction: -0.006729, p = 0.0138 -> does not refute H1b
+# H2 raw differences: perturbed-matchw - stealthy-chi0.45 +0 (p 1), perturbed-matchs - stealthy-chi0.1 -0.00761 (p 0.0088)
+
+## rho_O = 0.1, D_eff: MDE 0.1804
+# family mean s_f residual_H1a residual_H1b
+lattice 1.82614 0.0259 (not fitted)
+perturbed-matchw 3.06787 0.037 -0.04092 -0.008932
+perturbed-matchv 3.03603 0.0421 -0.1506 +0.02944
+perturbed-matchs 2.83355 0.0446 -0.07694 -0.02778
+stealthy-chi0.45 3.24273 0.0466 +0.1329 -0.005308
+stealthy-chi0.3 3.21529 0.0516 +0.1863 +0.03956
+stealthy-chi0.1 2.87893 0.0397 +0.1037 +0.00636
+fluid 3.1174 0.0522 +0.0725 -0.0394
+rsa 2.5941 0.0405 -0.1155 +0.003093
+# H1a: beta -19.75 +173.27 -327.21; Q = 55 (chi2, 5 dof), p = 1.29e-10, Holm rejects, max |r| = 0.1863 > MDE -> refutes
+# H1b: beta +3.1663 +0.83062 -1.066 +0.10526; Q = 2.14 (chi2, 4 dof), p = 0.711, Holm keeps, max |r| = 0.03956 <= MDE -> does not refute
+# pair perturbed-matchw - stealthy-chi0.45 (same w_1): -0.1758, p = 0.0044 -> does not refute H1a
+# pair perturbed-matchs - stealthy-chi0.1 minus the H1b prediction: -0.03356, p = 0.574 -> does not refute H1b
+# H2 raw differences: perturbed-matchw - stealthy-chi0.45 -0.1758 (p 0.0044), perturbed-matchs - stealthy-chi0.1 -0.0452 (p 0.442)
+
+## rho_O = 0.1, v_y_fit: MDE 0.007619
+# family mean s_f residual_H1a residual_H1b
+lattice 1.47159 0.00289 (not fitted)
+perturbed-matchw 1.31467 0.00149 -0.008425 -0.004765
+perturbed-matchv 1.34124 0.00128 +0.02605 -0.00228
+perturbed-matchs 1.40959 0.00229 +0.01806 +0.01004
+stealthy-chi0.45 1.31856 0.0015 -0.004361 +0.008715
+stealthy-chi0.3 1.33775 0.00148 -0.02359 -0.004917
+stealthy-chi0.1 1.41515 0.00203 -0.0099 +0.0122
+fluid 1.33863 0.00163 -0.01857 -0.004438
+rsa 1.49682 0.00289 +0.05572 -0.01065
+# H1a: beta +6.2591 -37.901 +72.61; Q = 1.3e+03 (chi2, 5 dof), p = 5.1e-278, Holm rejects, max |r| = 0.05572 > MDE -> refutes
+# H1b: beta +1.1198 +0.77271 -0.055732 +0.28013; Q = 135 (chi2, 4 dof), p = 3.94e-28, Holm rejects, max |r| = 0.0122 > MDE -> refutes
+# pair perturbed-matchw - stealthy-chi0.45 (same w_1): -0.003883, p = 0.062 -> does not refute H1a
+# pair perturbed-matchs - stealthy-chi0.1 minus the H1b prediction: -0.002164, p = 0.485 -> does not refute H1b
+# H2 raw differences: perturbed-matchw - stealthy-chi0.45 -0.003883 (p 0.062), perturbed-matchs - stealthy-chi0.1 -0.005577 (p 0.065)
+
+# verdict: H1a refuted; H1b refuted; H2 confirmed

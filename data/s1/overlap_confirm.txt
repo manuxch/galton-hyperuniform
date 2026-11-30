@@ -1,0 +1,12 @@
+# overlap coefficient OVL of the dx distributions of two sizes (confirm half; 1 - OVL is the separation; descriptive)
+kind sizes sd_a sd_b mean_a mean_b OVL
+eps0.25 1.2-1.7 10.4 6.2 -6.9 -20.3 0.41
+eps0.3 1.2-1.7 11.7 6.0 -8.5 -22.6 0.40
+eps0.4 1.6-1.8 10.1 6.1 +1.0 -28.9 0.06
+eps0.4 1.2-1.8 14.6 6.1 -8.5 -28.9 0.29
+eps0.25 0.4-1.7 18.3 6.2 -9.6 -20.3 0.47
+tri 0.4-1.8 16.7 11.4 +0.2 +0.2 0.55
+tri 1-1.7 16.6 8.9 +0.1 -0.0 0.70
+stealthy 0.4-1.2 18.8 12.0 -0.0 +0.2 0.79
+fluid 0.4-1.2 19.1 12.3 -0.2 -0.7 0.77
+perturbed 0.4-1.2 19.3 12.7 -0.3 -0.0 0.80

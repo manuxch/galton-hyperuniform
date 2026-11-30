@@ -1,0 +1,3 @@
+# fraction of obstacles in groups linked by gaps narrower than the grain; columns: class size1 size2 size3 size4+
+stealthy 0.813447 0.186511 4.1816e-05 0
+fluid 0.810931 0.187644 0.00142473 0

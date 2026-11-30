@@ -1,0 +1,16 @@
+# T6: 288 runs; arrangements stealthy 16, tlo 16, blo 16, thi 16, fluid 16, bhi 16
+# preregistered tests
+T6a supported: pile(tlo) - pile(thi) at Phi = 0.01: -0.1137 [-0.1489, -0.0785]
+T6b inconclusive: T_inf(tlo) - T_inf(thi) at Phi = 0.03: +0.0087 [-0.0068, +0.0243]
+T6c inconclusive: pile(tlo) - pile(blo) at Phi = 0.01: -0.0183 [-0.0471, +0.0104]
+T6d inconclusive: pile(tlo) - pile(stealthy) at Phi = 0.01, against G = 0.023: +0.0282 [-0.0025, +0.0590]
+# descriptive: per Phi, differences of T_inf and pile; means T T_inf pile per class
+Phi 0.01 T_inf: tlo-thi +0.0139 [+0.0030, +0.0248] | tlo-blo +0.0094 [-0.0006, +0.0194] | tlo-stealthy -0.0003 [-0.0099, +0.0092] | blo-thi +0.0046 [-0.0068, +0.0160]
+Phi 0.01 pile: tlo-thi -0.1137 [-0.1489, -0.0785] | tlo-blo -0.0183 [-0.0471, +0.0104] | tlo-stealthy +0.0282 [-0.0025, +0.0590] | blo-thi -0.0953 [-0.1223, -0.0684]
+   means: stealthy 0.837 0.903 0.163 | tlo 0.833 0.903 0.191 | blo 0.823 0.893 0.209 | thi 0.810 0.889 0.305 | fluid 0.816 0.886 0.302 | bhi 0.812 0.883 0.381
+Phi 0.03 T_inf: tlo-thi +0.0087 [-0.0068, +0.0243] | tlo-blo +0.0032 [-0.0095, +0.0160] | tlo-stealthy -0.0080 [-0.0200, +0.0040] | blo-thi +0.0055 [-0.0096, +0.0206]
+Phi 0.03 pile: tlo-thi -0.0828 [-0.1134, -0.0523] | tlo-blo -0.0138 [-0.0422, +0.0146] | tlo-stealthy +0.0209 [-0.0090, +0.0508] | blo-thi -0.0690 [-0.0957, -0.0424]
+   means: stealthy 0.812 0.869 0.276 | tlo 0.806 0.861 0.297 | blo 0.796 0.857 0.310 | thi 0.786 0.852 0.379 | fluid 0.783 0.840 0.407 | bhi 0.777 0.831 0.473
+Phi 0.1 T_inf: tlo-thi +0.0291 [+0.0048, +0.0535] | tlo-blo +0.0165 [-0.0094, +0.0424] | tlo-stealthy -0.0029 [-0.0283, +0.0225] | blo-thi +0.0126 [-0.0116, +0.0368]
+Phi 0.1 pile: tlo-thi -0.0566 [-0.0815, -0.0318] | tlo-blo -0.0114 [-0.0357, +0.0129] | tlo-stealthy +0.0013 [-0.0269, +0.0296] | blo-thi -0.0452 [-0.0635, -0.0270]
+   means: stealthy 0.680 0.672 0.587 | tlo 0.675 0.669 0.588 | blo 0.660 0.652 0.599 | thi 0.642 0.640 0.645 | fluid 0.646 0.639 0.647 | bhi 0.645 0.637 0.680

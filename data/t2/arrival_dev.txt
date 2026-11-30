@@ -1,0 +1,6 @@
+# arrival.py half=dev: traps 61100, visits 1776219, captures 86492, arrangements 92
+T2b relative difference of E (second class over first): -0.0255 [-0.0314, -0.0196], Holm p(E) 6.16e-17, p(phi) 2.04e-44, mean phi difference +1.2601  -> supported
+T2b (log E over the 94.2 % of visits with E > 0; sensitivity: relative difference of the mean E over all visits -0.0177 [-0.0257, -0.0097])
+T2c class ratio M0 (trap variables) 1.0432 [1.0281, 1.0586]
+T2c class ratio M1 (+ arrival bins)  1.0394 [1.0246, 1.0545]  -> refuted
+decomposition: captures/grain 1.0491 [1.0323, 1.0662] = visits/grain 1.0095 [0.9994, 1.0197] x captures/visit 1.0432 [1.0281, 1.0586] (each fitted)

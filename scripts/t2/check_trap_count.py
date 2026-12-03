@@ -13,7 +13,7 @@ arrangements of the T1 families are runs/arrays/t1/rho0.1 and runs/arrays/t1/rho
 and reports the files in which the two differ and the totals. On the 482 T1 arrangements the V traps are 142 294, and
 they equal finite plus essential bars in every file; the finite bars alone are fewer (140 620) because in 191 files
 (mostly RSA and perturbed lattices) some basins are never joined to a lower one and their bar is essential. A table with one row per file is
-written to --output (file, traps, finite bars, essential bars). Exit status 1 if some file differs. persistence2D is the
+written to --output (file name relative to the parent of the directory given, traps, finite bars, essential bars). Exit status 1 if some file differs. persistence2D is the
 program built by scripts/setup_external.sh.
 """
 import argparse
@@ -63,7 +63,10 @@ def main():
     ap.add_argument('--jobs', type=int, default=8)
     ap.add_argument('--output')
     a = ap.parse_args()
-    files = sorted(f for d in a.arrays for f in Path(d).rglob('*.obs') if not {'inputs', 'stats'} & set(f.parts))
+    found = sorted((f, str(f.relative_to(Path(d).resolve().parent))) for d in a.arrays for f in Path(d).resolve().rglob('*.obs')
+                   if not {'inputs', 'stats'} & set(f.relative_to(Path(d).resolve()).parts))
+    files = [f for f, _ in found]
+    name = dict(found)
     if not files:
         sys.exit('no .obs files found')
     with ThreadPoolExecutor(a.jobs) as ex:
@@ -77,7 +80,11 @@ def main():
     for f, t, b, e in bad[:10]:
         print(f'  {f}: {t} traps, {b} finite, {e} essential')
     if a.output:
-        Path(a.output).write_text('# file traps finite_bars essential_bars\n' + ''.join(f'{f} {t} {b} {e}\n' for f, t, b, e in rows))
+        head = ('# V traps against persistence bars of every arrangement found (scripts/t2/check_trap_count.py)\n'
+                '# traps: V traps of array_stats --grain 1 --trap-sites; bars: H0 bars of persistence2D, filtration height_exact\n'
+                '# (finite and essential); file names are relative to the parent of the directory given\n'
+                '# columns: file traps finite_bars essential_bars\n')
+        Path(a.output).write_text(head + ''.join(f'{name[f]} {t} {b} {e}\n' for f, t, b, e in rows))
     sys.exit(1 if bad else 0)
 
 

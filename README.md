@@ -37,7 +37,7 @@ anything in this repository:
 
 (or `git submodule update --init` in an existing clone). The submodules in `external/` are the
 generators written by the same author and pinned to the versions used for the paper:
-`hyperuniform2D` (tag `v2.2.0`, MIT licence) and `persistence2D` (tag `v0.4.2`; `height_exact` entered in 0.2.0, commit `40a973b`, and gives identical bars in v0.4.2; the earlier `dc74dfd` has no `height_exact` filtration).
+`hyperuniform2D` (tag `v2.2.0`, MIT licence) and `persistence2D` (tag `v0.4.2`, the same commit 735964f as release 1.0.0, archived at Zenodo as doi:10.5281/zenodo.24804299; `height_exact` entered in 0.2.0, commit `40a973b`, and gives identical bars in v0.4.2; the earlier `dc74dfd` has no `height_exact` filtration).
 
 ## Build and test
 

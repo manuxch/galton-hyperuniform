@@ -97,6 +97,7 @@ if(Python3_Interpreter_FOUND)
   add_test(NAME figures_py COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_figures.py ${PROJECT_SOURCE_DIR})
   set_tests_properties(figures_py PROPERTIES SKIP_RETURN_CODE 77)
   add_test(NAME trap_count_py COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_trap_count.py ${PROJECT_SOURCE_DIR})
+  add_test(NAME compare_data_py COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_compare_data.py ${PROJECT_SOURCE_DIR})
   add_test(NAME check_claims_py COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_check_claims.py ${PROJECT_SOURCE_DIR})
   add_test(NAME array_manifest_py COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_array_manifest.py ${PROJECT_SOURCE_DIR})
   add_test(NAME launch_py
@@ -141,3 +142,20 @@ add_test(NAME cli_make_fluid COMMAND make_fluid --reference ${PROJECT_SOURCE_DIR
 set_tests_properties(cli_make_fluid PROPERTIES FIXTURES_SETUP fluid_small)
 add_test(NAME cli_array_stats_fluid COMMAND array_stats --voids 2000 --windows 200 ${FLUID_SMALL})
 set_tests_properties(cli_array_stats_fluid PROPERTIES FIXTURES_REQUIRED fluid_small)
+
+# Level B of the reproduction (scripts/reproduce/check_all.sh): small runs per family, regenerated arrangements, tables from tables,
+# figures. The quick variant (about 2 minutes) is part of the default run; the full one (about 5 minutes, adds the dense-flow runs)
+# is opt-in: cmake -DHG_REPRODUCE_FULL=ON. Both are skipped when hyper2D is not built (scripts/setup_external.sh).
+if(Python3_Interpreter_FOUND)
+  add_test(NAME reproduce_quick
+           COMMAND ${PROJECT_SOURCE_DIR}/scripts/reproduce/check_all.sh --quick --skip-if-no-externals)
+  set_tests_properties(reproduce_quick PROPERTIES LABELS reproduce SKIP_RETURN_CODE 77 TIMEOUT 600
+                       ENVIRONMENT "HG_BIN=${HG_BIN_DIR}")
+  option(HG_REPRODUCE_FULL "Register the full level-B check (scripts/reproduce/check_all.sh) as a test" OFF)
+  if(HG_REPRODUCE_FULL)
+    add_test(NAME reproduce_full
+             COMMAND ${PROJECT_SOURCE_DIR}/scripts/reproduce/check_all.sh --skip-if-no-externals)
+    set_tests_properties(reproduce_full PROPERTIES LABELS reproduce-full SKIP_RETURN_CODE 77 TIMEOUT 1200
+                         ENVIRONMENT "HG_BIN=${HG_BIN_DIR}")
+  endif()
+endif()

@@ -9,12 +9,12 @@
 2026-11-04	M2	matched fluid fit and 12 realizations (fluid_control)	generation	home	0	0	15.00	runs/fluid_control.tar.xz	estimate: fit 70 min on 12 threads plus 12 x 3 min
 2026-11-05	M2	pilot arrangements rho 0.2 (perturbed lattices, 30 fluids)	generation	home	0	0	2.33	runs/pilot_arrays.tar.xz	CPU time of make_arrays.py
 2026-11-05	M2	pilot arrangements rho 0.1 (fluid fit, perturbed lattices, 30 fluids)	generation	home	0	0	7.98	runs/pilot_arrays.tar.xz	CPU time of make_arrays.py
-2026-11-05	M2	pilot sweep (D15)	simulation	cluster	360	360000	21.20	runs/pilot.tar.xz	from the done stamps (nodo1-nodo7)
+2026-11-05	M2	pilot sweep	simulation	cluster	360	360000	21.20	runs/pilot.tar.xz	from the done stamps (nodo1-nodo7)
 2026-11-08	M2	Lx-series stealthy arrangements (hyper2D, 4 widths x 100)	generation	home	0	0	0.62	runs/lx_series_arrays.tar.xz	CPU time of hyper2D
 2026-11-08	M2	Lx-series matched fluids (4 widths x 100)	generation	home	0	0	16.61	runs/lx_series_arrays.tar.xz	CPU time of make_arrays.py
-2026-11-08	M2	Lx-series pilot sweep (D16)	simulation	cluster	3000	3000000	310.18	runs/lx_series.tar.xz	from the done stamps (nodo1-nodo7)
+2026-11-08	M2	Lx-series pilot sweep	simulation	cluster	3000	3000000	310.18	runs/lx_series.tar.xz	from the done stamps (nodo1-nodo7)
 2026-11-09	T1	T1 arrangements rho 0.2 and 0.1 (stealthy chi 0.1 and 0.45, three perturbed lattices, RSA, lattice; pilot families reused)	generation	home	0	0	0.54	runs/arrays/t1	CPU time of make_arrays.py
-2026-11-09	T1	T1 sweep (D23): six new families x 2 densities	simulation	cluster	720	720000	59.66	runs/t1/t1-results-20261109-2254.tar.xz	wall times in the run logs
+2026-11-09	T1	T1 sweep: six new families x 2 densities	simulation	cluster	720	720000	59.66	runs/t1/t1-results-20261109-2254.tar.xz	wall times in the run logs
 2026-11-11	T2	T2 second part sweep (t2_arrival): stealthy and fluid, Lx/a = 80, 200 arrangements x 4 seeds	simulation	cluster	800	800000	104.13	runs/t2_arrival-results-20261111-1134.tar.xz	wall times in the run logs (nodo2, 3, 5, 6, 7)
 2026-11-12	S1	S1 sweep: DLD lattices (6 shifts), triangular lattice, stealthy, fluid and perturbed; 10 or 5 sizes	simulation	cluster	1700	850000	20.44	runs/s1-results-20261112-1620.tar.xz	wall times in the run logs
 2026-11-12	B1	B1 clogging pilot: dense and dilute, d' 1.0-1.6, feed 0.002-0.1, stealthy/fluid/perturbed/triangular (exploratory)	simulation	home	38	81500	13.77	runs/b1_explore/clog	wall times in the run logs (including the two cost probes)

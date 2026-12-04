@@ -240,7 +240,7 @@ id	paper	file	line	section	printed	kind	data_file	row	column	extra	expr	script	n
 232	main	sec3_dilute.tex	13	III.A	6e4	count							lattice: 60 seeds of 1000 trajectories (scripts/sweeps/t1.toml)
 233	main	sec3_dilute.tex	13	III.A	30	param							design parameter or bound of a test, stated in the text
 234	main	sec3_dilute.tex	13	III.A	2000	param							design parameter or bound of a test, stated in the text
-235	main	sec3_dilute.tex	14	III.A	1.08e6	data	compute/ledger.tsv	pilot sweep \(D15\)|T1 sweep \(D23\)	sum:trajectories		a/1e6*1e6	scripts/tables/make_runs_table.py	trajectories of the pilot sweep and the T1 sweep (compute ledger)
+235	main	sec3_dilute.tex	14	III.A	1.08e6	data	compute/ledger.tsv	\tpilot sweep|\tT1 sweep	sum:trajectories		a/1e6*1e6	scripts/tables/make_runs_table.py	trajectories of the pilot sweep and the T1 sweep (compute ledger)
 236	main	sec3_dilute.tex	19	III.A, Table tab:t1	0.05	param							significance level and power used for the minimal detectable difference
 237	main	sec3_dilute.tex	20	III.A, Table tab:t1	0.8	param							significance level and power used for the minimal detectable difference
 238	main	sec3_dilute.tex	24	III.A, Table tab:t1	0.2	param							design parameter or bound of a test, stated in the text

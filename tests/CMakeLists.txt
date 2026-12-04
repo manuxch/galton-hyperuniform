@@ -98,6 +98,7 @@ if(Python3_Interpreter_FOUND)
   set_tests_properties(figures_py PROPERTIES SKIP_RETURN_CODE 77)
   add_test(NAME trap_count_py COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_trap_count.py ${PROJECT_SOURCE_DIR})
   add_test(NAME check_claims_py COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_check_claims.py ${PROJECT_SOURCE_DIR})
+  add_test(NAME array_manifest_py COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_array_manifest.py ${PROJECT_SOURCE_DIR})
   add_test(NAME launch_py
            COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_launch.py ${PROJECT_SOURCE_DIR} ${HG_BIN_DIR})
 endif()

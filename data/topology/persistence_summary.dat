@@ -1,4 +1,4 @@
-# alpha_persistence.py --arrays /tmp/claude-1000/-home-manuel-granular-hyperGalton2D/47df2b0d-a605-4b8c-b3c4-c11b9d537e6a/scratchpad/all/arrays/lx_series --grain 1.0 --margin 3.0
+# alpha_persistence.py --arrays runs/arrays/lx_series --grain 1.0 --margin 3.0
 # densities per unit area of the window [0, Lx) x [margin, Ly - margin]; lengths in d
 # columns: sha256_body class Lx N h1_density h1_death_mean h1_death_sd h1_death_q50 h1_death_q90 h1_death_q99 h1_death_max h1_pers_mean h1_pers2_density pores_density cages_density big_holes_density h0_death_mean h0_death_sd blocked_edges_per_obstacle clusters_per_obstacle cluster_weighted_size cluster_max_size frac_in_clusters_ge3 cluster_max_xext wall_radius w2_h0 w2_h1
 fc51e1fbc0a9e0971480df9bb6146d5d3ed7c4747a0ec8a344365f21b85f5b08 fluid 358.019 5364 0.294992 1.55625 0.167337 1.55829 1.77256 1.92238 2.09279 0.168192 0.0201814 0.294992 0 0.00040532 0.944472 0.171752 0.0947054 0.905295 1.19128 3 0.00279642 2.4102 1.18163 0.298314 0.202332

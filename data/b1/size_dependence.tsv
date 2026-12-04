@@ -1,4 +1,4 @@
-d_prime	Phi	n_arreglos	pile_stealthy	pile_fluid	delta_pile	lo_pile	hi_pile	delta_Tinf	lo_Tinf	hi_Tinf
+d_prime	Phi	n_arrays	pile_stealthy	pile_fluid	delta_pile	lo_pile	hi_pile	delta_Tinf	lo_Tinf	hi_Tinf
 1.0	0.003	12	0.0337	0.0513	-0.0176	-0.0377	0.0024	0.0011	-0.0044	0.0066
 1.0	0.01	12	0.0531	0.0666	-0.0135	-0.0372	0.0101	0.0017	-0.0048	0.0083
 1.0	0.03	12	0.1053	0.1115	-0.0062	-0.0368	0.0244	0.0003	-0.0074	0.0081

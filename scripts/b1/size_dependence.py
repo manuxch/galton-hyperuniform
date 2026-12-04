@@ -8,8 +8,7 @@ matched-fluid class of two outcomes (piles: the share of trapped grains that tou
 stationary transmission), their difference stealthy - fluid and its 95 % Welch interval over the arrangements
 (flow.py; the difference of the means is summed with math.fsum). Values are rounded to four
 decimals. DIR: run directories of scripts/sweeps/b1_dense.toml (default: runs/b1_results/b1_dense/runs). Both halves of the arrangements are used. The third column is the number of
-arrangements per class. Default output: data/b1/size_dependence.tsv. The published file has CRLF line ends and the
-column name n_arreglos for n_arrays; the script writes the CRLF and the English name.
+arrangements per class. Default output: data/b1/size_dependence.tsv. The file has CRLF line ends.
 """
 import argparse
 import csv

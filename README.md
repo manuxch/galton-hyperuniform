@@ -71,6 +71,7 @@ Reduced units everywhere: grain diameter d = 1, gravity g = 1, grain mass m = 1.
   (`pilot`, `lx_series`, `topology`, `t1`, `t2`, `s1`, `x1`, `b1`, `b1c`, `t3` to `t8`, `local`, `hp2`,
   `hp3`, `r1`); `scripts/sweeps/*.toml`: the sweep definitions, run with `scripts/launch.py` (locally
   or as SLURM job arrays) and bundled for a cluster with `scripts/bundle.py`.
+- `scripts/reproduce/`: the reproduction chain (`run_stage.sh`, `check_all.sh`, `compare_data.py`; see "Reproducing the paper").
 - `data/<stage>/`: the tables the analyses produced for the paper (expected results; the scripts
   write them with the same names, see `scripts/hgpaths.py`).
 - Some tables are compiled from the run outputs by `scripts/<stage>/tables.py` (`fluid_control`, `s1`,
@@ -100,7 +101,22 @@ Reduced units everywhere: grain diameter d = 1, gravity g = 1, grain mass m = 1.
 
 ## Reproducing the paper
 
-To be written.
+Three levels; `REPRODUCING.md` has the details of each, the cost of every stage and how the regenerated tables are compared with
+`data/`, and `PROVENANCE.md` says which binaries, seeds and generators produced the archived results and where reproduction cannot be exact.
+
+- **A. Figures from the tables** (seconds): `python3 scripts/figures/figures.py` draws every figure of the paper and of the Supplemental
+  Material from `data/`.
+- **B. Reduced check** (about 5 minutes on a workstation): `scripts/reproduce/check_all.sh` (`--quick`: about 2 minutes, part of `ctest` as
+  `reproduce_quick`). It builds nothing; it runs small simulations of one arrangement per family and compares them with the expected
+  tables within their statistical errors, regenerates a few arrangements and verifies them bit for bit against
+  `data/manifests/arrays_sha256.tsv`, recomputes the tables that follow from other tables, checks every printed number
+  (`scripts/tables/check_claims.py`), and draws the figures.
+- **C. Full reproduction** (1173 core-hours: 1030 of simulation and 144 of arrangement generation, 9883 runs; `data/compute/ledger.tsv`):
+  `scripts/reproduce/run_stage.sh STAGE` runs one stage (arrangements, sweeps, collection, analysis, comparison with `data/`), the stages
+  in dependency order `fluid_control pilot lx_series topology t1 t2 s1 x1 b1 b1c t3 t4 t5 t6 t7 t8 local hp2 hp3 dense_flow r1 g1_bruno2003`.
+  `-n` prints the commands without running, `-c` submits the sweeps to SLURM, `-s` only writes the batches. Tables that come from
+  re-simulated trajectories agree with the archived ones statistically, not digit by digit (the dynamics is chaotic); the comparison
+  says which rule it applied to each table.
 
 ## Licence
 

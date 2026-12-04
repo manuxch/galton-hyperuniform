@@ -1,0 +1,110 @@
+# How scripts/reproduce/compare_data.py compares each table that a reproduction chain regenerates with data/.
+# columns (tab-separated): stage  table  mode  rtol  atol  note
+# mode: numeric (deterministic given its inputs), exact (counts), stat (from re-simulated trajectories: statistical agreement),
+#       manual (not produced by the chain). The rtol and atol of the stat rows are a screen against gross errors, set a priori and not
+#       calibrated on a replicate run (see REPRODUCING.md). Every table of data/ has a row (compare_data.py --check-spec).
+b1	flow_all.txt	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit
+b1	flow_confirm.txt	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit
+b1	flow_dev.txt	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit
+b1	order.dat	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit
+b1	size_dependence.tsv	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit
+b1	trap_h0.txt	numeric	1e-06	1e-09	deterministic given the arrangements (manifest) and the tables it reads
+b1c	confirm.txt	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit
+b1c	delta.dat	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit
+calibration	effective_restitution.txt	numeric	0.001	1e-06	hyperGalton2D --calibrate; depends on the compiler flags of the engine
+calibration	precision_check.txt	manual	0	0	needs a second build against a single-precision Box2D (scripts/calibration/precision_check.sh)
+dense_flow	arrangements.dat	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit
+dense_flow	classes.dat	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit
+fluid_control	fluid_rho0.1_chi0.3.pot	manual	0	0	input of the generators; refitting is optional (FIT=1, 70 min on 12 threads) and not bit-reproducible across machines
+fluid_control	fluid_rho0.2_chi0.3.pot	manual	0	0	input of the generators; refitting is optional (FIT=1, 70 min on 12 threads) and not bit-reproducible across machines
+fluid_control	gr.dat	numeric	1e-06	1e-09	deterministic given the arrangements (manifest) and the tables it reads
+fluid_control	sk.dat	numeric	1e-06	1e-09	deterministic given the arrangements (manifest) and the tables it reads
+fluid_control	summary.dat	numeric	1e-06	1e-09	deterministic given the arrangements (manifest) and the tables it reads
+g1_bruno2003	g1_box2d_table.dat	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit
+g1_bruno2003	g1_collisions.dat	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit
+g1_bruno2003	g1_collisions_angles.dat	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit
+g1_bruno2003	g1_damping_table.dat	manual	0	0	not produced by the chain: an irregular set of 44 runs with plate drag (see the comment in stages/g1_bruno2003.sh)
+g1_bruno2003	g1_damping_transient.dat	manual	0	0	not produced by the chain: an irregular set of 44 runs with plate drag (see the comment in stages/g1_bruno2003.sh)
+g1_bruno2003	g1_event_collisions.dat	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit
+g1_bruno2003	g1_event_table.dat	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit
+g1_bruno2003	g1_transient.dat	stat	0.2	0.01	optional: needs the digitised Fig. 4 of Bruno et al. (HG_BRUNO_DATA, not distributed); computed from re-simulated runs: statistical agreement, not digit by digit
+g1_bruno2003	g1_transient_curves.dat	stat	0.2	0.01	optional: needs the digitised Fig. 4 of Bruno et al. (HG_BRUNO_DATA, not distributed); computed from re-simulated runs: statistical agreement, not digit by digit
+hp2	block_t5.txt	numeric	1e-06	1e-09	deterministic given the arrangements (manifest) and the tables it reads
+hp2	level2.txt	stat	0.2	0.01	optional: computed from re-simulated runs: statistical agreement, not digit by digit; needs the Python module gudhi
+hp2	tests.txt	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit; needs the Python module gudhi
+hp3	covariates.txt	numeric	1e-06	1e-09	deterministic given the arrangements (manifest) and the tables it reads
+hp3	figure.dat	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit
+hp3	level3.txt	numeric	1e-06	1e-09	deterministic given the arrangements (manifest) and the tables it reads
+hp3	tests.txt	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit
+local	descriptors.txt	numeric	1e-06	1e-09	deterministic given the arrangements (manifest) and the tables it reads
+local	development.txt	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit
+local	outcomes.txt	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit
+local	validation.txt	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit
+lx_series	capture_by_margin.dat	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit
+lx_series	compare_Lx177.808.txt	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit
+lx_series	compare_Lx358.019.txt	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit
+lx_series	compare_Lx45.6534.txt	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit
+lx_series	compare_Lx88.904.txt	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit
+lx_series	gamma.txt	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit
+lx_series	trap_capture.txt	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit
+lx_series	trap_descriptors.txt	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit
+lx_series	trap_sites_summary.dat	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit
+lx_series	traps.dat	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit
+lx_series	traps_fit.txt	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit
+r1	pile_means.txt	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit
+r1	reference_dense.txt	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit
+r1	reference_dilute.txt	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit
+r1	smoke.txt	manual	0	0	wall times of this machine (scripts/r1/smoke.py); not reproduced
+r1	tests.txt	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit
+s1	exit_hist.dat	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit
+s1	overlap_confirm.txt	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit
+s1	pilot_dld.txt	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit
+s1	sieve_confirm.txt	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit
+s1	sieve_dev.txt	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit
+s1	species_vs_rescaled.txt	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit
+summary	effects.txt	stat	0.2	0.01	built from the tables of the other stages (scripts/tables/make_effects.py)
+t1	collapse.txt	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit
+t1	descriptors.txt	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit
+t1	families.dat	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit
+t1	structure_rho0.1.txt	numeric	1e-06	1e-09	deterministic given the arrangements (manifest) and the tables it reads
+t1	structure_rho0.2.txt	numeric	1e-06	1e-09	deterministic given the arrangements (manifest) and the tables it reads
+t2	arrival_confirm.txt	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit; needs persistence2D
+t2	arrival_dev.txt	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit; needs persistence2D
+t2	barrier_capture_all.txt	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit; needs persistence2D
+t2	barrier_capture_confirm.txt	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit; needs persistence2D
+t2	barrier_capture_dev.txt	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit; needs persistence2D
+t2	by_arrival.txt	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit; needs persistence2D
+t2	by_barrier.txt	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit; needs persistence2D
+t2	trap_count.txt	exact	0	0	counts of V traps and persistence bars of the 482 T1 arrangements (needs persistence2D)
+t3	calibration.txt	numeric	1e-06	1e-09	optional: deterministic given the arrangements (manifest) and the tables it reads; optional step calib
+t3	confirm.txt	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit
+t3	delta.dat	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit
+t3	secondary.txt	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit
+t3	structure.txt	numeric	1e-06	1e-09	deterministic given the arrangements (manifest) and the tables it reads
+t4	confirm.txt	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit
+t4	delta.dat	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit
+t4	secondary.txt	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit
+t4	structure.txt	numeric	1e-06	1e-09	deterministic given the arrangements (manifest) and the tables it reads
+t5	confirm.txt	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit
+t5	response.dat	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit
+t5	structure.txt	numeric	1e-06	1e-09	deterministic given the arrangements (manifest) and the tables it reads
+t6	confirm.txt	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit
+t6	response.dat	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit
+t6	structure.txt	numeric	1e-06	1e-09	deterministic given the arrangements (manifest) and the tables it reads
+t7	confirm.txt	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit
+t7	piles.dat	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit
+t7	structure.txt	numeric	1e-06	1e-09	deterministic given the arrangements (manifest) and the tables it reads
+t8	confirm.txt	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit
+t8	gr_fluid_vs_stealthy.txt	numeric	1e-06	1e-09	deterministic given the arrangements (manifest) and the tables it reads
+t8	imc_residual.txt	manual	0	0	needs the six inverse-Monte-Carlo refits of the potential (about 6 core-hours, not bit-reproducible across machines); scripts/t8/imc_residual.py tabulates them
+t8	piles.dat	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit
+t8	structure.txt	numeric	1e-06	1e-09	deterministic given the arrangements (manifest) and the tables it reads
+topology	capture_clusters.txt	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit
+topology	class_separation.txt	numeric	1e-06	1e-09	deterministic given the arrangements (manifest) and the tables it reads
+topology	cluster_sizes.txt	numeric	1e-06	1e-09	deterministic given the arrangements (manifest) and the tables it reads
+topology	gudhi_crosscheck.txt	numeric	1e-06	1e-09	optional: deterministic given the arrangements (manifest) and the tables it reads; needs the Python module gudhi (not packaged in Debian)
+topology	h1_deaths.dat	numeric	1e-06	1e-09	deterministic given the arrangements (manifest) and the tables it reads
+topology	persistence_summary.dat	numeric	1e-06	1e-09	deterministic given the arrangements (manifest) and the tables it reads
+topology	regression.txt	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit
+topology	variance_scaling.txt	numeric	1e-06	1e-09	deterministic given the arrangements (manifest) and the tables it reads
+x1	mixing.txt	stat	0.2	0.01	computed from re-simulated runs: statistical agreement, not digit by digit

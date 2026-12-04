@@ -86,6 +86,15 @@ Reduced units everywhere: grain diameter d = 1, gravity g = 1, grain mass m = 1.
   `HYPER2D`, `P2D` for the external programs (default: those built by `scripts/setup_external.sh`).
   Sweep files may use `${HG_RUNS}`, `${HG_BIN_STATIC}`, ... in their paths. `python3 scripts/hgpaths.py`
   prints the resolved locations.
+- `data/claims.tsv` lists every number printed in the paper and its Supplemental Material (1817 rows):
+  where it is printed, its kind (`data`, `param`, `count`, `bound`, `literature`, `derived`,
+  `disagrees`, `untraced`) and, for the numbers that come from a table, the table, row and column that
+  give it. `python3 scripts/tables/check_claims.py` checks each one against `data/` (`pass`, `near`,
+  `mismatch`) and lists the claims no table of this repository holds (`untraced`); it exits with
+  status 1 on a mismatch, and `--strict` also fails on `untraced` and `disagrees`. It is a `ctest` test.
+- `data/manifests/arrays_sha256.tsv` has the `sha256_body` of every obstacle arrangement of the
+  paper's stages, and `scripts/tables/array_manifest.py verify` compares regenerated arrangements
+  with it; `data/manifests/README.md` says what is and is not checked.
 - The digitised points of Figs. 2-5 of Bruno et al. (Eur. Phys. J. E 11, 131 (2003)) are not
   distributed; `data/g1_bruno2003/README.md` says how to supply them.
 

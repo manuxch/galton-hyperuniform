@@ -1,0 +1,26 @@
+# ks_traps.py tag=lx_rho0.2: descriptive. Input data/ks/trap_depths_rho0.2.tsv.gz
+# stealthy vs fluid; arrangements 400 stealthy, 400 fluid; traps 62159 stealthy, 63467 fluid
+# permutations 20000 (seed 20261204), half-splits 10000; strata: box width Lx (4 blocks)
+# provenance: sha256 bdf5a6b490b92b02 trap_depths_rho0.2.tsv.gz
+# provenance of the input table:
+# provenance: persistence2D 1.1.0
+# Monte Carlo standard error of a permutation p: sqrt(p(1-p)/20000) (0.0019 at p=0.08, 0.0011 at p=0.023)
+## mean depth per class, mean over traps, SE and 95 % interval by arrangement bootstrap (control: published 0.139 and 0.141)
+stealthy arrangements 400 traps 62159 mean 0.13909 se_arr 0.00055 ci95 [0.13801, 0.14015]
+fluid arrangements 400 traps 63467 mean 0.14085 se_arr 0.00053 ci95 [0.13984, 0.14191]
+difference of means (fluid - stealthy) +0.00176 ci95 [+0.00027, +0.00322] (arrangement bootstrap)
+control: trap counts per depth bin equal those of t2/by_barrier.txt: True
+## KS two-sample on pooled trap depths, permutation of the class label between arrangements
+D = 0.00704; p_perm = 0.0772 +- 0.0019 (Monte Carlo; 20000 permutations); null D of the permutation: median 0.00462, 95th pct 0.00751, 99th pct 0.00899, max 0.01344
+sensitivity, no strata: p_perm = 0.0814 +- 0.0019; null D median 0.00462, 95th pct 0.00756
+difference of mean depths (fluid - stealthy) = +0.00176; two-sided p_perm = 0.0229 +- 0.0011; null sd 0.00077
+for comparison only (treats traps as independent; not valid): asymptotic KS p = 0.0886
+## per box width (permutation inside the width, 20000 perms): Lx, arrangements per class, traps per class, D, p, null95, class means and their difference (note the sign of the difference by width)
+45.653 100 100 4223 4388 D=0.01663 p=0.5695+-0.0035 null95=0.02834 mean_stealthy=0.13970 mean_fluid=0.13703 diff(fluid-stealthy)=-0.00267
+88.904 100 100 8319 8367 D=0.01069 p=0.7289+-0.0031 null95=0.02120 mean_stealthy=0.13952 mean_fluid=0.14021 diff(fluid-stealthy)=+0.00069
+177.808 100 100 16664 16736 D=0.00947 p=0.4230+-0.0035 null95=0.01453 mean_stealthy=0.13882 mean_fluid=0.14127 diff(fluid-stealthy)=+0.00244
+358.019 100 100 32953 33976 D=0.00926 p=0.1030+-0.0021 null95=0.01032 mean_stealthy=0.13903 mean_fluid=0.14130 diff(fluid-stealthy)=+0.00227
+## reference scale: D between two random halves of the arrangements of one class (same strata)
+## each half has half the arrangements, so D is larger by ~sqrt(2) than at the full size (the ratio of the median of the halves to the median of the permutation null is printed as a check); the columns "scaled" divide D by sqrt(2)
+stealthy: raw median 0.00653, 95th pct 0.01077; ratio median(halves)/median(null) = 1.41; scaled (D/sqrt2): median 0.00462, 95th pct 0.00762, 99th pct 0.00893; share of splits with D/sqrt2 >= D_obs: 0.0820 (raw, uncorrected: 0.4056)
+fluid: raw median 0.00651, 95th pct 0.01058; ratio median(halves)/median(null) = 1.41; scaled (D/sqrt2): median 0.00460, 95th pct 0.00748, 99th pct 0.00895; share of splits with D/sqrt2 >= D_obs: 0.0771 (raw, uncorrected: 0.3933)

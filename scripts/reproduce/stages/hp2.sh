@@ -1,4 +1,4 @@
-STAGE_DESC="HP level 2: the effective arrangement left by the trapped grains (persistent homology of the free gaps; Sec. IV.C)"
+STAGE_DESC="HP level 2: the effective arrangement left by the trapped grains (persistent homology of the free gaps); block of the T5 arrangements, read by hp3 and dense_flow"
 STAGE_ARRAYS=0
 STAGE_NEEDS="local, b1, b1c, t3, t4, t5 (arrangements and runs); the Python module gudhi for level2.py"
 

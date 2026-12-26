@@ -22,3 +22,5 @@ __pycache__/
 
 # digitised third-party data (see data/g1_bruno2003/README.md)
 data/g1_bruno2003/bruno2003_fig*.dat
+# Table 1 of Keppler et al. (see data/keppler/README.md)
+data/keppler/keppler2026_table1.dat

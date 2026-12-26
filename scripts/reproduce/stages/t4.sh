@@ -1,4 +1,4 @@
-STAGE_DESC="T4: stealthy arrangements with long-range density noise above L a, three cutoffs (Sec. IV.B, Table IV, Fig. 7)"
+STAGE_DESC="T4: stealthy arrangements with S(k) raised above a cutoff length L = 20, 5, 2.5 a (Fig. 8a; SI S12)"
 STAGE_SWEEPS=(t4)
 STAGE_ARRAYS=1
 STAGE_NEEDS="t1 (arrangements), b1c (runs)"

@@ -1,0 +1,7 @@
+# noise floor: persistence exceeded by at most one bar per field on average in 30 difference fields
+# columns: direction dim tau
+superlevel 0 0.70118
+superlevel 1 0.04234
+sublevel 0 0.76418
+sublevel 1 0.04138
+tau 0.76418

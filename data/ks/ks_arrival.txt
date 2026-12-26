@@ -1,0 +1,48 @@
+# ks_arrival.py: descriptive. Arrival energy E and angle phi at the V traps, stealthy chi=0.3 vs matched fluid, rho_O=0.2, L_x/a=80, T2 per-visit records
+# arrangements 100 stealthy + 100 fluid (dev half 92, confirm half 108); visits 3883180; fraction with E<=0: 0.0585; permutations 20000 (seed 20261207), half-splits 10000
+# provenance: inputs: sha256 of the list of the 800 traps.dat files 12c91f535f1706b8 (runs runs/t2_arrival/runs)
+# Monte Carlo standard error of a permutation p: sqrt(p(1-p)/20000); a p with no permutation reaching the observed value is reported as < 1/20001
+## control: T2b statistic (per-arrangement means, Welch) on the dev and confirm halves, against data/t2/arrival_{dev,confirm}.txt
+dev: 92 arrangements; relative difference of E -0.0255 [-0.0314, -0.0196] (published -0.0255 [-0.0314, -0.0196]); Holm p(E) 6.16e-17 (published 6.16e-17), p(phi) 2.04e-44 (published 2.04e-44); phi difference +1.2601 (published +1.2601); reproduces: True
+confirm: 108 arrangements; relative difference of E -0.0309 [-0.0364, -0.0254] (published -0.0309 [-0.0364, -0.0254]); Holm p(E) 1.65e-27 (published 1.65e-27), p(phi) 1.83e-54 (published 1.83e-54); phi difference +1.2703 (published +1.2703); reproduces: True
+## descriptive: pooled visits per class, quantiles of E (m g d) and of phi (degrees)
+E stealthy: q5=-0.0924 q25=1.8055 q50=3.1195 q75=4.6559 q95=9.7413 mean=3.6492
+E fluid: q5=-0.1599 q25=1.7132 q50=3.0278 q75=4.5952 q95=9.6394 mean=3.5655
+phi stealthy: q5=2.2317 q25=12.2108 q50=25.5045 q75=50.1323 q95=113.8713 mean=36.9148
+phi fluid: q5=2.3294 q25=12.4785 q50=26.2255 q75=52.2484 q95=117.8009 mean=38.1825
+## all 200 arrangements: 100 stealthy + 100 fluid arrangements; visits 1939453 stealthy, 1943727 fluid
+T2b statistics: relative difference of E (fluid/stealthy - 1) -0.0284 [-0.0325, -0.0244]; Welch t(log E) = -13.66, t(phi) = +21.06; mean phi difference +1.2656 deg; Holm p (normal tail) E 1.78e-42, phi 3.61e-98
+  permutation of the class between arrangements, per-arrangement mean of log E: |t| = 13.66; p = < 5.0e-05 (0 of 20000 permutations reach it); null |t| 95th pct 1.96, max 4.22
+  permutation of the class between arrangements, per-arrangement mean of phi: |t| = 21.06; p = < 5.0e-05 (0 of 20000 permutations reach it); null |t| 95th pct 1.97, max 4.29
+KS of E (pooled visits): D_grid = 0.02343 (exact D = 0.02343); p = < 5.0e-05 (0 of 20000 permutations reach it); null D: median 0.00205, 95th pct 0.00400, 99th pct 0.00507, max 0.00806; D attained at E = 2.8111 (F_stealthy - F_fluid = -0.02343); F_stealthy - F_fluid is positive on 0.00 of the grid
+  halves of stealthy (50 + 50): raw median 0.00224, scaled by 0.707: median 0.00158, 95th pct 0.00267, ratio median(raw)/median(null) = 1.09 (expected 1.41); share of splits with scaled D >= D_obs: 0.0000
+  halves of fluid (50 + 50): raw median 0.00239, scaled by 0.707: median 0.00169, 95th pct 0.00284, ratio median(raw)/median(null) = 1.17 (expected 1.41); share of splits with scaled D >= D_obs: 0.0000
+KS of phi (pooled visits): D_grid = 0.01417 (exact D = 0.01418); p = < 5.0e-05 (0 of 20000 permutations reach it); null D: median 0.00170, 95th pct 0.00297, 99th pct 0.00361, max 0.00550; D attained at phi = 51.8109 (F_stealthy - F_fluid = +0.01417); F_stealthy - F_fluid is positive on 1.00 of the grid
+  halves of stealthy (50 + 50): raw median 0.00204, scaled by 0.707: median 0.00144, 95th pct 0.00244, ratio median(raw)/median(null) = 1.20 (expected 1.41); share of splits with scaled D >= D_obs: 0.0000
+  halves of fluid (50 + 50): raw median 0.00210, scaled by 0.707: median 0.00148, 95th pct 0.00258, ratio median(raw)/median(null) = 1.23 (expected 1.41); share of splits with scaled D >= D_obs: 0.0000
+2D KS of (E, phi) on a 39 x 39 grid, four quadrants: D2 = 0.02363; p = < 5.0e-05 (0 of 20000 permutations reach it); null D2: median 0.00269, 95th pct 0.00456, max 0.00801
+chi^2 of homogeneity of the 10 x 10 pooled-quantile cells: chi2 = 3327 (99 dof nominal; null by permutation: median 201, 95th pct 330, max 717); p = < 5.0e-05 (0 of 20000 permutations reach it)
+## dev half: 46 stealthy + 46 fluid arrangements; visits 891800 stealthy, 884419 fluid
+T2b statistics: relative difference of E (fluid/stealthy - 1) -0.0255 [-0.0314, -0.0196]; Welch t(log E) = -8.36, t(phi) = +14.03; mean phi difference +1.2601 deg; Holm p (normal tail) E 6.16e-17, phi 2.04e-44
+  permutation of the class between arrangements, per-arrangement mean of log E: |t| = 8.36; p = < 5.0e-05 (0 of 20000 permutations reach it); null |t| 95th pct 2.01, max 4.71
+  permutation of the class between arrangements, per-arrangement mean of phi: |t| = 14.03; p = < 5.0e-05 (0 of 20000 permutations reach it); null |t| 95th pct 2.00, max 4.62
+KS of E (pooled visits): D_grid = 0.02258 (exact D = 0.02258); p = < 5.0e-05 (0 of 20000 permutations reach it); null D: median 0.00298, 95th pct 0.00572, 99th pct 0.00723, max 0.01272; D attained at E = 2.8111 (F_stealthy - F_fluid = -0.02258); F_stealthy - F_fluid is positive on 0.07 of the grid
+  halves of stealthy (23 + 23): raw median 0.00330, scaled by 0.707: median 0.00233, 95th pct 0.00385, ratio median(raw)/median(null) = 1.11 (expected 1.41); share of splits with scaled D >= D_obs: 0.0000
+  halves of fluid (23 + 23): raw median 0.00357, scaled by 0.707: median 0.00252, 95th pct 0.00416, ratio median(raw)/median(null) = 1.20 (expected 1.41); share of splits with scaled D >= D_obs: 0.0000
+KS of phi (pooled visits): D_grid = 0.01476 (exact D = 0.01477); p = < 5.0e-05 (0 of 20000 permutations reach it); null D: median 0.00254, 95th pct 0.00449, 99th pct 0.00543, max 0.00794; D attained at phi = 52.4567 (F_stealthy - F_fluid = +0.01476); F_stealthy - F_fluid is positive on 0.94 of the grid
+  halves of stealthy (23 + 23): raw median 0.00299, scaled by 0.707: median 0.00211, 95th pct 0.00362, ratio median(raw)/median(null) = 1.18 (expected 1.41); share of splits with scaled D >= D_obs: 0.0000
+  halves of fluid (23 + 23): raw median 0.00321, scaled by 0.707: median 0.00227, 95th pct 0.00385, ratio median(raw)/median(null) = 1.26 (expected 1.41); share of splits with scaled D >= D_obs: 0.0000
+2D KS of (E, phi) on a 39 x 39 grid, four quadrants: D2 = 0.02345; p = < 5.0e-05 (0 of 20000 permutations reach it); null D2: median 0.00401, 95th pct 0.00678, max 0.01312
+chi^2 of homogeneity of the 10 x 10 pooled-quantile cells: chi2 = 1653 (99 dof nominal; null by permutation: median 203, 95th pct 332, max 820); p = < 5.0e-05 (0 of 20000 permutations reach it)
+## confirm half: 54 stealthy + 54 fluid arrangements; visits 1047653 stealthy, 1059308 fluid
+T2b statistics: relative difference of E (fluid/stealthy - 1) -0.0309 [-0.0364, -0.0254]; Welch t(log E) = -10.87, t(phi) = +15.59; mean phi difference +1.2703 deg; Holm p (normal tail) E 1.65e-27, phi 1.83e-54
+  permutation of the class between arrangements, per-arrangement mean of log E: |t| = 10.87; p = < 5.0e-05 (0 of 20000 permutations reach it); null |t| 95th pct 2.00, max 4.27
+  permutation of the class between arrangements, per-arrangement mean of phi: |t| = 15.59; p = < 5.0e-05 (0 of 20000 permutations reach it); null |t| 95th pct 2.00, max 4.53
+KS of E (pooled visits): D_grid = 0.02415 (exact D = 0.02416); p = < 5.0e-05 (0 of 20000 permutations reach it); null D: median 0.00282, 95th pct 0.00559, 99th pct 0.00708, max 0.01052; D attained at E = 2.8165 (F_stealthy - F_fluid = -0.02415); F_stealthy - F_fluid is positive on 0.00 of the grid
+  halves of stealthy (27 + 27): raw median 0.00308, scaled by 0.707: median 0.00218, 95th pct 0.00363, ratio median(raw)/median(null) = 1.09 (expected 1.41); share of splits with scaled D >= D_obs: 0.0000
+  halves of fluid (27 + 27): raw median 0.00324, scaled by 0.707: median 0.00229, 95th pct 0.00390, ratio median(raw)/median(null) = 1.15 (expected 1.41); share of splits with scaled D >= D_obs: 0.0000
+KS of phi (pooled visits): D_grid = 0.01377 (exact D = 0.01378); p = < 5.0e-05 (0 of 20000 permutations reach it); null D: median 0.00229, 95th pct 0.00404, 99th pct 0.00484, max 0.00711; D attained at phi = 49.6921 (F_stealthy - F_fluid = +0.01377); F_stealthy - F_fluid is positive on 1.00 of the grid
+  halves of stealthy (27 + 27): raw median 0.00280, scaled by 0.707: median 0.00198, 95th pct 0.00333, ratio median(raw)/median(null) = 1.22 (expected 1.41); share of splits with scaled D >= D_obs: 0.0000
+  halves of fluid (27 + 27): raw median 0.00279, scaled by 0.707: median 0.00197, 95th pct 0.00345, ratio median(raw)/median(null) = 1.22 (expected 1.41); share of splits with scaled D >= D_obs: 0.0000
+2D KS of (E, phi) on a 39 x 39 grid, four quadrants: D2 = 0.02423; p = < 5.0e-05 (0 of 20000 permutations reach it); null D2: median 0.00362, 95th pct 0.00616, max 0.01061
+chi^2 of homogeneity of the 10 x 10 pooled-quantile cells: chi2 = 1898 (99 dof nominal; null by permutation: median 198, 95th pct 319, max 722); p = < 5.0e-05 (0 of 20000 permutations reach it)

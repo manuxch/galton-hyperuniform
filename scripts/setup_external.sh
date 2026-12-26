@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Fetch and build the external tools used by the paper-1 workflows, under external/.
+# Fetch and build the external tools used by the stages of the paper, under external/.
 # Nothing is installed system-wide: sources are the git submodules in external/, build trees are
 # in external/build/<name>, executables end up in external/build/<name>/ as well.
 #
@@ -8,7 +8,7 @@
 # hyperuniform2D  (hyper2D): generator of stealthy hyperuniform patterns, pinned at tag v2.2.0.
 #                 Needs only g++ and cmake.
 # persistence2D   persistent homology of the free space of an arrangement (stage T2), pinned at
-#                 tag v0.4.2 (height_exact bars identical to 0.2.0 at 40a973b, the version used for the published data). Needs the GUDHI headers (>= 3.10; not packaged in Debian) and the
+#                 tag v1.1.0. Needs the GUDHI headers (>= 3.10; not packaged in Debian) and the
 #                 Boost headers (libboost-dev). If GUDHI is not in a standard prefix, point CMake
 #                 to it with GUDHI_DIR=<dir with GUDHIConfig.cmake> or GUDHI_INCLUDE_DIRS=<include
 #                 dir> in the environment. With "all", a failure to configure persistence2D is a

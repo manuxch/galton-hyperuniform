@@ -1,4 +1,4 @@
-STAGE_DESC="T3: matched fluid with the V traps of its arrangement moved apart (Sec. IV.B, Table IV)"
+STAGE_DESC="T3: matched fluid with the V traps of its arrangement moved apart (SI S12)"
 STAGE_SWEEPS=(t3)
 STAGE_ARRAYS=1
 STAGE_NEEDS="t1 (arrangements), b1c (runs)"

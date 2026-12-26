@@ -39,19 +39,6 @@ def read_structure(path):
     return out
 
 
-def read_families(path):
-    """Family means of the observables (data/t1/families.dat): {(rho, family): {column: (value, standard error)}}."""
-    hdr = [l for l in open(path) if l.startswith('# columns')][0].split(':')[1].split()
-    t = {}
-    for line in open(path):
-        if line.startswith('#'):
-            continue
-        f = line.split()
-        t[(f[0], f[1])] = {h: (float(f[i]), float(f[i + 1]) if i + 1 < len(f) and hdr[i + 1] == 'se' else 0.0)
-                           for i, h in enumerate(hdr) if i >= 2 and h != 'se'}
-    return t
-
-
 def read_gamma(path):
     """Width series (data/lx_series/gamma.txt): ({(observable, class): rows per width}, {(observable, class): gamma triple})."""
     width, gamma = {}, {}
@@ -123,20 +110,6 @@ def read_potential(path):
             k, v = line[2:].split(':', 1)
             h[k.strip()] = v.strip()
     return h, np.loadtxt(path)
-
-
-def read_effects(path):
-    """Summary table of relative effects (data/summary/effects.txt, written by scripts/tables/make_effects.py).
-
-    Rows: regime, name, effect (%), lower and upper end of the 95 % interval (%), arrangements per class, source.
-    """
-    rows = []
-    for line in open(path):
-        if line.startswith('#') or not line.strip():
-            continue
-        f = [x.strip() for x in line.split('|')]
-        rows.append(dict(regime=f[0], name=f[1], m=float(f[2]), lo=float(f[3]), hi=float(f[4]), n=f[5], source=f[6]))
-    return rows
 
 
 def rows_of(path):

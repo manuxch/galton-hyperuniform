@@ -1,4 +1,4 @@
-# sha256_body of every obstacle arrangement of the stages of paper 1 (scripts/tables/array_manifest.py make)
+# sha256_body of every obstacle arrangement of the stages of the paper (scripts/tables/array_manifest.py make)
 # columns: stage file sha256_body; file is relative to the directory of its stage; separator: tab
 pilot	rho0.1/fit/fluid_fit.obs	996a56353682b20198a0a193c005679536308ff2cb8dfee3d89ae6ee5e32731e
 pilot	rho0.1/fit/stage1.obs	db6e089e42a35823b7c0aead056aebc7238d39f154a66929b6a3306927ff133d

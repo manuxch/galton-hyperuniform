@@ -1,0 +1,7 @@
+# sensitivity.py: power of the permutation KS test to a rescaling delta of one class (simulated on the real data)
+depth lx_rho0.2: null95 of D 0.00751; delta_50 = 0.0155 (1.6 %); power by delta [400 simulations, Monte Carlo SE <= 0.025]: 0:0.04 0.008:0.16 0.012:0.28 0.016:0.53 0.02:0.71 0.024:0.88 0.03:1.00
+dx d'=0.4 S1: null95 of D 0.02046; delta_50 = 0.0548 (5.5 %); power by delta [600 simulations, Monte Carlo SE <= 0.020]: 0:0.06 0.03:0.14 0.045:0.32 0.06:0.60 0.075:0.82 0.09:0.97 0.11:1.00 0.14:1.00 0.18:1.00
+dx d'=0.6 S1: null95 of D 0.02012; delta_50 = 0.0527 (5.3 %); power by delta [600 simulations, Monte Carlo SE <= 0.020]: 0:0.06 0.03:0.15 0.045:0.37 0.06:0.62 0.075:0.84 0.09:0.98 0.11:1.00 0.14:1.00 0.18:1.00
+dx d'=0.8 S1: null95 of D 0.02072; delta_50 = 0.0549 (5.5 %); power by delta [600 simulations, Monte Carlo SE <= 0.020]: 0:0.05 0.03:0.15 0.045:0.34 0.06:0.58 0.075:0.89 0.09:0.98 0.11:1.00 0.14:1.00 0.18:1.00
+dx d'=1 S1: null95 of D 0.02384; delta_50 = 0.0645 (6.5 %); power by delta [600 simulations, Monte Carlo SE <= 0.020]: 0:0.06 0.03:0.12 0.045:0.21 0.06:0.44 0.075:0.65 0.09:0.90 0.11:0.98 0.14:1.00 0.18:1.00
+dx d'=1.2 S1: null95 of D 0.03310; delta_50 = 0.0895 (9.0 %); power by delta [600 simulations, Monte Carlo SE <= 0.020]: 0:0.05 0.03:0.06 0.045:0.12 0.06:0.17 0.075:0.30 0.09:0.51 0.11:0.70 0.14:0.95 0.18:1.00

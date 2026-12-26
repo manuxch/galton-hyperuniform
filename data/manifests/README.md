@@ -1,6 +1,6 @@
 # Manifests
 
-`arrays_sha256.tsv` lists the `sha256_body` of every obstacle arrangement of the stages of paper 1 (3723 files: pilot, lx_series, t1, s1,
+`arrays_sha256.tsv` lists the `sha256_body` of every obstacle arrangement of the stages of the paper (3723 files: pilot, lx_series, t1, s1,
 b1, b1c, fluid_control, t3, t4, t5, t6, t7, t8; every `.obs` file under the directory of the stage, including the intermediate patterns
 of the fluid fits in `pilot`). The columns are the stage, the name of the file relative to the directory of its stage, and the hash.
 The hash is that of the body of the file (the `x y` records after the header, no normalisation), the value the header declares and the
@@ -23,5 +23,4 @@ binary that wrote it: the static binaries of the stages were built at different 
 rebuilt binary with another compiler or flags gives a different (equally valid) trajectory. The trajectory files are not distributed
 (they are too large), and the tables of `data/` hold only the numbers derived from them, not the per-run provenance. A table of
 expected hashes would therefore check the binary rather than the physics. What is checked instead is that the same seed gives the same
-output with the same binary (`simulation`, `board`, `dense` tests) and that every printed number agrees with the
-tables (`scripts/tables/check_claims.py`).
+output with the same binary (`simulation`, `board`, `dense` tests).

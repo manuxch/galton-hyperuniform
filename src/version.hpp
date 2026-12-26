@@ -7,7 +7,7 @@
 
 namespace hg {
 
-/// Program version (CMake project version), e.g. "0.1.0".
+/// Program version (CMake project version), e.g. "1.0.0".
 [[nodiscard]] std::string program_version();
 
 /// git describe --always --dirty at build time, or "unknown".

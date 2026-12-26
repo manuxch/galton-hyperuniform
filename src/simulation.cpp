@@ -31,11 +31,52 @@ int obstacle_index(b2ShapeId shape) {
     return v == 0 ? -1 : static_cast<int>(v - 1);
 }
 
+/// The shapes are given exactly when the parameters name a shapes file.
+const StaticShapes* consistent_shapes(const Params& p, const Obstacles& obs, const StaticShapes* shapes) {
+    if (p.shapes_file && !shapes) throw std::runtime_error("shapes_file is set but no static shapes were given to the run");
+    if (!p.shapes_file && shapes) throw std::runtime_error("static shapes were given but shapes_file is not set");
+    if (shapes) check_against_obstacles(*shapes, obs);
+    return shapes;
+}
+
+/// Header lines about the static shapes (empty without them, so that the files of runs without shapes are unchanged).
+std::string shapes_header(const DiluteRun& run, const Params& p) {
+    const StaticShapes* sh = run.shapes();
+    if (!sh) return {};
+    const RunSummary& s = run.summary();
+    std::string h = std::format("# shapes_file: {}\n# shapes_sha256_body: {}\n# shapes: {} ({} gate)\n", sh->source, sh->sha256_body,
+                                sh->shapes.size(), sh->n_gate());
+    if (p.hopper_fill)
+        h += std::format("# hopper_fill: true\n# hopper_settle_time: {}\n# t_release: {}\n# release_max_speed: {}\n# gate_shapes_removed: {}\n",
+                         format_double(p.hopper_settle_time), format_double(s.t_release), format_double(s.release_max_speed), s.gate_removed);
+    return h;
+}
+
 }  // namespace
 
-DiluteRun::DiluteRun(const Params& p, const Obstacles& obs)
-    : p_(p), species_(species_list(p)), obs_(obs), board_(std::make_unique<Board>(p, obs)), rng_(p.seed) {
+DiluteRun::DiluteRun(const Params& p, const Obstacles& obs, const StaticShapes* shapes)
+    : p_(p), species_(species_list(p)), obs_(obs), shapes_(shapes ? std::optional<StaticShapes>(*shapes) : std::nullopt),
+      board_(std::make_unique<Board>(p, obs, consistent_shapes(p, obs, shapes))),
+      rng_(p.seed) {
     dense_ = p.mode == Mode::Dense;
+    if (shapes_) {
+        if (p_.hopper_fill && shapes_->n_gate() == 0)
+            throw std::runtime_error(std::format("{}: hopper_fill is on but the file has no shape tagged 'gate'", shapes_->source));
+        if (!p_.hopper_fill && shapes_->n_gate() > 0)
+            throw std::runtime_error(std::format("{}: the file has shapes tagged 'gate' but hopper_fill is off (the gate would never open)", shapes_->source));
+        if (p_.output.bins_file && shapes_->n_bins() == 0)
+            throw std::runtime_error(std::format("{}: bins_file is set but the file declares no bins", shapes_->source));
+        if (shapes_->count_line_y) {
+            count_line_ = *shapes_->count_line_y + board_->geometry().band_bottom;
+            // The line must be crossed downwards by the grains: below the injection height and above the absorbing line (world y = 0).
+            if (!(count_line_ > 0.0 && count_line_ < board_->geometry().y_inject))
+                throw std::runtime_error(std::format(
+                    "{}: count_line_y = {} (world {}) is outside the open interval (0, {}) between the absorbing line and the injection height (world)",
+                    shapes_->source, format_double(*shapes_->count_line_y), format_double(count_line_), format_double(board_->geometry().y_inject)));
+        }
+        filling_ = p_.hopper_fill;
+        settle_steps_ = static_cast<long>(std::ceil(p_.hopper_settle_time / p_.solver.time_step - 1e-9));
+    }
     check_injection(*board_, p_);
     if (dense_ && p_.output.collision_file) throw std::runtime_error("collision_file is not available in dense mode");
     log_collisions_ = p_.output.collision_file.has_value();
@@ -227,6 +268,20 @@ void DiluteRun::finish(Live& g, bool trapped) {
     }
 }
 
+void DiluteRun::release_gate() {
+    double vmax = 0.0;
+    for (const auto& g : grains_) {
+        if (!g.alive) continue;
+        const b2Vec2 v = b2Body_GetLinearVelocity(g.grain.body);
+        vmax = std::max(vmax, std::hypot(double(v.x), double(v.y)));
+    }
+    summary_.gate_removed = board_->open_gate();
+    summary_.t_release = time();
+    summary_.release_max_speed = vmax;
+    filling_ = false;
+    last_feed_step_ = summary_.steps;   // the horizon, and the quiet window, count from the release
+}
+
 void DiluteRun::end_dense(const char* reason) {
     for (auto& g : grains_)
         if (g.alive) finish(g, true);
@@ -310,6 +365,21 @@ bool DiluteRun::step() {
                 visits_->observe(g.traj.id, age(g), xr, y, v.x, v.y);
             }
         }
+        if (shapes_ && shapes_->n_bins() > 0) {
+            if (!g.have_prev) {
+                g.px = pos.x;
+                g.py = y;
+                g.have_prev = true;
+            }
+            if (g.traj.bin_entry < 0 && y < count_line_ && g.py >= count_line_) {
+                const double f = (g.py - count_line_) / (g.py - y);   // fraction of the step at which the line is crossed
+                g.traj.x_cross = g.px + f * (double(pos.x) - g.px);
+                g.traj.t_cross = time() - (1.0 - f) * p_.solver.time_step;
+                g.traj.bin_entry = shapes_->bin_of(g.traj.x_cross);
+            }
+            g.px = pos.x;
+            g.py = y;
+        }
         for (std::size_t d = 0; d < p_.sample_depths.size(); ++d)
             if (std::isnan(g.traj.dx_depth[d]) && y < geo.band_top - p_.sample_depths[d]) {
                 g.traj.dx_depth[d] = pos.x - static_cast<double>(g.jumps) * geo.Lx - g.traj.x_inject;
@@ -333,10 +403,12 @@ bool DiluteRun::step() {
         end_dense("empty");
         return false;
     }
+    if (filling_ && next_id_ >= p_.n_grains && summary_.steps - last_feed_step_ >= settle_steps_) release_gate();
     if (summary_.steps - last_feed_step_ >= max_steps_) {
         end_dense("horizon");
         return false;
     }
+    if (filling_) return true;   // the gate is closed: only the horizon can end the run
     if (p_.quiet_window > 0.0 && next_id_ >= p_.n_grains &&
         static_cast<double>(summary_.steps - std::max(last_feed_step_, last_exit_step_)) * p_.solver.time_step >= p_.quiet_window) {
         end_dense("quiet");
@@ -473,6 +545,7 @@ void write_trajectories(const std::string& path, const DiluteRun& run, const Par
     header += std::format("# seed: {}\n# n_grains: {}\n# exited: {}\n# trapped: {}\n# steps: {}\n# t_end: {}\n",
                           p.seed, run.trajectories().size(), s.exited, s.trapped, s.steps, format_double(s.t_end));
     header += std::format("# wraps: {}\n# forced_wraps: {}\n", s.wraps, s.forced_wraps);
+    header += shapes_header(run, p);
     if (p.mode == Mode::Dense)
         header += std::format("# mode: dense\n# feed_rate: {}\n# n_grains_requested: {}\n# fed: {}\n# feed_rejected: {}\n# feed_blocked_steps: {}\n"
                               "# max_feed_credit: {}\n# stop: {}\n",
@@ -505,6 +578,7 @@ void write_state(const std::string& path, const DiluteRun& run, const Params& p,
     out << std::format("# seed: {}\n# mode: {}\n# grains: {}\n# t_end: {}\n", p.seed, to_string(p.mode), run.trajectories().size(),
                        format_double(s.t_end));
     if (p.mode == Mode::Dense) out << std::format("# stop: {}\n", s.stop);
+    out << shapes_header(run, p);
     out << "# x, y, vx, vy: at exit, or at the end of the run (dense) or when trapped (dilute); x in [0, Lx)\n";
     out << "# columns: id species t_inject trapped x y vx vy\n";
     std::vector<const Trajectory*> rows;
@@ -514,6 +588,36 @@ void write_state(const std::string& path, const DiluteRun& run, const Params& p,
     for (const Trajectory* t : rows)
         out << std::format("{} {} {} {} {} {} {} {}\n", t->id, t->species, num(t->t_inject), t->trapped ? 1 : 0, num(t->x_exit),
                            num(t->y_end), num(t->vx_end), num(t->vy_end));
+}
+
+void write_bins(const std::string& path, const DiluteRun& run, const Params& p, const Obstacles& obs, const std::string& provenance) {
+    const StaticShapes* sh = run.shapes();
+    if (!sh || sh->n_bins() == 0) throw std::runtime_error("write_bins: the run has no bins (shapes file with bin_edges and count_line_y)");
+    std::ofstream out(path);
+    if (!out) throw std::runtime_error(std::format("{}: cannot write the bins file", path));
+    const RunSummary& s = run.summary();
+    out << provenance;
+    out << std::format("# obstacle_file: {}\n# obstacle_sha256_body: {}\n", obs.source, obs.sha256_body);
+    out << std::format("# seed: {}\n# mode: {}\n# grains: {}\n# t_end: {}\n", p.seed, to_string(p.mode), run.trajectories().size(), format_double(s.t_end));
+    if (p.mode == Mode::Dense) out << std::format("# stop: {}\n", s.stop);
+    out << shapes_header(run, p);
+    std::string edges;
+    for (const double e : sh->bin_edges) edges += (edges.empty() ? "" : " ") + format_double(e);
+    out << std::format("# bins: {}\n# bin_edges: {}\n# count_line_y: {} (frame of the obstacle file; world {})\n", sh->n_bins(), edges,
+                       format_double(*sh->count_line_y), format_double(*sh->count_line_y + run.board().geometry().band_bottom));
+    out << "# bin_entry: bin (0-based, from the left) of the abscissa at which the centre first crossed the counting line downwards, -1 if never\n";
+    out << "# bin_rest: bin of the final abscissa if the grain ends below the counting line, -1 if it ends above it\n";
+    out << "# columns: id bin_entry x_cross t_cross bin_rest x_rest y_rest trapped\n";
+    std::vector<const Trajectory*> rows;
+    for (const auto& t : run.trajectories()) rows.push_back(&t);
+    std::sort(rows.begin(), rows.end(), [](const Trajectory* a, const Trajectory* b) { return a->id < b->id; });
+    const double line_world = *sh->count_line_y + run.board().geometry().band_bottom;
+    const auto num = [](double v) { return std::isfinite(v) ? std::format("{:.9g}", v) : std::string("nan"); };
+    for (const Trajectory* t : rows) {
+        const int rest = t->y_end < line_world ? sh->bin_of(t->x_exit) : -1;
+        out << std::format("{} {} {} {} {} {} {} {}\n", t->id, t->bin_entry, num(t->x_cross), num(t->t_cross), rest, num(t->x_exit), num(t->y_end),
+                           t->trapped ? 1 : 0);
+    }
 }
 
 void write_trap_visits(const std::string& path, const DiluteRun& run, const Params& p, const Obstacles& obs,

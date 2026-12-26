@@ -1,0 +1,31 @@
+# ks_gr.py set=t1_0.1: descriptive. g(r) of each pattern from array_stats (.stats)
+# stealthy chi=0.3: 30 patterns; matched fluid: 30 patterns; a = 3.162278; 250 bins of a/50 up to 4.99 a; bins non-empty: 244; fit range r<3a: 144 bins, beyond: 100 bins
+# provenance: inputs: sha256 of the list of the 60 .stats files 91c75afe527d1dca
+# provenance: array_stats of the inputs: ['6f4e1ea-dirty'] (program array_stats 0.1.0)
+# reading: the fluid potential was FITTED to the mean g(r) of the eight stealthy patterns of fc for r<3a: the test on r<3a checks the quality of the fit and its transfer; it is not an independent hypothesis. r>3a is not constrained by the fit.
+# permutation: 20000 random labellings between patterns (seed 20261205)
+## per range: statistic, observed value, p value of the permutation, null scale. T_chi = sum t^2 (bins), T_max = max |t|.
+## columns: range | bins | T_chi_obs | p_chi | null T_chi: mean sd median 95th 99th, effective independent bins 2m^2/v | T_max_obs | p_max | null T_max median 95th
+fit r<3a | 144 | 305.1 | < 5.0e-05 (0 of 20000 permutations reach it) | 149.1 18.7 148.0 181.4 197.0 nu_eff=126.6 | 4.07 | 0.0192 +- 0.0010 | 2.93 3.79
+beyond 3a<r<=5a | 100 | 3867.7 | < 5.0e-05 (0 of 20000 permutations reach it) | 103.1 46.0 89.2 197.0 283.6 nu_eff=10.1 | 16.91 | < 5.0e-05 (0 of 20000 permutations reach it) | 2.63 3.60
+shell 0a-1a | 44 | 101.4 | < 5.0e-05 (0 of 20000 permutations reach it) | 45.5 10.0 44.8 63.3 72.3 nu_eff=41.4 | 3.32 | 0.0640 +- 0.0017 | 2.49 3.41
+shell 1a-2a | 50 | 105.9 | 0.0001 +- 0.0001 | 51.7 10.6 51.0 70.5 79.5 nu_eff=47.7 | 3.19 | 0.1057 +- 0.0022 | 2.54 3.46
+shell 2a-3a | 50 | 97.9 | 0.0003 +- 0.0001 | 51.8 11.0 51.1 71.1 80.6 nu_eff=44.6 | 4.07 | 0.0064 +- 0.0006 | 2.54 3.45
+shell 3a-4a | 50 | 2712.4 | < 5.0e-05 (0 of 20000 permutations reach it) | 51.5 27.9 43.1 106.6 159.8 nu_eff=6.8 | 16.91 | < 5.0e-05 (0 of 20000 permutations reach it) | 2.35 3.37
+shell 4a-5a | 50 | 1155.2 | < 5.0e-05 (0 of 20000 permutations reach it) | 51.6 20.2 46.7 91.2 127.5 nu_eff=13.0 | 8.37 | < 5.0e-05 (0 of 20000 permutations reach it) | 2.43 3.43
+## Holm over the five shells (descriptive follow-up, same permutations): p_chi adjusted 0a-1a:0.0002 1a-2a:0.0002 2a-3a:0.0003 3a-4a:0.0002 4a-5a:0.0002 ; p_max adjusted 0a-1a:0.1280 1a-2a:0.1280 2a-3a:0.0192 3a-4a:0.0002 4a-5a:0.0002
+halves of stealthy (15 vs 15 patterns), T_chi fit r<3a: median 154.0, 95th 188.3; ratio median(halves)/median(null) = 1.04; share of splits with T_chi >= observed 0.0000
+halves of stealthy (15 vs 15 patterns), T_chi beyond 3a<r<=5a: median 106.3, 95th 139.0; ratio median(halves)/median(null) = 1.19; share of splits with T_chi >= observed 0.0000
+halves of fluid (15 vs 15 patterns), T_chi fit r<3a: median 154.2, 95th 188.4; ratio median(halves)/median(null) = 1.04; share of splits with T_chi >= observed 0.0000
+halves of fluid (15 vs 15 patterns), T_chi beyond 3a<r<=5a: median 106.6, 95th 135.2; ratio median(halves)/median(null) = 1.20; share of splits with T_chi >= observed 0.0000
+## control of the supplement (Sec. S4): relative difference (fluid/stealthy - 1) of the mean g(r) in a window, bootstrap over patterns (95 % interval)
+window 0.8a-1.2a (20 bins): +0.76 % [-0.03, +1.53]
+window 1.3a-1.7a (20 bins): -0.46 % [-1.11, +0.22]
+window 0.0a-3.0a (150 bins): +0.17 % [+0.12, +0.22]
+window 3.0a-3.1a (5 bins): +18.07 % [+17.05, +19.10]
+window 3.3a-3.6a (15 bins): -8.69 % [-9.15, -8.23]
+window 3.9a-4.3a (20 bins): +5.99 % [+5.62, +6.33]
+window 4.6a-5.0a (20 bins): -4.36 % [-4.65, -4.08]
+## jump of the class-mean g across r_c = 3a: bins centred at 2.9900a and 3.0100a
+stealthy: g = 1.0278 -> 1.0416, ratio 1.013
+fluid: g = 1.0655 -> 1.2881, ratio 1.209

@@ -1,0 +1,31 @@
+# ks_gr.py set=fc: descriptive. g(r) of each pattern from array_stats (.stats)
+# stealthy chi=0.3: 8 patterns; matched fluid: 12 patterns; a = 2.236068; 250 bins of a/50 up to 4.99 a; bins non-empty: 242; fit range r<3a: 142 bins, beyond: 100 bins
+# provenance: inputs: sha256 of the list of the 20 .stats files 293f1f47e480aff2
+# provenance: array_stats of the inputs: ['9765c51-dirty'] (program array_stats 0.1.0)
+# reading: the fluid potential was FITTED to the mean g(r) of the eight stealthy patterns of fc for r<3a: the test on r<3a checks the quality of the fit and its transfer; it is not an independent hypothesis. r>3a is not constrained by the fit.
+# permutation: 20000 random labellings between patterns (seed 20261205); exact enumeration of the 125970 labellings (no Monte Carlo error)
+## per range: statistic, observed value, p value of the permutation, null scale. T_chi = sum t^2 (bins), T_max = max |t|.
+## columns: range | bins | T_chi_obs | p_chi | null T_chi: mean sd median 95th 99th, effective independent bins 2m^2/v | T_max_obs | p_max | null T_max median 95th
+fit r<3a | 142 | 128.0 | 0.951 (exact) | 162.7 22.3 161.4 201.4 219.9 nu_eff=106.0 | 2.76 | 0.862 (exact) | 3.27 4.50 [random 20000 check: p_chi 0.9516 +- 0.0015, p_max 0.8605 +- 0.0024]
+beyond 3a<r<=5a | 100 | 3014.0 | 7.94e-06 (exact) | 115.7 87.9 86.9 297.8 455.2 nu_eff=3.5 | 15.04 | 7.94e-06 (exact) | 2.75 4.20 [random 20000 check: p_chi < 5.0e-05 (0 of 20000 permutations reach it), p_max < 5.0e-05 (0 of 20000 permutations reach it)]
+shell 0a-1a | 42 | 50.0 | 0.408 (exact) | 48.3 11.9 47.2 69.5 81.2 nu_eff=32.8 | 2.76 | 0.459 (exact) | 2.70 3.90 [random 20000 check: p_chi 0.4089 +- 0.0035, p_max 0.4589 +- 0.0035]
+shell 1a-2a | 50 | 34.3 | 0.978 (exact) | 57.3 13.2 56.2 80.6 92.9 nu_eff=37.9 | 2.74 | 0.518 (exact) | 2.77 4.02 [random 20000 check: p_chi 0.9793 +- 0.0010, p_max 0.5138 +- 0.0035]
+shell 2a-3a | 50 | 43.7 | 0.866 (exact) | 57.1 12.6 56.0 79.4 90.9 nu_eff=41.4 | 2.40 | 0.766 (exact) | 2.75 3.99 [random 20000 check: p_chi 0.8690 +- 0.0024, p_max 0.7647 +- 0.0030]
+shell 3a-4a | 50 | 2023.5 | 7.94e-06 (exact) | 57.9 51.6 41.5 162.2 254.6 nu_eff=2.5 | 15.04 | 7.94e-06 (exact) | 2.37 3.83 [random 20000 check: p_chi < 5.0e-05 (0 of 20000 permutations reach it), p_max < 5.0e-05 (0 of 20000 permutations reach it)]
+shell 4a-5a | 50 | 990.4 | 7.94e-06 (exact) | 57.8 37.5 46.6 132.0 202.2 nu_eff=4.8 | 12.02 | 7.94e-06 (exact) | 2.55 3.97 [random 20000 check: p_chi < 5.0e-05 (0 of 20000 permutations reach it), p_max < 5.0e-05 (0 of 20000 permutations reach it)]
+## Holm over the five shells (descriptive follow-up, same permutations): p_chi adjusted 0a-1a:1.0000 1a-2a:1.0000 2a-3a:1.0000 3a-4a:0.0000 4a-5a:0.0000 ; p_max adjusted 0a-1a:1.0000 1a-2a:1.0000 2a-3a:1.0000 3a-4a:0.0000 4a-5a:0.0000
+halves of stealthy (4 vs 4 patterns), T_chi fit r<3a: median 211.0, 95th 317.7; ratio median(halves)/median(null) = 1.31; share of splits with T_chi >= observed 1.0000
+halves of stealthy (4 vs 4 patterns), T_chi beyond 3a<r<=5a: median 149.2, 95th 230.5; ratio median(halves)/median(null) = 1.72; share of splits with T_chi >= observed 0.0000
+halves of fluid (6 vs 6 patterns), T_chi fit r<3a: median 175.1, 95th 234.2; ratio median(halves)/median(null) = 1.09; share of splits with T_chi >= observed 0.9800
+halves of fluid (6 vs 6 patterns), T_chi beyond 3a<r<=5a: median 122.2, 95th 170.4; ratio median(halves)/median(null) = 1.41; share of splits with T_chi >= observed 0.0000
+## control of the supplement (Sec. S4): relative difference (fluid/stealthy - 1) of the mean g(r) in a window, bootstrap over patterns (95 % interval)
+window 0.8a-1.2a (20 bins): +0.58 % [-0.19, +1.30]
+window 1.3a-1.7a (20 bins): -0.12 % [-0.98, +0.79]
+window 0.0a-3.0a (150 bins): +0.16 % [+0.10, +0.23]
+window 3.0a-3.1a (5 bins): +17.61 % [+16.38, +18.96]
+window 3.3a-3.6a (15 bins): -9.37 % [-9.92, -8.86]
+window 3.9a-4.3a (20 bins): +6.36 % [+6.01, +6.69]
+window 4.6a-5.0a (20 bins): -4.46 % [-4.90, -4.05]
+## jump of the class-mean g across r_c = 3a: bins centred at 2.9900a and 3.0100a
+stealthy: g = 1.0612 -> 1.0443, ratio 0.984
+fluid: g = 1.0813 -> 1.3045, ratio 1.206

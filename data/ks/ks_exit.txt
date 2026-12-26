@@ -1,0 +1,85 @@
+# ks_exit.py: descriptive. S1 trajectories runs/s1/runs
+# arrangements: 20 stealthy, 20 fluid; one run (500 grains) per arrangement and size; 200 runs; permutations 20000 (seed 20261204), half-splits 10000
+# provenance: sha256 6323a482e95d5bf0 exit_hist.dat
+# Monte Carlo standard error of a permutation p: sqrt(p(1-p)/20000) (0.0019 at p=0.07, 0.0031 at p=0.25, 0.0035 at p=0.5); the exact p of the confirmation half have none
+## control 1: aggregated histograms against data/s1/exit_hist.dat (counts per 1-unit bin, n exited, n in range)
+stealthy d'=0.4: n_exited 9975 (published 9975), histogram identical: True
+fluid d'=0.4: n_exited 9958 (published 9958), histogram identical: True
+stealthy d'=0.6: n_exited 9848 (published 9848), histogram identical: True
+fluid d'=0.6: n_exited 9835 (published 9835), histogram identical: True
+stealthy d'=0.8: n_exited 9318 (published 9318), histogram identical: True
+fluid d'=0.8: n_exited 9289 (published 9289), histogram identical: True
+stealthy d'=1: n_exited 7703 (published 7703), histogram identical: True
+fluid d'=1: n_exited 7565 (published 7565), histogram identical: True
+stealthy d'=1.2: n_exited 4245 (published 4245), histogram identical: True
+fluid d'=1.2: n_exited 4256 (published 4256), histogram identical: True
+control 1 passed: True
+## control 2: ratio of sd of dx stealthy/fluid, geometric mean over arrangements, interval 2 SE of the log (S1c formula, own implementation)
+confirm half d'=0.4: 0.983 [0.951, 1.016] (12 stealthy, 5 fluid arrangements); published 0.983 [0.951, 1.016] reproduced: True
+confirm half d'=0.6: 0.971 [0.950, 0.993] (12 stealthy, 5 fluid arrangements); published 0.971 [0.950, 0.993] reproduced: True
+confirm half d'=0.8: 0.987 [0.941, 1.036] (12 stealthy, 5 fluid arrangements); published 0.987 [0.941, 1.036] reproduced: True
+confirm half d'=1: 0.991 [0.940, 1.046] (12 stealthy, 5 fluid arrangements); published 0.991 [0.940, 1.046] reproduced: True
+confirm half d'=1.2: 0.969 [0.927, 1.014] (12 stealthy, 5 fluid arrangements); published 0.969 [0.927, 1.014] reproduced: True
+dev half d'=0.4: 1.014 [0.986, 1.042] (8 stealthy, 15 fluid arrangements); published 1.014 [0.986, 1.042] reproduced: True
+dev half d'=0.6: 1.001 [0.971, 1.032] (8 stealthy, 15 fluid arrangements); published 1.001 [0.971, 1.032] reproduced: True
+dev half d'=0.8: 1.027 [0.994, 1.062] (8 stealthy, 15 fluid arrangements); published 1.027 [0.994, 1.062] reproduced: True
+dev half d'=1: 0.996 [0.968, 1.026] (8 stealthy, 15 fluid arrangements); published 0.996 [0.968, 1.026] reproduced: True
+dev half d'=1.2: 0.969 [0.934, 1.005] (8 stealthy, 15 fluid arrangements); published 0.969 [0.934, 1.005] reproduced: True
+both halves d'=0.4: 1.008 [0.986, 1.031] (20 stealthy, 20 fluid arrangements)
+both halves d'=0.6: 0.990 [0.971, 1.011] (20 stealthy, 20 fluid arrangements)
+both halves d'=0.8: 1.011 [0.988, 1.035] (20 stealthy, 20 fluid arrangements)
+both halves d'=1: 1.001 [0.978, 1.024] (20 stealthy, 20 fluid arrangements)
+both halves d'=1.2: 0.973 [0.942, 1.004] (20 stealthy, 20 fluid arrangements)
+control 2 passed: True
+## KS on pooled grains, permutation of the class label between arrangements (20 stealthy vs 20 fluid)
+columns: d' grains_stealthy grains_fluid D p_perm p_holm | null D median, 95th, 99th pct
+0.4 9975 9958 D=0.01520 p=0.2508+-0.0031 p_holm=0.8358 | null 0.01223 0.02046 0.02436
+0.6 9848 9835 D=0.01927 p=0.0704+-0.0018 p_holm=0.3522 | null 0.01210 0.02012 0.02389
+0.8 9318 9289 D=0.01033 p=0.7378+-0.0031 p_holm=0.8358 | null 0.01265 0.02072 0.02457
+1 7703 7565 D=0.01700 p=0.2920+-0.0032 p_holm=0.8358 | null 0.01426 0.02384 0.02860
+1.2 4245 4256 D=0.02500 p=0.2089+-0.0029 p_holm=0.8358 | null 0.01888 0.03310 0.04056
+any size differs (min-p over the five sizes, same permutations): p = 0.3026
+## chi-square of homogeneity of the 1-unit histograms (bins merged to >= 20 pooled grains; two overflow bins), same permutations
+columns: d' bins chi2 p_perm p_holm | null chi2 median, 95th pct (asymptotic: bins - 1 dof)
+0.4 104 chi2=95.09 p=0.7104+-0.0032 p_holm=1.0000 | null 102.59 126.36 (dof 103)
+0.6 90 chi2=97.76 p=0.3195+-0.0033 p_holm=1.0000 | null 90.86 117.00 (dof 89)
+0.8 82 chi2=74.59 p=0.6073+-0.0035 p_holm=1.0000 | null 77.84 99.45 (dof 81)
+1 73 chi2=73.51 p=0.3594+-0.0034 p_holm=1.0000 | null 69.36 90.17 (dof 72)
+1.2 63 chi2=66.94 p=0.3349+-0.0033 p_holm=1.0000 | null 62.05 81.79 (dof 62)
+any size differs (min-p over the five sizes): p = 0.8593
+## confirmation half alone (the half of the published 0.97-0.99): 12 stealthy and 5 fluid arrangements; exact permutation p over all C(17,5) = 6188 assignments of the class label (no Monte Carlo error). Observed value included; chi2 bins re-merged (>= 20 grains) on the pooled grains of this half. Holm over the five sizes.
+columns: d' D p_exact | chi2 (bins) p_exact | (Holm adjusted p: KS, chi2)
+0.4 D=0.02089 p=0.4034 | chi2=78.49 (92 bins) p=0.7587 | holm 1.0000 0.9163
+0.6 D=0.03870 p=0.0228 | chi2=106.00 (79 bins) p=0.0787 | holm 0.1139 0.3148
+0.8 D=0.01437 p=0.8613 | chi2=97.48 (72 bins) p=0.0255 | holm 1.0000 0.1277
+1 D=0.02883 p=0.2206 | chi2=60.40 (63 bins) p=0.3054 | holm 0.8824 0.9163
+1.2 D=0.03566 p=0.3988 | chi2=52.61 (53 bins) p=0.4131 | holm 1.0000 0.9163
+note: chosen after the fact (it is the half the draft quotes) and unadjusted p are not to be read alone; Holm is over the five sizes only.
+## pairing check (R4): Pearson/Spearman correlation across the 20 index pairs (arrNNN of stealthy and fluid) of per-arrangement statistics
+d'=0.4 log sd dx: pearson -0.32, spearman -0.34
+d'=0.4 mean dx: pearson -0.01, spearman -0.07
+d'=0.4 fraction exited: pearson -0.07, spearman -0.15
+d'=0.6 log sd dx: pearson +0.20, spearman +0.16
+d'=0.6 mean dx: pearson +0.19, spearman +0.15
+d'=0.6 fraction exited: pearson -0.17, spearman -0.09
+d'=0.8 log sd dx: pearson -0.26, spearman -0.18
+d'=0.8 mean dx: pearson +0.33, spearman +0.25
+d'=0.8 fraction exited: pearson -0.25, spearman -0.26
+d'=1 log sd dx: pearson +0.15, spearman +0.14
+d'=1 mean dx: pearson +0.30, spearman +0.41
+d'=1 fraction exited: pearson -0.43, spearman -0.41
+d'=1.2 log sd dx: pearson -0.10, spearman +0.12
+d'=1.2 mean dx: pearson -0.28, spearman -0.37
+d'=1.2 fraction exited: pearson -0.11, spearman -0.07
+## reference scale: statistic between two random halves (10 + 10 arrangements) of one class (10000 splits)
+## each half has half the arrangements, so D is ~sqrt(2) larger than at the full size: "scaled" is D/sqrt(2) (under the null the chi2 is ~ its degrees of freedom whatever the sample size, so it needs no scaling)
+stealthy d'=0.4: D raw median 0.01606 (ratio to null median 1.31); scaled D/sqrt2: median 0.01136, 95th 0.01763, share of splits with D/sqrt2 >= D_obs 0.1521 (raw, uncorrected 0.5717); chi2 half-split: median 101.40, 95th 126.14, share >= chi2_obs 0.6669
+stealthy d'=0.6: D raw median 0.01629 (ratio to null median 1.35); scaled D/sqrt2: median 0.01152, 95th 0.01912, share of splits with D/sqrt2 >= D_obs 0.0472 (raw, uncorrected 0.3065); chi2 half-split: median 91.20, 95th 114.71, share >= chi2_obs 0.3131
+stealthy d'=0.8: D raw median 0.01634 (ratio to null median 1.29); scaled D/sqrt2: median 0.01155, 95th 0.01795, share of splits with D/sqrt2 >= D_obs 0.6577 (raw, uncorrected 0.9507); chi2 half-split: median 79.45, 95th 101.71, share >= chi2_obs 0.6607
+stealthy d'=1: D raw median 0.02085 (ratio to null median 1.46); scaled D/sqrt2: median 0.01475, 95th 0.02499, share of splits with D/sqrt2 >= D_obs 0.3433 (raw, uncorrected 0.7257); chi2 half-split: median 68.10, 95th 87.68, share >= chi2_obs 0.3126
+stealthy d'=1.2: D raw median 0.02582 (ratio to null median 1.37); scaled D/sqrt2: median 0.01826, 95th 0.03115, share of splits with D/sqrt2 >= D_obs 0.1750 (raw, uncorrected 0.5378); chi2 half-split: median 58.39, 95th 74.75, share >= chi2_obs 0.1927
+fluid d'=0.4: D raw median 0.01809 (ratio to null median 1.48); scaled D/sqrt2: median 0.01279, 95th 0.02238, share of splits with D/sqrt2 >= D_obs 0.3158 (raw, uncorrected 0.6905); chi2 half-split: median 104.11, 95th 127.64, share >= chi2_obs 0.7366
+fluid d'=0.6: D raw median 0.01721 (ratio to null median 1.42); scaled D/sqrt2: median 0.01217, 95th 0.01975, share of splits with D/sqrt2 >= D_obs 0.0611 (raw, uncorrected 0.3528); chi2 half-split: median 90.92, 95th 116.48, share >= chi2_obs 0.3205
+fluid d'=0.8: D raw median 0.01942 (ratio to null median 1.53); scaled D/sqrt2: median 0.01373, 95th 0.02281, share of splits with D/sqrt2 >= D_obs 0.7962 (raw, uncorrected 0.9772); chi2 half-split: median 76.23, 95th 96.54, share >= chi2_obs 0.5514
+fluid d'=1: D raw median 0.01968 (ratio to null median 1.38); scaled D/sqrt2: median 0.01392, 95th 0.02209, share of splits with D/sqrt2 >= D_obs 0.2567 (raw, uncorrected 0.6860); chi2 half-split: median 70.00, 95th 91.19, share >= chi2_obs 0.3834
+fluid d'=1.2: D raw median 0.02716 (ratio to null median 1.44); scaled D/sqrt2: median 0.01920, 95th 0.03475, share of splits with D/sqrt2 >= D_obs 0.2396 (raw, uncorrected 0.5954); chi2 half-split: median 66.01, 95th 87.89, share >= chi2_obs 0.4723

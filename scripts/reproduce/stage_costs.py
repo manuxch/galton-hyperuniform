@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Cost of reproducing each stage of paper 1 (level C), from data/compute/ledger.tsv.
+"""Cost of reproducing each stage (level C of REPRODUCING.md), from data/compute/ledger.tsv.
 
     stage_costs.py [--ledger data/compute/ledger.tsv] [--markdown]
 
 One row per stage of the chain (scripts/reproduce/run_stage.sh list): runs, trajectories, core-hours of simulation and of arrangement
 generation. The ledger rows are grouped by their segment; the segments that cover more than one stage are split by the item text.
 Core-hours are single-thread CPU time (the sum of the wall times of single-threaded runs); the wall time on N cores is about
-core-hours / N plus the queue. Stages with no row (topology, x1, local, hp2, hp3, dense_flow, summary, calibration) run no simulation: they
+core-hours / N plus the queue. Stages with no row (topology, x1, local, hp2, hp3, dense_flow, ks, calibration; the six runs of videos are not in the ledger) run no simulation: they
 analyse the runs of the other stages.
 """
 import argparse
@@ -24,8 +24,10 @@ RULES = [
     ('B1C', '', 'b1c'), ('B1', '', 'b1'),
     ('T3', '', 't3'), ('T4', '', 't4'), ('T5', '', 't5'), ('T6', '', 't6'), ('T7', '', 't7'), ('T8', '', 't8'),
     ('R1b', '', 'r1'), ('R1', '', 'r1'),
+    ('AC', '', 'ac'), ('EX', '', 'ex'), ('EX_TRI', '', 'ex'), ('HPT_EX', '', 'crossing_field'), ('KP', '', 'keppler'),
 ]
-ORDER = ['fluid_control', 'pilot', 'lx_series', 't1', 't2', 's1', 'b1', 'b1c', 't3', 't4', 't5', 't6', 't7', 't8', 'r1', 'g1_bruno2003']
+ORDER = ['fluid_control', 'pilot', 'lx_series', 't1', 't2', 'ac', 's1', 'b1', 'b1c', 't3', 't4', 't5', 't6', 't7', 't8', 'r1', 'ex', 'crossing_field',
+         'g1_bruno2003', 'keppler']
 
 
 def main():

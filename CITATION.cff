@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it and the paper it belongs to.
+type: software
+title: "galton-hyperuniform: simulations of grains falling through ordered, disordered and hyperuniform arrays of obstacles"
+version: 1.0.0
+license: GPL-3.0-only
+repository-code: https://github.com/manuxch/galton-hyperuniform
+authors:
+  - family-names: Carlevaro
+    given-names: C. Manuel
+    email: manuel@iflysib.unlp.edu.ar
+    affiliation: Instituto de Física de Líquidos y Sistemas Biológicos (CONICET-UNLP), La Plata, Argentina
+keywords:
+  - granular flow
+  - obstacle arrays
+  - Galton board
+  - hyperuniformity
+  - Box2D

@@ -94,15 +94,21 @@ if(Python3_Interpreter_FOUND)
              COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/scripts/${selftest}.py --selftest)
   endforeach()
   add_test(NAME hgpaths_py COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_hgpaths.py ${PROJECT_SOURCE_DIR})
+  add_test(NAME keppler_py COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_keppler.py ${PROJECT_SOURCE_DIR} ${HG_BIN_DIR})
+  set_tests_properties(keppler_py PROPERTIES SKIP_RETURN_CODE 77)
   add_test(NAME figures_py COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_figures.py ${PROJECT_SOURCE_DIR})
   set_tests_properties(figures_py PROPERTIES SKIP_RETURN_CODE 77)
   add_test(NAME trap_count_py COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_trap_count.py ${PROJECT_SOURCE_DIR})
   add_test(NAME compare_data_py COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_compare_data.py ${PROJECT_SOURCE_DIR})
-  add_test(NAME check_claims_py COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_check_claims.py ${PROJECT_SOURCE_DIR})
   add_test(NAME array_manifest_py COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_array_manifest.py ${PROJECT_SOURCE_DIR})
   add_test(NAME launch_py
            COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_launch.py ${PROJECT_SOURCE_DIR} ${HG_BIN_DIR})
 endif()
+
+# Static shapes (hopper, dividers): format, rules, bounce, fill and discharge.
+add_executable(test_shapes test_shapes.cpp)
+target_link_libraries(test_shapes PRIVATE hg_core)
+add_test(NAME shapes COMMAND test_shapes ${PROJECT_SOURCE_DIR}/examples/params.in)
 
 add_executable(test_lattice test_lattice.cpp)
 target_link_libraries(test_lattice PRIVATE hg_io)

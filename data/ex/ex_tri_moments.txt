@@ -1,0 +1,54 @@
+# input: runs/ex, 300 runs; simulator hyperGalton2D 0.1.0 git a2-frozen-35-g2553509 box2d 3.2.0 (double)
+# input: sha256 (first 16) manifest.dat 7fa8916c77197613, sweep.toml c690303b6685a70d, sha of the 300 sha256 of trajectories.dat (in name order) 4ed70a69336111ef
+# input: runs/ex_tri, 60 runs; simulator hyperGalton2D 0.1.0 git a2-frozen-35-g2553509 box2d 3.2.0 (double); obstacle sha256_body 9791c61eb8e11dd82318f521cb87e063fed09853617a71ea498e029246ce1d89
+# input: sha256 (first 16) manifest.dat 1d1e9bab947b0acc, sweep.toml 036e7c731ee4176c, sha of the 60 sha256 of trajectories.dat (in name order) b169bb6622cfe9c3
+# EX_TRI summary (descriptive). lattice: pooled 20 seeds, SE = seed bootstrap; classes: pooled 10 arrangements, SE = arrangement bootstrap
+## feed rate 0.000312891
+triangular mean_dx=-0.10956(0.082) sd_dx=16.486(0.039) skew_dx=0.0038945(0.0078) exkurt_dx=-0.031376(0.016) transm=1(0) mean_lnt=4.5876(0.00052) sd_lnt=0.11923(0.00055) q50_t=99.283(0.07) q99_t=124(0.15) n_exit=40000
+stealthy   mean_dx=0.018204(0.4) sd_dx=13.031(0.11) skew_dx=-0.010773(0.046) exkurt_dx=0.13034(0.068) transm=0.98491(0.00078) mean_lnt=4.6066(0.0086) sd_lnt=0.484(0.022) q50_t=93.982(0.43) q99_t=1935(3.3e+02) n_exit=98491
+fluid      mean_dx=0.63597(0.54) sd_dx=13.232(0.11) skew_dx=-0.047953(0.041) exkurt_dx=-0.0031848(0.053) transm=0.98453(0.0007) mean_lnt=4.6151(0.01) sd_lnt=0.49821(0.024) q50_t=94.123(0.19) q99_t=2055.1(2.4e+02) n_exit=98453
+  position mean_dx: lattice -0.10956 (sd between seeds 0.369); 8 of the 20 EX arrangements are below; range of the 20 arrangements [-1.7443, 4.1157], mean 0.32677, sd 1.59
+  position sd_dx: lattice 16.486 (sd between seeds 0.184); 20 of the 20 EX arrangements are below; range of the 20 arrangements [12.049, 13.727], mean 13.04, sd 0.357
+  position exkurt_dx: lattice -0.031376 (sd between seeds 0.0779); 5 of the 20 EX arrangements are below; range of the 20 arrangements [-0.29313, 0.53815], mean 0.10689, sd 0.212
+  position transm: lattice 1 (sd between seeds 0); 20 of the 20 EX arrangements are below; range of the 20 arrangements [0.9801, 0.9888], mean 0.98472, sd 0.00243
+  position mean_lnt: lattice 4.5876 (sd between seeds 0.00239); 3 of the 20 EX arrangements are below; range of the 20 arrangements [4.5629, 4.6918], mean 4.6109, sd 0.031
+  position sd_lnt: lattice 0.11923 (sd between seeds 0.00251); 0 of the 20 EX arrangements are below; range of the 20 arrangements [0.38146, 0.66575], mean 0.48548, sd 0.0708
+  position q50_t: lattice 99.283 (sd between seeds 0.348); 20 of the 20 EX arrangements are below; range of the 20 arrangements [92.012, 96.58], mean 94.056, sd 1.07
+  position q99_t: lattice 124 (sd between seeds 0.685); 0 of the 20 EX arrangements are below; range of the 20 arrangements [766.53, 3443.8], mean 1892.8, sd 835
+## feed rate 0.000938673
+triangular mean_dx=-0.14055(0.079) sd_dx=16.499(0.062) skew_dx=-0.0062142(0.013) exkurt_dx=-0.066227(0.022) transm=1(0) mean_lnt=4.5816(0.00057) sd_lnt=0.11698(0.00054) q50_t=98.56(0.069) q99_t=123.09(0.25) n_exit=40000
+stealthy   mean_dx=0.023835(0.42) sd_dx=12.889(0.12) skew_dx=-0.012556(0.045) exkurt_dx=0.16742(0.065) transm=0.98504(0.00072) mean_lnt=4.5789(0.0078) sd_lnt=0.3633(0.02) q50_t=93.342(0.44) q99_t=786.62(1.5e+02) n_exit=98504
+fluid      mean_dx=0.54208(0.5) sd_dx=13.141(0.13) skew_dx=-0.071534(0.051) exkurt_dx=0.013644(0.056) transm=0.98359(0.00057) mean_lnt=4.5851(0.0062) sd_lnt=0.36281(0.013) q50_t=93.538(0.2) q99_t=747.25(73) n_exit=98359
+  position mean_dx: lattice -0.14055 (sd between seeds 0.358); 8 of the 20 EX arrangements are below; range of the 20 arrangements [-1.731, 3.7764], mean 0.28184, sd 1.55
+  position sd_dx: lattice 16.499 (sd between seeds 0.289); 20 of the 20 EX arrangements are below; range of the 20 arrangements [12.008, 13.733], mean 12.926, sd 0.387
+  position exkurt_dx: lattice -0.066227 (sd between seeds 0.0984); 5 of the 20 EX arrangements are below; range of the 20 arrangements [-0.25476, 0.51907], mean 0.13292, sd 0.21
+  position transm: lattice 1 (sd between seeds 0); 20 of the 20 EX arrangements are below; range of the 20 arrangements [0.9808, 0.9879], mean 0.98431, sd 0.00223
+  position mean_lnt: lattice 4.5816 (sd between seeds 0.00261); 10 of the 20 EX arrangements are below; range of the 20 arrangements [4.5395, 4.6308], mean 4.5821, sd 0.0226
+  position sd_lnt: lattice 0.11698 (sd between seeds 0.00242); 0 of the 20 EX arrangements are below; range of the 20 arrangements [0.29016, 0.4705], mean 0.35905, sd 0.0511
+  position q50_t: lattice 98.56 (sd between seeds 0.339); 20 of the 20 EX arrangements are below; range of the 20 arrangements [91.301, 95.883], mean 93.447, sd 1.08
+  position q99_t: lattice 123.09 (sd between seeds 0.94); 0 of the 20 EX arrangements are below; range of the 20 arrangements [374.31, 1556.6], mean 758.3, sd 335
+## feed rate 0.003128911
+triangular mean_dx=0.031439(0.057) sd_dx=16.126(0.053) skew_dx=-0.015762(0.011) exkurt_dx=-0.061278(0.021) transm=1(0) mean_lnt=4.5572(0.00067) sd_lnt=0.11171(0.00043) q50_t=96.087(0.076) q99_t=119.56(0.17) n_exit=40000
+stealthy   mean_dx=0.04022(0.4) sd_dx=12.676(0.11) skew_dx=-0.021635(0.048) exkurt_dx=0.20466(0.073) transm=0.98177(0.0014) mean_lnt=4.5432(0.0055) sd_lnt=0.25605(0.012) q50_t=91.439(0.37) q99_t=345.55(44) n_exit=98177
+fluid      mean_dx=0.42289(0.47) sd_dx=12.982(0.12) skew_dx=-0.053661(0.046) exkurt_dx=0.04442(0.058) transm=0.97987(0.0017) mean_lnt=4.5533(0.0067) sd_lnt=0.26577(0.01) q50_t=91.87(0.29) q99_t=373.81(33) n_exit=97987
+  position mean_dx: lattice 0.031439 (sd between seeds 0.257); 11 of the 20 EX arrangements are below; range of the 20 arrangements [-1.9357, 3.8205], mean 0.22957, sd 1.44
+  position sd_dx: lattice 16.126 (sd between seeds 0.242); 20 of the 20 EX arrangements are below; range of the 20 arrangements [11.888, 13.564], mean 12.75, sd 0.391
+  position exkurt_dx: lattice -0.061278 (sd between seeds 0.095); 3 of the 20 EX arrangements are below; range of the 20 arrangements [-0.26607, 0.59091], mean 0.1673, sd 0.221
+  position transm: lattice 1 (sd between seeds 0); 20 of the 20 EX arrangements are below; range of the 20 arrangements [0.9679, 0.9879], mean 0.98082, sd 0.00512
+  position mean_lnt: lattice 4.5572 (sd between seeds 0.00307); 13 of the 20 EX arrangements are below; range of the 20 arrangements [4.5172, 4.5935], mean 4.5483, sd 0.0205
+  position sd_lnt: lattice 0.11171 (sd between seeds 0.00197); 0 of the 20 EX arrangements are below; range of the 20 arrangements [0.19648, 0.33541], mean 0.25802, sd 0.0356
+  position q50_t: lattice 96.087 (sd between seeds 0.347); 20 of the 20 EX arrangements are below; range of the 20 arrangements [89.746, 93.506], mean 91.658, sd 1.11
+  position q99_t: lattice 119.56 (sd between seeds 0.811); 0 of the 20 EX arrangements are below; range of the 20 arrangements [193.89, 610.87], mean 351.82, sd 116
+## KS (observable rate class: D [95 % seed bootstrap], median D of one seed, p_seed, null median/95, D between arrangements min/med/max)
+dx 0.000312891 stealthy D=0.0648 [0.0612,0.0686] Dseed_med=0.0692 p_seed=0.0000 null=0.0155/0.0291 Darr=0.0303/0.0595/0.1315
+dx 0.000312891 fluid    D=0.0664 [0.0621,0.0705] Dseed_med=0.0693 p_seed=0.0000 null=0.0169/0.0338 Darr=0.0299/0.0691/0.1442
+dx 0.000938673 stealthy D=0.0693 [0.0664,0.0734] Dseed_med=0.0757 p_seed=0.0000 null=0.0161/0.0298 Darr=0.0292/0.0584/0.1459
+dx 0.000938673 fluid    D=0.0674 [0.0638,0.0719] Dseed_med=0.0685 p_seed=0.0001 null=0.0173/0.0340 Darr=0.0366/0.0763/0.1374
+dx 0.003128911 stealthy D=0.0662 [0.0649,0.0699] Dseed_med=0.0730 p_seed=0.0000 null=0.0164/0.0304 Darr=0.0245/0.0566/0.1416
+dx 0.003128911 fluid    D=0.0622 [0.0597,0.0654] Dseed_med=0.0659 p_seed=0.0000 null=0.0167/0.0322 Darr=0.0268/0.0589/0.1471
+t  0.000312891 stealthy D=0.1937 [0.1889,0.1988] Dseed_med=0.1987 p_seed=0.0000 null=0.0197/0.0521 Darr=0.0115/0.0490/0.1157
+t  0.000312891 fluid    D=0.1891 [0.1842,0.1942] Dseed_med=0.1941 p_seed=0.0000 null=0.0179/0.0468 Darr=0.0136/0.0241/0.0573
+t  0.000938673 stealthy D=0.1914 [0.1873,0.1962] Dseed_med=0.1949 p_seed=0.0000 null=0.0195/0.0519 Darr=0.0133/0.0472/0.1086
+t  0.000938673 fluid    D=0.1852 [0.1813,0.1899] Dseed_med=0.1883 p_seed=0.0000 null=0.0176/0.0467 Darr=0.0134/0.0209/0.0567
+t  0.003128911 stealthy D=0.1783 [0.1723,0.1843] Dseed_med=0.1804 p_seed=0.0000 null=0.0185/0.0479 Darr=0.0120/0.0483/0.0917
+t  0.003128911 fluid    D=0.1611 [0.1555,0.1671] Dseed_med=0.1633 p_seed=0.0000 null=0.0180/0.0450 Darr=0.0180/0.0348/0.0708

@@ -1,4 +1,4 @@
-STAGE_DESC="B1: dense monodisperse survey, four grain sizes and four feed rates; the dilute reference (Sec. IV, Supplement S7)"
+STAGE_DESC="B1: dense survey, four grain sizes and four feed rates, and the dilute reference (Figs. 5 and 7; SI S12)"
 STAGE_SWEEPS=(b1_dense b1_dilute)
 STAGE_ARRAYS=1
 STAGE_NEEDS="t1 (arrangements)"

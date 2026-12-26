@@ -16,13 +16,20 @@
 /// image shifted by ±Lx, so that a grain near one edge feels the obstacles beyond it; grains are
 /// wrapped back into [0, Lx) by periodic.hpp. With walls_x, static segments at x = 0 and x = Lx
 /// span the whole height.
+///
+/// Optional static shapes (static_shapes.hpp): circles, capsules and convex polygons, one static body each, in the frame of
+/// the obstacle file (shifted up by band_bottom like the pins), with the wall material and filter. Those tagged `gate` can be
+/// removed with open_gate().
 
 #pragma once
+
+#include <vector>
 
 #include <box2d/box2d.h>
 
 #include "obstacles_io.hpp"
 #include "params.hpp"
+#include "static_shapes.hpp"
 
 namespace hg {
 
@@ -44,7 +51,9 @@ struct Geometry {
 /// The world and its static content. Owns the world: destroying the Board destroys it.
 class Board {
 public:
-    Board(const Params& p, const Obstacles& obs);
+    /// `shapes` (optional, may be null) is read, not kept. Throws std::runtime_error if a shape is outside the world box
+    /// (x in [-3, Lx + 3], y in [0, top] once shifted).
+    Board(const Params& p, const Obstacles& obs, const StaticShapes* shapes = nullptr);
     ~Board();
     Board(const Board&) = delete;
     Board& operator=(const Board&) = delete;
@@ -53,12 +62,17 @@ public:
     [[nodiscard]] const Geometry& geometry() const { return geo_; }
     [[nodiscard]] int n_obstacles() const { return n_obstacles_; }
     [[nodiscard]] int n_ghosts() const { return n_ghosts_; }
+    [[nodiscard]] int n_shapes() const { return n_shapes_; }
+    /// Destroys the shapes tagged `gate` (no-op if there are none or they are gone). Returns how many were removed.
+    int open_gate();
 
 private:
     b2WorldId world_{};
     Geometry geo_;
     int n_obstacles_ = 0;
     int n_ghosts_ = 0;
+    int n_shapes_ = 0;
+    std::vector<b2BodyId> gate_;
 };
 
 }  // namespace hg

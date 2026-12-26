@@ -1,4 +1,4 @@
-STAGE_DESC="T1: order map across nine families of arrangements at two densities (Sec. II.B, Tables I-II, Figs. 1-2, Supplement S6)"
+STAGE_DESC="T1: single grains in nine types of arrangement at two densities (Figs. 1i and 2; Figs. S4 and S5; SI S3, S7)"
 STAGE_SWEEPS=(t1)
 STAGE_ARRAYS=1
 STAGE_NEEDS="pilot (arrangements and sweep: three families reuse its files)"

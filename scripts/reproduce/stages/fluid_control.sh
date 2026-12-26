@@ -1,4 +1,4 @@
-STAGE_DESC="matched-fluid control: 8 stealthy patterns, the fitted potential and 12 matched fluids (Sec. II.C, Fig. S2)"
+STAGE_DESC="matched-fluid control: 8 stealthy patterns, the fitted potential and 12 matched fluids (Fig. 1g,h; Fig. S3; SI S4)"
 STAGE_ARRAYS=1
 STAGE_NEEDS=""
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Figure and table scripts: every figure is drawn from data/ alone, the summary table of Fig. 7 is rebuilt from the tables of the
-stages, and the producers of the tables answer --help.
+"""Figure and table scripts: every figure is drawn from data/ alone, the table of runs adds up, and the producers of the tables answer
+--help.
 
     test_figures.py REPO_ROOT
 
@@ -37,24 +37,20 @@ def run(args, env_extra=None):
 
 with tempfile.TemporaryDirectory() as tmp:
     tmp = Path(tmp)
-    # The summary table of Fig. 7 is rebuilt from the stage tables and equals the stored one.
-    r = run([root / 'scripts' / 'tables' / 'make_effects.py', '--output', tmp / 'effects.txt'])
-    expect(r.returncode == 0, 'make_effects.py runs')
-    expect((tmp / 'effects.txt').read_text() == (root / 'data' / 'summary' / 'effects.txt').read_text(),
-           'make_effects.py reproduces data/summary/effects.txt')
-    rows = [l for l in (tmp / 'effects.txt').read_text().splitlines() if l and not l.startswith('#')]
-    expect(len(rows) == 11 and {l.split('|')[0].strip() for l in rows} == {'dilute', 'dense', 'no HU'},
-           'effects.txt: 11 rows in the regimes dilute, dense and no HU')
+    r = run([root / 'scripts' / 'tables' / 'make_runs_table.py'])
+    expect(r.returncode == 0 and 'total & 10815 & $1.43\\times10^7$' in r.stdout, 'make_runs_table.py gives the printed total')
     # All figures from data/ alone, without the digitised points of Bruno et al.
     empty = tmp / 'no_bruno'
     empty.mkdir()
     r = run([root / 'scripts' / 'figures' / 'figures.py', '--out', tmp / 'figs'], {'HG_BRUNO_DATA': empty})
     expect(r.returncode == 0, 'figures.py draws every figure\n' + r.stderr[-400:])
-    names = ['fig1_system', 'fig2_t1', 'fig3_self_averaging', 'fig4_t2', 'fig5_separation_mixing', 'fig6_dense_flow', 'fig7_summary',
-             'figS1_contact', 'figS2_fluid_potential']
+    names = ['fig1_system', 'gm2_dispersion', 'gm3_widths', 'gm4_memory', 'gm5_transmission', 'gm7_piles', 'gm8_origin', 'figS1_contact', 'figS_keppler',
+             'figS2_fluid_potential', 'fig_descriptors', 'gmS_trapped_sigma', 'fig3_self_averaging', 'gmS_exit_width', 'fig4_t2', 'fig_size_window']
     for n in names:
         f = tmp / 'figs' / f'{n}.pdf'
         expect(f.exists() and f.read_bytes()[:4] == b'%PDF' and f.stat().st_size > 5000, f'{n}.pdf written')
+    f = tmp / 'figs' / 'fig_ex_lastframe.png'
+    expect(f.exists() and f.read_bytes()[1:4] == b'PNG' and f.stat().st_size > 500000, 'fig_ex_lastframe.png written')
     expect('notice' in r.stdout and 'Bruno' in r.stdout, 'Fig. S1 says that the digitised points are missing')
     r = run([root / 'scripts' / 'figures' / 'figures.py', '--out', tmp / 'figs', '9'])
     expect(r.returncode != 0, 'an unknown figure is refused')

@@ -1,0 +1,11 @@
+# ks_arrival.py: observed statistic, 95th and 99th percentile of its permutation null, and p, per set of arrangements
+# columns: set statistic observed null95 null99 p
+all_200_arrangements D_E 0.0234279 0.00399755 0.00506862 4.99975e-05
+all_200_arrangements D_phi 0.0141686 0.002974 0.00361136 4.99975e-05
+all_200_arrangements D2 0.0236258 0.00455589 0.00554523 4.99975e-05
+dev_half D_E 0.0225803 0.00572487 0.0072289 4.99975e-05
+dev_half D_phi 0.0147637 0.00448634 0.00543154 4.99975e-05
+dev_half D2 0.0234545 0.00678308 0.00839171 4.99975e-05
+confirm_half D_E 0.0241536 0.00558579 0.00708032 4.99975e-05
+confirm_half D_phi 0.0137681 0.00404397 0.00484209 4.99975e-05
+confirm_half D2 0.0242273 0.0061573 0.00748743 4.99975e-05

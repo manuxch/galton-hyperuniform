@@ -20,6 +20,15 @@
 /// grains do not interact in dilute mode, so grain i follows the same trajectory either way, up to
 /// the order in which Box2D solves the contacts.
 ///
+/// Static shapes and hopper discharge (optional, off unless the parameters name a shapes file): the extra shapes of the
+/// shapes file are built with the board (hyperGalton2D wall material). With hopper_fill the grains are fed as above (rain
+/// from the top, all n_grains with n_live = n_grains) while the shapes tagged `gate` close the hopper; hopper_settle_time
+/// after the last injection the gate is removed (the time and the largest grain speed at that moment go to the output) and
+/// the grains discharge with no further feed. The stop rules of the dense mode (empty, horizon, quiet, rest) apply from the
+/// release on; before it only the horizon (no grain fed for max_time: the hopper did not fill) can end the run. If the shapes
+/// file declares bins and a counting line, the abscissa and time at which each grain's centre first crosses the line
+/// downwards (linear interpolation between steps) and its bin are recorded (Trajectory::bin_entry, ...).
+///
 /// The lateral displacement is unwrapped: dx = x - x_inject + (number of jumps) * Lx.
 ///
 /// With collision_file set, every contact episode of a grain (from its begin-touch to its end-touch
@@ -36,6 +45,7 @@
 #include <limits>
 #include <map>
 #include <memory>
+#include <optional>
 #include <string>
 #include <utility>
 #include <vector>
@@ -45,6 +55,7 @@
 #include "obstacles_io.hpp"
 #include "params.hpp"
 #include "random.hpp"
+#include "static_shapes.hpp"
 #include "trap_visits.hpp"
 
 namespace hg {
@@ -63,6 +74,9 @@ struct Trajectory {
     double t_inject = 0.0;    ///< Time of the run at injection
     double y_end = 0.0;       ///< Height at exit, or when trapped
     double vx_end = 0.0, vy_end = 0.0;  ///< Velocity at exit, or when trapped
+    int bin_entry = -1;       ///< Bin in which the centre first crossed the counting line downwards (-1: never; needs bins)
+    double x_cross = std::numeric_limits<double>::quiet_NaN();   ///< Abscissa of that crossing
+    double t_cross = std::numeric_limits<double>::quiet_NaN();   ///< Time of the run at that crossing
     std::vector<double> dx_depth;  ///< dx when first below each sample depth (NaN if never)
     std::vector<double> t_depth;   ///< Time since injection when first below each depth (NaN if never)
 };
@@ -94,11 +108,16 @@ struct RunSummary {
     int trapped = 0;
     long wraps = 0;
     long forced_wraps = 0;
+    double t_release = std::numeric_limits<double>::quiet_NaN();    ///< Hopper fill: time at which the gate was removed (NaN: never)
+    double release_max_speed = std::numeric_limits<double>::quiet_NaN();   ///< Largest grain speed at that moment
+    int gate_removed = 0;       ///< Hopper fill: number of gate shapes removed
 };
 
 class DiluteRun {
 public:
-    DiluteRun(const Params& p, const Obstacles& obs);
+    /// `shapes` (optional) is copied. Throws std::runtime_error if it does not fit the obstacle file or the box
+    /// (static_shapes.hpp, board_builder.hpp), or if the parameters ask for shapes and none is given (or the reverse).
+    DiluteRun(const Params& p, const Obstacles& obs, const StaticShapes* shapes = nullptr);
 
     /// Advances one step. Returns false when the run is over.
     bool step();
@@ -113,6 +132,10 @@ public:
     [[nodiscard]] const TrapVisitRecorder* trap_visits() const { return visits_.get(); }
     [[nodiscard]] const RunSummary& summary() const { return summary_; }
     [[nodiscard]] const Board& board() const { return *board_; }
+    /// The static shapes of the run, or null.
+    [[nodiscard]] const StaticShapes* shapes() const { return shapes_ ? &*shapes_ : nullptr; }
+    /// Hopper fill: true until the gate is removed.
+    [[nodiscard]] bool filling() const { return filling_; }
     [[nodiscard]] double time() const { return static_cast<double>(summary_.steps) * p_.solver.time_step; }
     [[nodiscard]] long steps() const { return summary_.steps; }
     [[nodiscard]] int active() const { return active_; }
@@ -140,6 +163,9 @@ private:
         // State at the start of the current step (collision record only)
         double x0 = 0.0, y0 = 0.0, vx0 = 0.0, vy0 = 0.0, w0 = 0.0;
         long jumps0 = 0;
+        // Counting line (bins only): position at the end of the previous step
+        double px = 0.0, py = 0.0;
+        bool have_prev = false;
     };
     struct OpenContact {
         ContactEpisode c;
@@ -159,10 +185,12 @@ private:
     void end_contact(std::size_t grain, b2ShapeId other);
     void close_contacts(std::size_t grain);  ///< Closes, as incomplete, the open episodes of a leaving grain
     void accumulate_contacts();
+    void release_gate();            ///< Hopper fill: removes the gate and ends the filling phase
 
     Params p_;
     std::vector<Species> species_;   ///< species_list(p_)
     Obstacles obs_;
+    std::optional<StaticShapes> shapes_;
     std::unique_ptr<Board> board_;
     Rng rng_;
     std::vector<Live> grains_;  ///< One per slot (n_live, or n_grains without recycling)
@@ -181,6 +209,9 @@ private:
     long last_exit_step_ = 0;   ///< Dense mode: step count at the last exit
     long rest_steps_ = 0;       ///< Dense mode: consecutive steps with every grain inside at rest and none due
     bool ended_ = false;
+    bool filling_ = false;      ///< Hopper fill: the gate is still closed
+    long settle_steps_ = 0;     ///< Hopper fill: steps from the last injection to the release
+    double count_line_ = 0.0;   ///< World height of the counting line (bins only)
 };
 
 /// Text file of trajectories: a commented header with provenance, then one row per trajectory.
@@ -190,6 +221,12 @@ void write_trajectories(const std::string& path, const DiluteRun& run, const Par
 /// Text file of the final state of every grain: the same provenance header, then one row per grain (id order).
 void write_state(const std::string& path, const DiluteRun& run, const Params& p, const Obstacles& obs,
                  const std::string& provenance);
+
+/// Text file of the bins of every grain (needs the shapes file with bins and a counting line): the same provenance header, the
+/// bin edges, then one row per grain (id order): `id bin_entry x_cross t_cross bin_rest x_rest y_rest trapped`. bin_entry is the bin
+/// of the abscissa at which the centre first crossed the counting line downwards (-1: never); bin_rest the bin of the final
+/// abscissa if the grain ends below the line (-1: it ends above it, i.e. still in the hopper or the pin field).
+void write_bins(const std::string& path, const DiluteRun& run, const Params& p, const Obstacles& obs, const std::string& provenance);
 
 /// Text file of the trap visits: the same provenance header, the trap sites, then one row per visit.
 void write_trap_visits(const std::string& path, const DiluteRun& run, const Params& p, const Obstacles& obs,

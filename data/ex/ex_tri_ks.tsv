@@ -1,0 +1,21 @@
+# EX_TRI KS of the pooled lattice grains against each pooled class (descriptive). THE REPLICATE IS THE SEED: the comparison does NOT include the variability between arrangements (EX: 1.35-1.8 d between arrangements against 0.11-0.16 d between seeds in the mean of dx)
+# input: runs/ex, 300 runs; simulator hyperGalton2D 0.1.0 git a2-frozen-35-g2553509 box2d 3.2.0 (double)
+# input: sha256 (first 16) manifest.dat 7fa8916c77197613, sweep.toml c690303b6685a70d, sha of the 300 sha256 of trajectories.dat (in name order) 4ed70a69336111ef
+# input: runs/ex_tri, 60 runs; simulator hyperGalton2D 0.1.0 git a2-frozen-35-g2553509 box2d 3.2.0 (double); obstacle sha256_body 9791c61eb8e11dd82318f521cb87e063fed09853617a71ea498e029246ce1d89
+# input: sha256 (first 16) manifest.dat 1d1e9bab947b0acc, sweep.toml 036e7c731ee4176c, sha of the 60 sha256 of trajectories.dat (in name order) b169bb6622cfe9c3
+# D = KS distance (exact, with ties) of the pooled lattice (20 seeds) to the pooled class (10 arrangements). D_lo/hi: 2.5/97.5 percentiles of D under 2000 seed bootstraps of the lattice (class ECDF fixed). Dseed_*: D of each single seed (2000 grains) to the pooled class (median, min, max).
+# p_seed: permutation of the seed labels among the 70 seeds (20 lattice + 50 of the class), 20000 random groups of 20 seeds (seed 20261212). Under this null the groups of 20 seeds mix arrangements, so the null spread is SMALLER than that of a single arrangement: p_seed is anticonservative for a one-arrangement sample (a lower bound of the p of the question).
+# Darr_*: D of each of the 10 EX arrangements (5 seeds pooled) against the rest of its own class (9 arrangements): min, median, max (a yardstick of arrangement-to-arrangement distance; 5 seeds, so noisier than the lattice sample of 20).
+# columns: observable feed_rate class D D_lo D_hi Dseed_med Dseed_min Dseed_max p_seed null_median null_95 Darr_min Darr_med Darr_max n_lattice n_class
+dx 0.000312891 stealthy 0.0647555 0.0611657 0.0686066 0.0692499 0.0605354 0.0808434 4.99975e-05 0.0155343 0.0290722 0.030334 0.0594517 0.131494 40000 98491
+dx 0.000312891 fluid 0.0663662 0.0620982 0.0704618 0.0693252 0.0508112 0.0824343 4.99975e-05 0.0169336 0.0337697 0.0299478 0.0691417 0.14423 40000 98453
+dx 0.000938673 stealthy 0.0693262 0.0664217 0.0733658 0.0756523 0.0614113 0.0900635 4.99975e-05 0.0161033 0.0297685 0.0292437 0.0583755 0.145895 40000 98504
+dx 0.000938673 fluid 0.0673671 0.0638169 0.0718901 0.0685463 0.0600399 0.0902433 0.000149993 0.0173038 0.0340061 0.0365704 0.0763443 0.137369 40000 98359
+dx 0.003128911 stealthy 0.0661745 0.0649119 0.0699395 0.0730226 0.0649589 0.0830308 4.99975e-05 0.0163501 0.0304172 0.0245437 0.0565841 0.141629 40000 98177
+dx 0.003128911 fluid 0.0622189 0.0596819 0.065415 0.065854 0.0580135 0.0779501 4.99975e-05 0.016693 0.0322117 0.0268479 0.0589334 0.147146 40000 97987
+t 0.000312891 stealthy 0.193732 0.188898 0.198841 0.198701 0.176474 0.216828 4.99975e-05 0.0196617 0.0521301 0.0115143 0.049047 0.115655 40000 98491
+t 0.000312891 fluid 0.189127 0.184162 0.194235 0.194116 0.171984 0.212252 4.99975e-05 0.0179209 0.046849 0.0136236 0.0240701 0.0572891 40000 98453
+t 0.000938673 stealthy 0.191427 0.187276 0.196218 0.194878 0.172443 0.213942 4.99975e-05 0.0195275 0.0519233 0.0132995 0.047208 0.108632 40000 98504
+t 0.000938673 fluid 0.185244 0.181251 0.189943 0.188266 0.166202 0.207354 4.99975e-05 0.0176307 0.0467178 0.0134373 0.0209157 0.0567389 40000 98359
+t 0.003128911 stealthy 0.178277 0.172255 0.184304 0.180375 0.15459 0.20234 4.99975e-05 0.0184508 0.0478664 0.011981 0.0483252 0.0916939 40000 98177
+t 0.003128911 fluid 0.161095 0.155466 0.167142 0.163304 0.138188 0.185495 4.99975e-05 0.0180175 0.0449995 0.0180051 0.0347869 0.0707539 40000 97987

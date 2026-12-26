@@ -4,18 +4,18 @@ Three levels, from cheap to complete. Each one says what it shows and what it do
 
 | Level | What | Time | Command |
 |---|---|---|---|
-| A | The figures of the paper and of the Supplemental Material, drawn from the tables of `data/` | seconds | `python3 scripts/figures/figures.py` |
-| B | A reduced check of the whole chain: small runs of the simulator, a few regenerated arrangements, the tables that follow from other tables, every printed number against `data/` | about 5 min (`--quick`: 2 min) | `scripts/reproduce/check_all.sh` |
-| C | The full reproduction, stage by stage: arrangements, sweeps, collection, analysis, comparison with `data/` | 1173 core-hours | `scripts/reproduce/run_stage.sh STAGE` |
+| A | The figures of the paper and of its Supplementary Information, drawn from the tables of `data/` | seconds | `python3 scripts/figures/figures.py` |
+| B | A reduced check of the whole chain: small runs of the simulator, a few regenerated arrangements, the tables that follow from other tables | about 5 min (`--quick`: 2 min) | `scripts/reproduce/check_all.sh` |
+| C | The full reproduction, stage by stage: arrangements, sweeps, collection, analysis, comparison with `data/` | 1236 core-hours | `scripts/reproduce/run_stage.sh STAGE` |
 
 Everything below assumes the build of the README (`cmake -S . -B build && cmake --build build -j`, executables in `bin/`) and
-`scripts/setup_external.sh` (the arrangement generator `hyper2D`; `persistence2D` only for the persistent-homology stages).
+`scripts/setup_external.sh` (the arrangement generator `hyper2D`; `persistence2D` only for the stages `topology`, `t2`, `ks` and `crossing_field`).
 Nothing here writes into `data/`: the chain works in `runs/reproduce/data`, a copy of it.
 
 ## Level A: figures
 
     python3 scripts/figures/figures.py            # all figures into figures/
-    python3 scripts/figures/figures.py 3 5        # some of them
+    python3 scripts/figures/figures.py 3 S5       # some of them
 
 Needs numpy, scipy and matplotlib. It proves that the figures follow from the tables, not that the tables follow from the simulator.
 
@@ -30,10 +30,9 @@ Steps, each reported as `ok` or `FAILED`; exit status 1 if one fails; nothing is
 | build | executables present; Box2D 3.2.0 with double-precision positions |
 | externals | `hyper2D` built (it is built if missing) |
 | spec | every table of `data/` has a comparison rule (`compare_data.py --check-spec`) |
-| claims | `scripts/tables/check_claims.py`: every number printed in the paper against the tables of `data/` |
-| arrays | the arr000 of Fig. 1 regenerated (stealthy with `hyper2D`, RSA, triangular and perturbed lattice) plus the stealthy patterns of the pilot, the Lx series and the matched-fluid control, against `data/manifests/arrays_sha256.tsv` (bit for bit) |
-| tables | Fig. 7 summary, local development and validation, class means of the dense flow, recomputed from tables and compared |
-| figures | level A, into the work directory |
+| arrays | the arr000 of Fig. 1 regenerated (stealthy with `hyper2D`, RSA, triangular and perturbed lattice) plus the stealthy patterns of the pilot, the Lx series and the matched-fluid control, against `data/manifests/arrays_sha256.tsv`: bit for bit for RSA and the lattices; a stealthy pattern that differs (other processor) must be stealthy and have the first-neighbour distance of the ensemble |
+| tables | local development and validation, class means of the dense flow, recomputed from tables and compared |
+| figures | level A, into the work directory: the 17 figures |
 | submit | `launch.py ... submit --dry-run` writes the SLURM batches of a small sweep, nothing is submitted |
 | dilute | one arrangement per family (rho_O = 0.2), 200 grains each, run and analysed with `launch.py`; the trapped fraction, D_eff, v_y and l_x are compared with the family means of `data/t1/families.dat` within 4 standard errors (`check_runs.py dilute`) |
 | dense | one stealthy and one matched-fluid arrangement at d' = 1.2, feed rate 0.03, 2500 grains; pile share and T_inf against the class means of `data/dense_flow/classes.dat` (`check_runs.py dense`); skipped with `--quick` |
@@ -48,8 +47,8 @@ gross errors (a wrong contact model, a mis-scaled arrangement, a broken analysis
     scripts/reproduce/run_stage.sh list                  # stages, in dependency order
     scripts/reproduce/run_stage.sh [-n] [-c] [-s] [-j N] STAGE [STEP ...]
 
-Stages, in the order to run them: `fluid_control pilot lx_series topology t1 t2 s1 x1 b1 b1c t3 t4 t5 t6 t7 t8 local hp2 hp3
-dense_flow r1 g1_bruno2003 calibration summary`. `STAGE` may also be `all`. A stage uses the arrangements and runs of the stages it
+Stages, in the order to run them: `fluid_control pilot lx_series topology t1 t2 ac s1 x1 b1 b1c t3 t4 t5 t6 t7 t8 local hp2 hp3
+dense_flow r1 ex crossing_field videos ks g1_bruno2003 keppler calibration`. `STAGE` may also be `all`. A stage uses the arrangements and runs of the stages it
 needs (the line `NEEDS` of `run_stage.sh list` output and the table below), so run them in this order, in the same `HG_RUNS`.
 
 Steps (default: `all`): `arrays` (generate the arrangements and verify them against the manifest), `sweep` (run the sweeps of the
@@ -76,6 +75,7 @@ time is about core-hours / N, plus the queue on a cluster. Stages not listed run
 | lx_series | 3000 | 3000000 | 310.18 | 17.23 | 327.41 |
 | t1 | 720 | 720000 | 59.66 | 0.54 | 60.20 |
 | t2 | 800 | 800000 | 104.13 | 0.00 | 104.13 |
+| ac | 420 | 420000 | 35.04 | 0.00 | 35.04 |
 | s1 | 1700 | 850000 | 20.44 | 0.00 | 20.44 |
 | b1 | 858 | 1910641 | 315.20 | 0.00 | 315.20 |
 | b1c | 96 | 240000 | 4.16 | 0.00 | 4.16 |
@@ -85,14 +85,18 @@ time is about core-hours / N, plus the queue on a cluster. Stages not listed run
 | t6 | 96 | 240000 | 7.91 | 14.60 | 22.51 |
 | t7 | 288 | 720000 | 23.92 | 13.40 | 37.32 |
 | t8 | 384 | 960000 | 31.58 | 63.60 | 95.18 |
-| r1 (with R1b) | 960 | 1680000 | 90.66 | 0.00 | 90.66 |
+| r1 | 960 | 1680000 | 90.66 | 0.00 | 90.66 |
+| ex | 360 | 720000 | 22.25 | 0.00 | 22.25 |
+| crossing_field | 100 | 200000 | 4.27 | 0.00 | 4.27 |
 | g1_bruno2003 | 284 | 568000 | 12.97 | 0.00 | 12.97 |
-| total | 9883 | 12891141 | 1029.67 | 143.73 | 1173.40 |
+| keppler | 53 | 53000 | 1.21 | 0.00 | 1.21 |
+| total | 10816 | 14284141 | 1092.44 | 143.73 | 1236.17 |
 
 The ledger rows of B1 include the exploratory clogging pilot (38 runs, 13.8 core-h) and four repeated runs with frames (0.8 core-h) that
 are not in the chain; the chain's two B1 sweeps are 816 runs, 300.6 core-h. The T3 row includes one repeated run (bit-identity check).
-The four stages the ledger does not list as runs (`topology`, `local`, `hp2`, `hp3`) and `dense_flow` analyse stored runs; their analysis
-time is not in the ledger (minutes to an hour on a workstation; `hp3` `level3.py` is the longest).
+The stages `topology`, `x1`, `local`, `hp2`, `hp3`, `dense_flow` and `ks` analyse stored runs; the time of the analyses is not in the ledger
+(minutes to an hour on a workstation). The total of the last table of the Supplementary Information, 10 815 runs, leaves out that repeated run.
+The sweep `ex_tri_hpt` of `crossing_field` (20 runs, 0.6 core-h) and the six runs of `videos` (0.3 core-h) are not in the ledger.
 
 ### How a table is compared
 
@@ -122,7 +126,10 @@ of the `local`, `hp3` and `dense_flow` stages were run on the archived runs in t
 ### The stages
 
 `needs` are earlier stages whose arrangements or runs the stage reads. Where the generation of arrangements is deterministic, the
-arrangements are verified against `data/manifests/arrays_sha256.tsv` by `arrays`; a mismatch is reported and stops the stage.
+arrangements are verified against `data/manifests/arrays_sha256.tsv` by `arrays`. On the workstation of the paper (AMD Ryzen 5 5600X,
+GCC 16) they are bit-identical. On another processor, the minimisation of the stealthy patterns and the Monte Carlo of the fluids can end in
+other digits, and so in another realisation of the same ensemble: this is reported, the chain goes on, and `compare` treats every table as `stat`
+(`BIT_IDENTICAL=1` makes it stop instead).
 
 | Stage | What it reproduces | needs | Tables |
 |---|---|---|---|
@@ -131,7 +138,8 @@ arrangements are verified against `data/manifests/arrays_sha256.tsv` by `arrays`
 | `lx_series` | 100 stealthy and 100 fluid at four widths; variance between arrangements, trap capture; 3000 runs | `fluid_control` | `data/lx_series` |
 | `topology` | persistent homology of the Lx-series arrangements (`persistence2D`); the check against GUDHI only if the Python module `gudhi` is installed | `lx_series` | `data/topology` |
 | `t1` | nine families at two densities, 720 runs | `pilot` | `data/t1` |
-| `t2` | capture per trap against barrier depth and arrival energy, 800 runs | `lx_series`, `t1` | `data/t2` |
+| `t2` | capture per trap against trap depth and arrival energy, 800 runs | `lx_series`, `t1` | `data/t2` |
+| `ac` | correlation between lateral steps of single grains, 420 runs with the trajectories sampled every 0.25 d and the collisions recorded | `t1` | `data/ac` |
 | `s1` | separation of grain sizes, 1700 runs and two short side runs | `t1` | `data/s1` |
 | `x1` | mixing of two sources by superposition of dilute propagators (no new runs; needs the trajectories of `t1` and `pilot`) | `t1`, `pilot` | `data/x1` |
 | `b1` | dense survey, four sizes and four feed rates, and the dilute reference, 816 runs | `t1` | `data/b1` |
@@ -141,9 +149,13 @@ arrangements are verified against `data/manifests/arrays_sha256.tsv` by `arrays`
 | `local`, `hp2`, `hp3` | local descriptors of the arrangements and what sets the piles; the persistent homology of the free gaps (`hp2` needs the Python module `gudhi`); the free space of the bare arrangement | `b1`, `b1c`, `t3`-`t6` | `data/local`, `data/hp2`, `data/hp3` |
 | `dense_flow` | every arrangement run at d' = 1.2 with its descriptors and outcomes; class means | `b1c`, `t3`-`t8`, `hp3` | `data/dense_flow` |
 | `r1` | robustness to the contact model (dilute, dense and a second injection sequence), 960 runs | `pilot`, `t7` | `data/r1` |
+| `ex` | exit distributions of the dense flow from a central source: stealthy, matched fluid (300 runs) and triangular lattice (60 runs) | `t1`, `b1` | `data/ex` |
+| `crossing_field` | the `ex` runs at the highest feed rate with the trajectories sampled every 0.25 d (120 runs); field of crossings and its persistent maxima (`persistence2D`) | `t1`, `b1` | `data/crossing_field` |
+| `videos` | six runs with frames; the final state of Fig. 6 and, with `ffmpeg`, Online Resources 1 and 2 | `t1`, `b1` | `data/videos` |
+| `ks` | whole distributions, stealthy against matched fluid: g(r), first neighbours, trap depth, exits and arrival at traps (no new runs; `persistence2D`) | `fluid_control`, `t1`, `lx_series`, `s1`, `t2` | `data/ks` |
 | `g1_bruno2003` | the single-particle test against Bruno et al. (2003): 8 Box2D contact pairs, the collision record and the event-driven model; the transient tables need the digitised Fig. 4 of Bruno et al., which is not distributed | none | `data/g1_bruno2003` |
+| `keppler` | exit distribution in the board of Keppler et al. (2026): 10 repetitions of the base configuration and of four variants, run by `scripts/keppler/run.sh`; the comparison needs Table 1 of that paper, which is not distributed | none | `data/keppler` |
 | `calibration` | effective restitution; the single-against-double-precision check needs a second Box2D build and is not run by the chain | none | `data/calibration` |
-| `summary` | the table of Fig. 7, from the tables of the other stages | the stages it summarises | `data/summary` |
 
 `run_stage.sh STAGE` prints the commands it runs (the same as `-n`, without running), so that each stage can be run by hand.
 

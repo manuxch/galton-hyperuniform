@@ -144,6 +144,9 @@ const std::map<std::string, KeySpec>& key_table() {
         {"injection_x", {false, [](Params& p, const Converter& c) { p.injection_x = c.non_negative(); }}},
         {"injection_spread", {false, [](Params& p, const Converter& c) { p.injection_spread = c.non_negative(); }}},
         {"species_injection_x", {false, [](Params& p, const Converter& c) { p.species_injection_x = c.real_list(); }}},
+        {"shapes_file", {false, [](Params& p, const Converter& c) { p.shapes_file = c.text(); }}},
+        {"hopper_fill", {false, [](Params& p, const Converter& c) { p.hopper_fill = c.boolean(); }}},
+        {"hopper_settle_time", {false, [](Params& p, const Converter& c) { p.hopper_settle_time = c.non_negative(); }}},
         {"feed_rate", {false, [](Params& p, const Converter& c) { p.feed_rate = c.positive(); }}},
         {"rest_speed", {false, [](Params& p, const Converter& c) { p.rest_speed = c.positive(); }}},
         {"rest_window", {false, [](Params& p, const Converter& c) { p.rest_window = c.non_negative(); }}},
@@ -206,6 +209,7 @@ const std::map<std::string, KeySpec>& key_table() {
         {"trap_file", {false, [](Params& p, const Converter& c) { p.output.trap_file = c.text(); }}},
         {"trap_radius", {false, [](Params& p, const Converter& c) { p.output.trap_radius = c.positive(); }}},
         {"state_file", {false, [](Params& p, const Converter& c) { p.output.state_file = c.text(); }}},
+        {"bins_file", {false, [](Params& p, const Converter& c) { p.output.bins_file = c.text(); }}},
     };
     return table;
 }
@@ -295,6 +299,21 @@ Params read_params(const std::string& path) {
     if (p.mode == Mode::Dilute && entries.contains("quiet_window"))
         throw std::runtime_error(std::format("{}: quiet_window is for dense mode", path));
 
+    // Static shapes (optional).
+    if (!p.shapes_file) {
+        for (const char* k : {"hopper_fill", "hopper_settle_time", "bins_file"})
+            if (entries.contains(k)) throw std::runtime_error(std::format("{}: '{}' needs shapes_file", path, k));
+    }
+    if (p.shapes_file && p.output.collision_file)
+        throw std::runtime_error(std::format("{}: collision_file cannot be used with shapes_file", path));
+    if (entries.contains("hopper_settle_time") && !p.hopper_fill)
+        throw std::runtime_error(std::format("{}: hopper_settle_time needs hopper_fill: true", path));
+    if (p.hopper_fill) {
+        if (p.mode != Mode::Dense) throw std::runtime_error(std::format("{}: hopper_fill is for dense mode", path));
+        if (p.n_live != p.n_grains)
+            throw std::runtime_error(std::format("{}: hopper_fill needs n_live equal to n_grains (all grains in the world, no re-injection)", path));
+    }
+
     if (p.n_live > p.n_grains)
         throw std::runtime_error(std::format("{}: n_live ({}) exceeds n_grains ({})", path, p.n_live, p.n_grains));
     if (p.max_time < p.solver.time_step)
@@ -328,6 +347,13 @@ std::string dump_params(const Params& p) {
         for (const double x : p.species_injection_x) l += (l.empty() ? "" : " ") + num(x);
         kv("species_injection_x", l);
         kv("injection_spread", num(p.injection_spread));
+    }
+    if (p.shapes_file) {   // only when set: the hash of runs without shapes is unchanged
+        kv("shapes_file", *p.shapes_file);
+        if (p.hopper_fill) {
+            kv("hopper_fill", boolean(true));
+            kv("hopper_settle_time", num(p.hopper_settle_time));
+        }
     }
     if (p.feed_rate) kv("feed_rate", num(*p.feed_rate));
     if (p.mode == Mode::Dense && p.rest_window > 0.0) {   // only when set: the hash of earlier dense runs is unchanged
@@ -399,6 +425,7 @@ std::string dump_params(const Params& p) {
         kv("trap_radius", format_double(p.output.trap_radius));
     }
     if (p.output.state_file) kv("state_file", *p.output.state_file);
+    if (p.output.bins_file) kv("bins_file", *p.output.bins_file);
     return s;
 }
 

@@ -1,4 +1,4 @@
-STAGE_DESC="T5: matched fluid with the number of passages a trapped grain closes (block) moved down and up (Sec. IV.C, Table IV, Fig. 6)"
+STAGE_DESC="T5: matched fluid with n_b, the number of passages a trapped grain closes (block), moved down and up (Fig. 8b; SI S12)"
 STAGE_SWEEPS=(t5)
 STAGE_ARRAYS=1
 STAGE_NEEDS="t1 (arrangements), b1c (runs)"

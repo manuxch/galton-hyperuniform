@@ -1,4 +1,4 @@
-STAGE_DESC="persistent homology of the Lx-series arrangements: descriptors, class separation, scaling, check against GUDHI (Sec. II.D, Supplement S5)"
+STAGE_DESC="persistent homology of the Lx-series arrangements: descriptors, class separation, scaling, check against GUDHI (SI S5)"
 STAGE_ARRAYS=0
 STAGE_NEEDS="lx_series (arrangements, runs, trap_shapes)"
 

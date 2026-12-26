@@ -1,4 +1,4 @@
-STAGE_DESC="X1: mixing of two sources by superposition of the dilute propagators of T1 and the pilot (Sec. III.D, Fig. 5e-f)"
+STAGE_DESC="X1: mixing of two sources by superposition of the propagators of T1 and the pilot (Fig. 4c,d; SI S10)"
 STAGE_ARRAYS=0
 STAGE_NEEDS="t1 and pilot (runs with trajectories)"
 

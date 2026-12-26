@@ -1,22 +1,59 @@
 # galton-hyperuniform
 
-Code to regenerate the numbers and figures of the paper *Does hyperuniformity matter for a
-granular Galton board?* (Physical Review E). It contains the simulator `hyperGalton2D` (finite-size
-disks falling under gravity through a periodic-x channel of circular obstacles, Box2D 3.2 contacts),
-the tools that generate and analyse obstacle arrangements (stealthy hyperuniform, matched fluid,
-perturbed and perfect lattices, RSA), and the tests of both.
+Code to reproduce the simulations, the analysis and the figures of
 
-The repository holds the build system, the simulator, the tools and their tests, the scripts of every
-stage of the study (arrangement generation, sweep definitions, analyses), the tables they produce and
-the figure scripts. The reproduction guide is added in a later commit.
+> C. M. Carlevaro, *Falling grains feel the local order of obstacles, not their hyperuniformity*, submitted to *Granular Matter* (2026).
+
+It contains the simulator `hyperGalton2D` (discs that fall under gravity through a two-dimensional channel of circular obstacles, with the contacts
+of Box2D 3.2), the generators of the obstacle arrays (stealthy hyperuniform, matched fluid, perturbed and triangular lattices, RSA), the
+definition of every simulation, the analysis and figure scripts, and the tables from which the figures are drawn. The trajectories are not
+distributed because of their size; they are regenerated with the scripts of this repository.
+
+| To do this | Run | Time |
+|---|---|---|
+| draw the figures of the paper from the tables of `data/` | `python3 scripts/figures/figures.py` | 15 s |
+| check the installation with a reduced version of the whole chain | `scripts/reproduce/check_all.sh` | 5 min |
+| repeat a study from the beginning (arrays, simulations, analysis) | `scripts/reproduce/run_stage.sh STAGE` | 1 to 330 core-hours |
+
+## From the paper to the code
+
+| Figure | File | Stages |
+|---|---|---|
+| 1 | `fig1_system.pdf` | `t1`, `fluid_control`; the sketch: `scripts/figures/make_sketch.sh`, `make_v_traps.py` |
+| 2 | `gm2_dispersion.pdf` | `pilot`, `t1` |
+| 3 | `gm3_widths.pdf` | `lx_series` |
+| 4 | `gm4_memory.pdf` | `ac` (a, b), `x1` (c, d) |
+| 5 | `gm5_transmission.pdf` | `b1` |
+| 6 | `fig_ex_lastframe.png` | `videos` |
+| 7 | `gm7_piles.pdf` | `b1` |
+| 8 | `gm8_origin.pdf` | `b1c`, `t4` to `t8`, `local`, `hp3`, `dense_flow` |
+| S1 | `figS1_contact.pdf` | `g1_bruno2003` |
+| S2 | `figS_keppler.pdf` | `keppler` |
+| S3 | `figS2_fluid_potential.pdf` | `fluid_control` |
+| S4 | `fig_descriptors.pdf` | `t1`, `topology` |
+| S5 | `gmS_trapped_sigma.pdf` | `pilot`, `t1` |
+| S6 | `fig3_self_averaging.pdf` | `lx_series` |
+| S7 | `gmS_exit_width.pdf` | `s1` |
+| S8 | `fig4_t2.pdf` | `t2` |
+| S9 | `fig_size_window.pdf` | `b1` |
+| Online Resources 1, 2 | `online_resource_1.mp4`, `online_resource_2.mp4` | `videos` |
+
+The remaining results of the Supplementary Information come from `ks` (S6), `r1` (S13), `ex` (S14) and `crossing_field` (S15), and its last table
+from `scripts/tables/make_runs_table.py`. `scripts/reproduce/run_stage.sh list` gives the content of every stage.
+
+Names in the code and in the paper: *arrangement* is an obstacle array; *family* or *class*, a type of array; *block* is n_b, the mean number of
+passages that a trapped grain closes; *triplets* (`tri`, `tri_share`) is phi_3, the fraction of traps with a third obstacle next to one of the two that
+support the grain; *pile* is the pile fraction; `T_inf` the steady transmission; *dilute* runs are those of single (non-interacting) grains; `tlo` is
+the fluid with both n_b and phi_3 lowered.
 
 ## Requirements
 
 Debian testing packages:
 
-    sudo apt install g++ cmake git python3-numpy python3-scipy python3-matplotlib libboost-dev
+    sudo apt install g++ cmake git python3-numpy python3-scipy python3-matplotlib libboost-dev ffmpeg texlive-fonts-extra
 
-(C++20 compiler, CMake >= 3.21, Python >= 3.11.) Not packaged in Debian, and not installed by
+(C++20 compiler, CMake >= 3.21, Python >= 3.11. `ffmpeg` is needed only for the two videos, and `texlive-fonts-extra` only for the
+font Iwona of Fig. 6, which is otherwise drawn with DejaVu Sans.) Not packaged in Debian, and not installed by
 anything in this repository:
 
 - **Box2D 3.2.0**, built with double-precision positions. CMake fetches the official tag `v3.2.0`
@@ -26,18 +63,19 @@ anything in this repository:
   `-DBOX2D_ROOT=/path/to/box2d` (its double-precision build tree is expected in
   `${BOX2D_ROOT}/build-double`, or give `-DBOX2D_BUILD_DIR`). The configuration refuses a
   single-precision Box2D build.
-- **GUDHI** headers (>= 3.10), needed only to build `persistence2D` (trap-depth analysis, stage T2 of the sweeps); `libboost-dev`
+- **GUDHI** headers (>= 3.10), needed only to build `persistence2D` (trap depths, stages T2 and KS, and the crossing field); `libboost-dev`
   provides the Boost headers it also needs. The Python module `gudhi` 3.13.0 (from pip) is needed
   only for the T2 cross-check and for the `cells` descriptor of the HP2 analysis.
 
 ## Get the code
 
-    git clone --recurse-submodules <repository URL>
+    git clone --recurse-submodules https://github.com/manuxch/galton-hyperuniform
     cd galton-hyperuniform
 
 (or `git submodule update --init` in an existing clone). The submodules in `external/` are the
 generators written by the same author and pinned to the versions used for the paper:
-`hyperuniform2D` (tag `v2.2.0`, MIT licence) and `persistence2D` (tag `v0.4.2`, the same commit 735964f as release 1.0.0, archived at Zenodo as doi:10.5281/zenodo.24804299; `height_exact` entered in 0.2.0, commit `40a973b`, and gives identical bars in v0.4.2; the earlier `dc74dfd` has no `height_exact` filtration).
+`hyperuniform2D` (tag `v2.2.0`, MIT licence) and `persistence2D` (tag `v1.1.0`; the depths of the 125 626 traps of the Lx series are
+the same with `v0.4.2`, the version first used).
 
 ## Build and test
 
@@ -67,56 +105,35 @@ Reduced units everywhere: grain diameter d = 1, gravity g = 1, grain mass m = 1.
 
 ## Scripts and data
 
-- `scripts/<stage>/`: arrangement generators (`make_arrays.py`), analyses and self-tests of each stage
-  (`pilot`, `lx_series`, `topology`, `t1`, `t2`, `s1`, `x1`, `b1`, `b1c`, `t3` to `t8`, `local`, `hp2`,
-  `hp3`, `r1`); `scripts/sweeps/*.toml`: the sweep definitions, run with `scripts/launch.py` (locally
-  or as SLURM job arrays) and bundled for a cluster with `scripts/bundle.py`.
-- `scripts/reproduce/`: the reproduction chain (`run_stage.sh`, `check_all.sh`, `compare_data.py`; see "Reproducing the paper").
-- `data/<stage>/`: the tables the analyses produced for the paper (expected results; the scripts
-  write them with the same names, see `scripts/hgpaths.py`).
-- Some tables are compiled from the run outputs by `scripts/<stage>/tables.py` (`fluid_control`, `s1`,
-  `b1`, `b1c`, `t3` to `t8`, `hp3`, `dense_flow`; each needs the results of its sweeps under `runs/`),
-  and the summary table of Fig. 7 by `scripts/tables/make_effects.py` from the tables of the stages.
-- Figures: `python3 scripts/figures/figures.py [1 ... 7 S1 S2]` draws the figures of the paper and of
-  the supplement from `data/` alone into `figures/` (`--out DIR` or `HG_FIGURES` to change it; needs
-  numpy, scipy and matplotlib). The sketch of Fig. 1 (`data/figure1/sketch_paths.dat`) comes from
-  `scripts/figures/make_sketch.sh`. Fig. S1 also draws the digitised points of Bruno et al. when they
-  are in `HG_BRUNO_DATA` (below); without them it shows our data alone and prints a notice.
+- `scripts/<stage>/`: generators of arrangements (`make_arrays.py`) and analyses of each stage; `scripts/sweeps/*.toml`: the definition of the
+  simulations, run with `scripts/launch.py` (locally or as SLURM job arrays) and bundled for a cluster with `scripts/bundle.py`.
+- `scripts/reproduce/`: the reproduction chain (`run_stage.sh`, `check_all.sh`, `compare_data.py`).
+- `data/<stage>/`: the tables that the analyses produced for the paper; the scripts write them again with the same names.
+- `data/figure1/`: the five arrangements of Fig. 1, their V traps and the paths of the sketch. The other obstacle files are not
+  stored: the generators write them again, and `data/manifests/arrays_sha256.tsv` has the hash of each one (3723 files).
+- `data/videos/final_state.npz`: the last frame of the runs of Online Resource 2, from which Fig. 6 is drawn.
+- `data/compute/ledger.tsv`: runs, grains and core-hours of every study.
+- `scripts/figures/figures.py [1 ... 8 S1 ... S9]` writes the figures to `figures/` (`--out DIR` or `HG_FIGURES` to change it).
 - Locations are set in `scripts/hgpaths.py`: `HG_DATA` (default `data/`), `HG_RUNS` (`runs/`, where
-  arrangements and sweep outputs go), `HG_BIN` and `HG_BIN_STATIC` (`bin/`, `bin-static/`), `HG_FIGURES`, and
+  arrangements and simulation outputs go), `HG_BIN` and `HG_BIN_STATIC` (`bin/`, `bin-static/`), `HG_FIGURES`, and
   `HYPER2D`, `P2D` for the external programs (default: those built by `scripts/setup_external.sh`).
-  Sweep files may use `${HG_RUNS}`, `${HG_BIN_STATIC}`, ... in their paths. `python3 scripts/hgpaths.py`
-  prints the resolved locations.
-- `data/claims.tsv` lists every number printed in the paper and its Supplemental Material (1817 rows):
-  where it is printed, its kind (`data`, `param`, `count`, `bound`, `literature`, `derived`,
-  `disagrees`, `untraced`) and, for the numbers that come from a table, the table, row and column that
-  give it. `python3 scripts/tables/check_claims.py` checks each one against `data/` (`pass`, `near`,
-  `mismatch`) and lists the claims no table of this repository holds (`untraced`); it exits with
-  status 1 on a mismatch, and `--strict` also fails on `untraced` and `disagrees`. It is a `ctest` test.
-- `data/manifests/arrays_sha256.tsv` has the `sha256_body` of every obstacle arrangement of the
-  paper's stages, and `scripts/tables/array_manifest.py verify` compares regenerated arrangements
-  with it; `data/manifests/README.md` says what is and is not checked.
-- The digitised points of Figs. 2-5 of Bruno et al. (Eur. Phys. J. E 11, 131 (2003)) are not
-  distributed; `data/g1_bruno2003/README.md` says how to supply them.
+  `python3 scripts/hgpaths.py` prints the resolved locations.
+
+Data of other authors are not distributed. The points of Figs. 2 to 5 of Bruno et al., Eur. Phys. J. E 11, 131 (2003), and Table 1 of
+Keppler et al., J. Eng. Mech. 152(4), 04026003 (2026), are needed only to repeat the two comparisons with experiments;
+`data/g1_bruno2003/README.md` and `data/keppler/README.md` say how to supply them. Without the first, Fig. S1 shows our results alone.
 
 ## Reproducing the paper
 
-Three levels; `REPRODUCING.md` has the details of each, the cost of every stage and how the regenerated tables are compared with
-`data/`, and `PROVENANCE.md` says which binaries, seeds and generators produced the archived results and where reproduction cannot be exact.
+`REPRODUCING.md` describes the three levels (figures from the tables, reduced check, complete reproduction), the cost of each stage and how
+the regenerated tables are compared with `data/`. `PROVENANCE.md` says which binaries, seeds and generators produced the results and
+where the reproduction cannot be exact: the dynamics is chaotic, so a table obtained from new simulations agrees with the one in `data/`
+within its statistical errors, not digit by digit. The complete reproduction takes 1236 core-hours (1092 of simulation in 10 816 runs, 144 of
+generation of arrays).
 
-- **A. Figures from the tables** (seconds): `python3 scripts/figures/figures.py` draws every figure of the paper and of the Supplemental
-  Material from `data/`.
-- **B. Reduced check** (about 5 minutes on a workstation): `scripts/reproduce/check_all.sh` (`--quick`: about 2 minutes, part of `ctest` as
-  `reproduce_quick`). It builds nothing; it runs small simulations of one arrangement per family and compares them with the expected
-  tables within their statistical errors, regenerates a few arrangements and verifies them bit for bit against
-  `data/manifests/arrays_sha256.tsv`, recomputes the tables that follow from other tables, checks every printed number
-  (`scripts/tables/check_claims.py`), and draws the figures.
-- **C. Full reproduction** (1173 core-hours: 1030 of simulation and 144 of arrangement generation, 9883 runs; `data/compute/ledger.tsv`):
-  `scripts/reproduce/run_stage.sh STAGE` runs one stage (arrangements, sweeps, collection, analysis, comparison with `data/`), the stages
-  in dependency order `fluid_control pilot lx_series topology t1 t2 s1 x1 b1 b1c t3 t4 t5 t6 t7 t8 local hp2 hp3 dense_flow r1 g1_bruno2003`.
-  `-n` prints the commands without running, `-c` submits the sweeps to SLURM, `-s` only writes the batches. Tables that come from
-  re-simulated trajectories agree with the archived ones statistically, not digit by digit (the dynamics is chaotic); the comparison
-  says which rule it applied to each table.
+## Citation
+
+`CITATION.cff` has the reference of this software. If you use it, please cite the paper too.
 
 ## Licence
 

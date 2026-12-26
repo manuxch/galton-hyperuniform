@@ -1,0 +1,112 @@
+# ex_audit.py: window and trapping controls (descriptive; no simulation)
+# input: runs/ex, 300 runs; simulator hyperGalton2D 0.1.0 git a2-frozen-35-g2553509 box2d 3.2.0 (double)
+# input: sha256 (first 16) manifest.dat 7fa8916c77197613, sweep.toml c690303b6685a70d, sha of the 300 sha256 of trajectories.dat (in name order) 4ed70a69336111ef
+# T_high (mean t_end of the 100 high-rate runs) = 2123.8; max |t_inject(state.dat) - id/(rate Lx)| over the 300 runs = 0.012
+# mean t_end by rate: 0.000312891: 20107, 0.000938673: 6785, 0.00312891: 2124
+## A. own window / common window (the window of the high rate); per class and rate
+columns: class rate | transmission (mean over arrangements +- SE) | sd of ln t (mean over arrangements +- SE) | mean of ln t | q99 of t (pooled; bootstrap SE over arrangements) | q99 x rate x Lx (grains fed after)
+own    stealthy  0.000312891 | 0.9849+-0.0008 | 0.478+-0.023 | 4.6066+-0.0091 | 1935+-324 | 193
+own    stealthy  0.000938673 | 0.9850+-0.0008 | 0.358+-0.020 | 4.5790+-0.0080 | 787+-147 | 236
+own    stealthy  0.003128911 | 0.9818+-0.0015 | 0.253+-0.012 | 4.5432+-0.0058 | 346+-48 | 346
+own    fluid     0.000312891 | 0.9845+-0.0008 | 0.493+-0.023 | 4.6151+-0.0108 | 2055+-249 | 205
+own    fluid     0.000938673 | 0.9836+-0.0006 | 0.360+-0.013 | 4.5851+-0.0065 | 747+-75 | 224
+own    fluid     0.003128911 | 0.9799+-0.0017 | 0.263+-0.011 | 4.5533+-0.0071 | 374+-33 | 374
+common stealthy  0.000312891 | 0.9705+-0.0021 | 0.230+-0.009 | 4.5569+-0.0061 | 296+-32 | 30
+common stealthy  0.000938673 | 0.9771+-0.0019 | 0.240+-0.010 | 4.5554+-0.0059 | 313+-33 | 94
+common stealthy  0.003128911 | 0.9818+-0.0015 | 0.253+-0.012 | 4.5432+-0.0058 | 346+-44 | 346
+common fluid     0.000312891 | 0.9684+-0.0021 | 0.239+-0.016 | 4.5613+-0.0060 | 333+-63 | 33
+common fluid     0.000938673 | 0.9761+-0.0011 | 0.260+-0.011 | 4.5642+-0.0053 | 401+-43 | 120
+common fluid     0.003128911 | 0.9799+-0.0017 | 0.263+-0.011 | 4.5533+-0.0071 | 374+-31 | 374
+## A. low -> high within a class at the SAME window (paired by arrangement, exact sign-flip p; the high rate is measured) -- compare with the own-window rows of ex_rates.txt
+transm stealthy own    low->high: -0.0031 +- 0.0011 | p=0.0059
+transm stealthy common low->high: +0.0113 +- 0.0020 | p=0.0039
+transm fluid own    low->high: -0.0047 +- 0.0016 | p=0.0020
+transm fluid common low->high: +0.0115 +- 0.0024 | p=0.0020
+sd_logt stealthy own    low->high: -0.2255 +- 0.0131 | p=0.0020
+sd_logt stealthy common low->high: +0.0232 +- 0.0081 | p=0.0215
+sd_logt fluid own    low->high: -0.2294 +- 0.0175 | p=0.0020
+sd_logt fluid common low->high: +0.0244 +- 0.0105 | p=0.0508
+mean_logt stealthy own    low->high: -0.0634 +- 0.0040 | p=0.0020
+mean_logt stealthy common low->high: -0.0137 +- 0.0036 | p=0.0098
+mean_logt fluid own    low->high: -0.0618 +- 0.0074 | p=0.0020
+mean_logt fluid common low->high: -0.0079 +- 0.0040 | p=0.0801
+## A. stealthy vs fluid at the common window (arrangement-level, exact p over 184756 assignments)
+transm 0.000312891: stealthy 0.9705, fluid 0.9684, fluid-stealthy -0.0021 | p=0.4966
+transm 0.000938673: stealthy 0.9771, fluid 0.9761, fluid-stealthy -0.0010 | p=0.6606
+transm 0.003128911: stealthy 0.9818, fluid 0.9799, fluid-stealthy -0.0019 | p=0.4280
+sd_logt 0.000312891: stealthy 0.2297, fluid 0.2387, fluid-stealthy +0.0090 | p=0.6358
+sd_logt 0.000938673: stealthy 0.2404, fluid 0.2598, fluid-stealthy +0.0193 | p=0.2135
+sd_logt 0.003128911: stealthy 0.2529, fluid 0.2631, fluid-stealthy +0.0103 | p=0.5323
+mean_logt 0.000312891: stealthy 4.5569, fluid 4.5613, fluid-stealthy +0.0043 | p=0.6165
+mean_logt 0.000938673: stealthy 4.5554, fluid 4.5642, fluid-stealthy +0.0088 | p=0.2845
+mean_logt 0.003128911: stealthy 4.5432, fluid 4.5533, fluid-stealthy +0.0101 | p=0.2813
+## D. tail check: share of the grains of id >= 200 with own window >= 1200 that exit with 300 < t < 1100; arrangement-level, exact p
+0.000312891: stealthy 0.0106, fluid 0.0125, ratio 1.17 | p=0.4650
+0.000938673: stealthy 0.0101, fluid 0.0135, ratio 1.33 | p=0.1066
+0.003128911: stealthy 0.0110, fluid 0.0137, ratio 1.25 | p=0.4229
+## B. trapping by order of injection: % of the grains of the block that are trapped (mean over the 10 arrangements +- SE)
+0.000312891 stealthy  first200 4.67+-0.36 | central 1.04+-0.08 | last200 2.12+-0.16
+0.000312891 fluid     first200 5.54+-0.46 | central 0.98+-0.05 | last200 2.13+-0.37
+0.000938673 stealthy  first200 4.66+-0.29 | central 1.01+-0.05 | last200 2.23+-0.30
+0.000938673 fluid     first200 5.69+-0.41 | central 1.03+-0.05 | last200 2.46+-0.23
+0.003128911 stealthy  first200 4.75+-0.36 | central 1.26+-0.12 | last200 3.38+-0.53
+0.003128911 fluid     first200 5.88+-0.43 | central 1.27+-0.12 | last200 4.10+-0.75
+## B. class comparison of the trapped share of the first 200 grains (arrangement-level, exact p) and share of exited grains with t > 300 by block
+0.000312891: first 200 trapped %: stealthy 4.67, fluid 5.54, diff +0.87 [-0.37, +2.11] | p=0.1610
+0.000938673: first 200 trapped %: stealthy 4.66, fluid 5.69, diff +1.03 [-0.04, +2.10] | p=0.0585
+0.003128911: first 200 trapped %: stealthy 4.75, fluid 5.88, diff +1.13 [-0.05, +2.31] | p=0.0587
+share of exited with t>300 (%), first200: 0.00031/s 5.0, 0.00031/f 5.3, 0.00094/s 4.4, 0.00094/f 4.7, 0.0031/s 3.4, 0.0031/f 3.4
+share of exited with t>300 (%), central: 0.00031/s 2.3, 0.00031/f 2.6, 0.00094/s 1.6, 0.00094/f 1.9, 0.0031/s 1.0, 0.0031/f 1.3
+share of exited with t>300 (%), last200: 0.00031/s 0.8, 0.00031/f 1.3, 0.00094/s 0.5, 0.00094/f 0.5, 0.0031/s 0.0, 0.0031/f 0.0
+## B. SENSITIVITY: the class comparisons on the central grains only (id 200-1799), own window. Transmission = exited / (1600 x 5).
+# 20000 random permutations (seed 20261210, as ex_tests.py); chi-square bins merged to >= 20 pooled grains on the central grains
+central, dx: 0.000312891 | KS D=0.0310 p=0.4317+-0.0035 holm=1.0000 | chi2=673.7 (94 bins) p=0.5531+-0.0035 holm=1.0000
+central, dx: 0.000938673 | KS D=0.0329 p=0.3763+-0.0034 holm=1.0000 | chi2=625.0 (93 bins) p=0.5988+-0.0035 holm=1.0000
+central, dx: 0.003128911 | KS D=0.0247 p=0.5858+-0.0035 holm=1.0000 | chi2=589.1 (93 bins) p=0.6055+-0.0035 holm=1.0000
+central, dx: min-p over rates: KS 0.4533, chi2 0.6465
+central, t: 0.000312891 | KS D=0.0057 p=0.9335+-0.0018 holm=1.0000 | chi2=121.3 (115 bins) p=0.9847+-0.0009 holm=1.0000
+central, t: 0.000938673 | KS D=0.0096 p=0.7368+-0.0031 holm=1.0000 | chi2=165.8 (92 bins) p=0.6236+-0.0034 holm=1.0000
+central, t: 0.003128911 | KS D=0.0173 p=0.4670+-0.0035 holm=1.0000 | chi2=267.5 (70 bins) p=0.2689+-0.0031 holm=0.8067
+central, t: min-p over rates: KS 0.6114, chi2 0.3730
+central, mean_dx: 0.000312891 | stealthy 0.02426, fluid 0.63644, fluid-stealthy +0.6122 +- 0.729 | p=0.4138 holm=1.0000
+central, mean_dx: 0.000938673 | stealthy 0.037736, fluid 0.54816, fluid-stealthy +0.5104 +- 0.693 | p=0.4713 holm=1.0000
+central, mean_dx: 0.003128911 | stealthy 0.060541, fluid 0.44223, fluid-stealthy +0.3817 +- 0.646 | p=0.5656 holm=1.0000
+central, logsd_dx: 0.000312891 | stealthy 2.5624, fluid 2.5719, fluid-stealthy +0.009568 +- 0.0123 | p=0.4664 holm=0.5780
+central, logsd_dx: 0.000938673 | stealthy 2.553, fluid 2.5675, fluid-stealthy +0.01449 +- 0.013 | p=0.2890 holm=0.5780
+central, logsd_dx: 0.003128911 | stealthy 2.5338, fluid 2.556, fluid-stealthy +0.02226 +- 0.0129 | p=0.1018 holm=0.3053
+central, transm: 0.000312891 | stealthy 0.98962, fluid 0.99025, fluid-stealthy +0.000625 +- 0.000926 | p=0.5137 holm=1.0000
+central, transm: 0.000938673 | stealthy 0.98991, fluid 0.98967, fluid-stealthy -0.0002375 +- 0.000687 | p=0.7442 holm=1.0000
+central, transm: 0.003128911 | stealthy 0.98738, fluid 0.98731, fluid-stealthy -6.25e-05 +- 0.00168 | p=0.9766 holm=1.0000
+central, mean_logt: 0.000312891 | stealthy 4.6002, fluid 4.6092, fluid-stealthy +0.009019 +- 0.0138 | p=0.5382 holm=0.9886
+central, mean_logt: 0.000938673 | stealthy 4.5738, fluid 4.5804, fluid-stealthy +0.006647 +- 0.00958 | p=0.4943 holm=0.9886
+central, mean_logt: 0.003128911 | stealthy 4.5406, fluid 4.5513, fluid-stealthy +0.01069 +- 0.00944 | p=0.2728 holm=0.8183
+central, sd_logt: 0.000312891 | stealthy 0.4448, fluid 0.46265, fluid-stealthy +0.01785 +- 0.0308 | p=0.5907 holm=1.0000
+central, sd_logt: 0.000938673 | stealthy 0.33207, fluid 0.33646, fluid-stealthy +0.004397 +- 0.0227 | p=0.8496 holm=1.0000
+central, sd_logt: 0.003128911 | stealthy 0.23669, fluid 0.24892, fluid-stealthy +0.01224 +- 0.0165 | p=0.4639 holm=1.0000
+## C. Welch 95 % intervals of the class effects per arrangement, full data (fluid - stealthy; ratio = exp of the interval of the difference of ln sd)
+0.000312891 ratio of sd of dx (fluid/stealthy): 1.0119 [0.9860, 1.0386] (Welch df 18.0)
+0.000312891 difference of the mean of dx (d): +0.6202 [-0.8883, +2.1288] (Welch df 16.8)
+0.000312891 difference of the transmission: -0.0004 [-0.0027, +0.0020] (Welch df 17.9)
+0.000312891 difference of the mean of ln t: +0.0085 [-0.0212, +0.0383] (Welch df 17.5)
+0.000312891 difference of the sd of ln t: +0.0141 [-0.0539, +0.0821] (Welch df 18.0)
+0.000938673 ratio of sd of dx (fluid/stealthy): 1.0168 [0.9891, 1.0453] (Welch df 18.0)
+0.000938673 difference of the mean of dx (d): +0.5197 [-0.9614, +2.0008] (Welch df 17.2)
+0.000938673 difference of the transmission: -0.0014 [-0.0035, +0.0006] (Welch df 17.2)
+0.000938673 difference of the mean of ln t: +0.0062 [-0.0155, +0.0278] (Welch df 17.3)
+0.000938673 difference of the sd of ln t: +0.0025 [-0.0474, +0.0525] (Welch df 15.3)
+0.003128911 ratio of sd of dx (fluid/stealthy): 1.0222 [0.9944, 1.0507] (Welch df 16.8)
+0.003128911 difference of the mean of dx (d): +0.3841 [-0.9976, +1.7657] (Welch df 17.6)
+0.003128911 difference of the transmission: -0.0019 [-0.0068, +0.0030] (Welch df 17.7)
+0.003128911 difference of the mean of ln t: +0.0101 [-0.0091, +0.0294] (Welch df 17.3)
+0.003128911 difference of the sd of ln t: +0.0103 [-0.0237, +0.0443] (Welch df 17.6)
+## D. share of the exited grains with log10 t > 3.6 (beyond the ECDF of the figure), pooled, by class and rate
+0.000312891: stealthy 0.58 % (max log10 t = 4.29); fluid 0.55 % (max log10 t = 4.29)
+0.000938673: stealthy 0.11 % (max log10 t = 3.81); fluid 0.10 % (max log10 t = 3.82)
+0.003128911: stealthy 0.00 % (max log10 t = 3.31); fluid 0.00 % (max log10 t = 3.31)
+## D. grains inside the board from the simulator log ("t = ...: N of 2000 grains done, M inside"): mean over the progress lines (last line excluded) of M, per run; range over the runs of each condition
+0.000312891 stealthy : mean 34.4, runs 26.2-41.9
+0.000312891 fluid    : mean 35.9, runs 28.3-45.2
+0.000938673 stealthy : mean 53.8, runs 45.4-63.9
+0.000938673 fluid    : mean 55.5, runs 45.4-63.6
+0.003128911 stealthy : mean 120.0, runs 107.8-147.6
+0.003128911 fluid    : mean 123.7, runs 111.9-179.6

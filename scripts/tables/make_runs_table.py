@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Table S-runs of the supplement: runs, trajectories and core-hours of every study behind paper 1.
+"""Last table of the Supplementary Information: runs, grains and core-hours of every study behind the paper.
 
     make_runs_table.py [--ledger data/compute/ledger.tsv] [--output FILE]
 
 Reads the compute ledger (one row per closed batch of work: date, segment, item, kind, machine, runs, trajectories, core_hours,
-source, note; data/compute/ledger.tsv holds the rows of the studies of paper 1) and groups the rows into the studies of the
+source, note; data/compute/ledger.tsv holds them) and groups the rows into the studies of the
 table. Runs and trajectories add up over the rows of kind `simulation`; the core-hours of the simulation column are the
 simulation rows, those of the generation column the rows of kind `generation` (CPU time of the generators and fits). Each row of
 the table and the totals are rounded from the exact sums, so the rows may not add up to the total in the last digit.
-Numbers of trajectories are written with two significant digits (three for R1 and the total, as printed). The output is the body of the
+Numbers of trajectories are written with two significant digits (three for the contact coefficients and the total). The output is the body of the
 LaTeX tabular of the supplement (default: standard output).
 """
 import argparse
@@ -23,18 +23,27 @@ from hgpaths import DATA  # noqa: E402
 
 # (label as printed, selectors: (segment, item prefix or ''), significant digits of the trajectories)
 STUDIES = [
-    (r'validation against Ref.~\cite{Bruno_2003}', [('G1', '')], 2),
-    ('pilot (three families, two densities)', [('M2', 'matched fluid fit'), ('M2', 'pilot arrangements'), ('M2', 'pilot sweep')], 2),
-    (r'width series (Sec.~III.B)', [('M2', 'Lx-series')], 2),
-    (r'T1, six new families (Sec.~III.A)', [('T1', '')], 2),
-    (r'T2, arrival at traps (Sec.~III.C)', [('T2', '')], 2),
-    (r'size separation, S1 (Sec.~III.D)', [('S1', '')], 2),
-    ('dense survey, B1, with its pilot', [('B1', '')], 2),
-    ('B1C', [('B1C', '')], 2),
-    ('T3', [('T3', '')], 2), ('T4', [('T4', '')], 2), ('T5', [('T5', '')], 2), ('T6', [('T6', '')], 2),
-    ('T7', [('T7', '')], 2), ('T8', [('T8', '')], 2),
-    (r'R1, contact model (Sec.~\ref{sec:s_r1})', [('R1', '')], 3),
-    ('R1b, second injection sequence', [('R1b', '')], 2),
+    (r'comparison with Ref.~\cite{bruno2003}', [('G1', '')], 2),
+    (r'comparison with Ref.~\cite{keppler2026}', [('KP', '')], 2),
+    ('single grains, three types of array', [('M2', 'matched fluid fit'), ('M2', 'pilot arrangements'), ('M2', 'pilot sweep')], 2),
+    ('single grains, six other types', [('T1', '')], 2),
+    ('channel width', [('M2', 'Lx-series')], 2),
+    ('arrival at traps', [('T2', '')], 2),
+    ('step correlations', [('AC', '')], 2),
+    ('grain size, single grains', [('S1', '')], 2),
+    ('dense flow, grain size and feed rate', [('B1', '')], 2),
+    ('dense flow, stealthy and fluid', [('B1C', '')], 2),
+    ('separated traps', [('T3', '')], 2),
+    ('restored fluctuations', [('T4', '')], 2),
+    (r'modified $\nb$', [('T5', '')], 2),
+    (r'modified $\pt$', [('T6', '')], 2),
+    ('remaining difference, first set', [('T7', '')], 2),
+    ('remaining difference, second set', [('T8', '')], 2),
+    ('contact coefficients', [('R1', '')], 3),
+    ('second injection sequence', [('R1b', '')], 2),
+    ('exit distributions, stealthy and fluid', [('EX', '')], 2),
+    ('exit distributions, triangular lattice', [('EX_TRI', '')], 2),
+    ('crossing field of the plume', [('HPT_EX', '')], 2),
 ]
 
 
@@ -68,7 +77,7 @@ def sci(n, digits):
 
 
 def one_decimal(x):
-    return '---' if x == 0 else f'{x:.1f}'
+    return '--' if x == 0 else f'{x:.1f}'
 
 
 def table(rows):

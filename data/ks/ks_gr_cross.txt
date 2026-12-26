@@ -1,0 +1,14 @@
+# ks_gr_cross.py: descriptive. g(r) of each class compared between the fc patterns and the T1 patterns (rho_O = 0.2), same statistic as ks_gr.py
+# permutations 20000 (seed 20261209); label = T1 (True) against fc
+# provenance: inputs: sha256 of the list of the 80 .stats files f91e896af427c178
+# the causes of a difference (box size, seed, convergence) are not tested
+## stealthy: fc (8 patterns) against T1 (30 patterns)
+fit r<3a | 142 bins | T_chi 220.0 (null mean 169.5, 95th pct 209.7) p = 0.0223 +- 0.0010 | T_max 4.41 (null 95th pct 4.67) p = 0.0831 +- 0.0020
+beyond 3a<r<=5a | 100 bins | T_chi 107.0 (null mean 120.0, 95th pct 155.7) p = 0.7235 +- 0.0032 | T_max 4.07 (null 95th pct 4.55) p = 0.1233 +- 0.0023
+window 0.8a-1.2a (20 bins): T1 over fc -1.28 % [-1.92, -0.63]
+window 1.3a-1.7a (20 bins): T1 over fc +1.15 % [+0.49, +1.81]
+## fluid: fc (12 patterns) against T1 (30 patterns)
+fit r<3a | 142 bins | T_chi 146.7 (null mean 157.0, 95th pct 191.4) p = 0.6809 +- 0.0033 | T_max 3.50 (null 95th pct 4.24) p = 0.2599 +- 0.0031
+beyond 3a<r<=5a | 100 bins | T_chi 130.8 (null mean 110.3, 95th pct 139.6) p = 0.1150 +- 0.0023 | T_max 2.84 (null 95th pct 4.04) p = 0.6195 +- 0.0034
+window 0.8a-1.2a (20 bins): T1 over fc +0.25 % [-0.40, +0.96]
+window 1.3a-1.7a (20 bins): T1 over fc -0.06 % [-0.86, +0.71]

@@ -1,5 +1,5 @@
 # Compute ledger of hyperGalton2D: one row per closed batch of work.
-# Rows of the compute ledger of the development repository that belong to the studies of paper 1 (Table S-runs of the supplement).
+# Rows of the compute ledger of the development repository that belong to the studies of the paper (last table of the Supplementary Information).
 # core_hours: single-threaded runs = sum of their wall times; generation = CPU time of the tools.
 # columns: date segment item kind machine runs trajectories core_hours source note
 2026-10-26	G1	Bruno 2003 grids (e, mu; polystyrene)	simulation	home	150	300000	10.05	runs/g1_bruno2003.tar.xz	reconstructed from the archived logs
@@ -38,3 +38,9 @@
 2026-11-21	T8	T8 narrow pairs and the piling gap: stealthy and tlo arr078-125, tnr arr030-125, d' 1.2, feed 0.01, 0.03	simulation	cluster	384	960000	31.58	runs/t8-results-20261121-1352.tar.xz	wall times in the run logs
 2026-11-28	R1	R1 robustness to the contact model, pairs (e, mu) 0.3/0.3, 0.7/0.3, 0.5/0.1, 0.5/0.6 on obstacle and grain contacts: dilute stealthy and fluid on the 30 + 30 M2 pilot arrangements, 2 seeds (480), dense stealthy, fluid and tlo T7 arr030-045, d 1.2, Phi 0.01 and 0.03 (384)	simulation	cluster	864	1440000	82.72	runs/r1_dilute-results-20261128-1436.tar.xz, runs/r1_dense-results-20261128-1437.tar.xz	wall times in the done stamps (dilute 50.22, dense 32.50); dilute 1.8 times the protocol estimate, which averaged the whole pilot (212 s per run, rho 0.1 included); at rho 0.2 the pilot took 367 s per run (its 120 stealthy and fluid twins 375 s) against 377 s in R1; dense runs ended at rest (359 of 384; R1b 92 of 96) or quiet, from log.out
 2026-11-28	R1b	R1b second injection sequence (seed_base 2) of the 96 production dense cells of R1 (T7 arr030-045, three classes, Phi 0.01 and 0.03)	simulation	cluster	96	240000	7.94	runs/r1b-results-20261128-1437.tar.xz	wall times in the done stamps
+2026-12-04	AC	step correlations: single grains, trajectories sampled every 0.25 d, stealthy and fluid 30 arrangements x 2 seeds, RSA and perturbed-matchs 30 x 1, lattice 30 seeds, rho_O 0.2 and 0.1	simulation	cluster	420	420000	35.04	runs/ac-results-20261203-2137.tar.xz	wall times in the done stamps
+2026-12-05	EX	exit distributions: dense flow from a central source, stealthy and fluid, 10 arrangements x 5 seeds, three feed rates	simulation	cluster	300	600000	20.35	runs/ex-results-20261205-1425.tar.xz	wall times in the done stamps
+2026-12-07	EX_TRI	exit distributions: the triangular lattice, 20 seeds, three feed rates	simulation	home	60	120000	1.90	runs/ex_tri-results-20261207-1848.tar.xz	wall times in the run logs
+2026-12-08	HPT_EX	crossing field: the EX runs at the highest feed rate with trajectories sampled every 0.25 d	simulation	home	100	200000	4.27	runs/ex_hpt-results-20261208-1009.tar.xz	wall times in the done stamps
+2026-12-07	KP	Keppler board, base configuration, 10 repetitions	simulation	home	10	10000	0.28	not archived	wall times in the run logs
+2026-12-13	KP	Keppler board, four variants x 10 repetitions, two geometry checks and one repeated run	simulation	home	43	43000	0.93	not archived	wall times in the run logs

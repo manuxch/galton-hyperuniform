@@ -1,0 +1,20 @@
+# scripts/keppler/analyze.py: exit distribution of the Keppler board, simulation against experiment
+# moments of the bin index (delete-one jackknife errors): set sd se kurtosis se share_outer_bins se
+moments experiment 3.1986 0.0412 2.6539 0.0172 0.1239 0.0058
+moments base 3.3852 0.0155 2.7309 0.0240 0.1488 0.0023
+moments narrow 3.4511 0.0178 2.6780 0.0165 0.1585 0.0033
+moments wide 3.4371 0.0156 2.7091 0.0129 0.1536 0.0034
+moments pour2 4.1237 0.0214 2.2807 0.0182 0.2630 0.0042
+moments pour20 3.4627 0.0171 2.6842 0.0224 0.1596 0.0030
+# profile over the 16 bins: set T p (20000 permutations)
+profile base 98.51 0.00005
+profile narrow 130.35 0.00005
+profile wide 156.81 0.00005
+profile pour2 827.05 0.00005
+profile pour20 126.70 0.00005
+# bins 2-15: set largest_difference(pp) in_bin mean_abs_difference(pp) bins_within_2se chi2 p sd_ratio(sim/exp)
+inner base -0.873 6 0.329 11 32.1 0.0039 0.9899
+inner narrow -1.083 6 0.456 9 60.5 0.0000 1.0078
+inner wide -1.060 15 0.413 10 46.4 0.0000 0.9871
+inner pour2 -2.976 10 1.287 4 428.7 0.0000 1.1007
+inner pour20 -0.966 7 0.386 9 41.3 0.0002 1.0027

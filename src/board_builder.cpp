@@ -36,7 +36,7 @@ Geometry make_geometry(const Params& p, const Obstacles& obs) {
     return g;
 }
 
-Board::Board(const Params& p, const Obstacles& obs) : geo_(make_geometry(p, obs)) {
+Board::Board(const Params& p, const Obstacles& obs, const StaticShapes* shapes) : geo_(make_geometry(p, obs)) {
     const b2WorldDef wdef = make_world_def(p.solver, 1.0);
     world_ = b2CreateWorld(&wdef);
 
@@ -95,6 +95,71 @@ Board::Board(const Params& p, const Obstacles& obs) : geo_(make_geometry(p, obs)
             b2CreateSegmentShape(wall, &wdef_shape, &s);
         }
     }
+
+    if (shapes) try {
+        // One static body per shape, at the double-precision position of its first point; the shape is built from float
+        // coordinates relative to it. Wall material and filter: the grain meets the shapes as it meets a wall.
+        b2ShapeDef sh = b2DefaultShapeDef();
+        sh.material = wall_material(p);
+        sh.filter = wall_filter();
+        for (std::size_t i = 0; i < shapes->shapes.size(); ++i) {
+            const Shape& s = shapes->shapes[i];
+            const Box b = shape_bounds(s);
+            if (b.xmin < -3.0 || b.xmax > geo_.Lx + 3.0 || b.ymin + geo_.band_bottom < 0.0 || b.ymax + geo_.band_bottom > geo_.top)
+                throw std::runtime_error(std::format(
+                    "{}: shape {} spans x in [{:.4g}, {:.4g}], y in [{:.4g}, {:.4g}] (world, after the shift by {:.6g}), outside the box "
+                    "x in [-3, {:.6g}], y in [0, {:.6g}]",
+                    shapes->source, i + 1, b.xmin, b.xmax, b.ymin + geo_.band_bottom, b.ymax + geo_.band_bottom, geo_.band_bottom,
+                    geo_.Lx + 3.0, geo_.top));
+            const double ox = s.pts[0].x, oy = s.pts[0].y + geo_.band_bottom;
+            b2BodyDef bdef = b2DefaultBodyDef();
+            bdef.type = b2_staticBody;
+            bdef.position = make_pos(ox, oy);
+            const b2BodyId body = b2CreateBody(world_, &bdef);
+            const auto local = [&](const Point& q) {
+                return b2Vec2{static_cast<float>(q.x - ox), static_cast<float>(q.y + geo_.band_bottom - oy)};
+            };
+            switch (s.kind) {
+                case Shape::Kind::Circle: {
+                    const b2Circle c{local(s.pts[0]), static_cast<float>(s.r)};
+                    b2CreateCircleShape(body, &sh, &c);
+                    break;
+                }
+                case Shape::Kind::Capsule: {
+                    const b2Capsule c{local(s.pts[0]), local(s.pts[1]), static_cast<float>(s.r)};
+                    b2CreateCapsuleShape(body, &sh, &c);
+                    break;
+                }
+                case Shape::Kind::Polygon: {
+                    std::vector<b2Vec2> v;
+                    for (const auto& q : s.pts) v.push_back(local(q));
+                    const b2Hull hull = b2ComputeHull(v.data(), static_cast<int>(v.size()));
+                    if (hull.count != static_cast<int>(v.size()))
+                        throw std::runtime_error(std::format("{}: shape {}: Box2D rejected the polygon (hull of {} of {} vertices)", shapes->source, i + 1,
+                                                             hull.count, v.size()));
+                    const b2Polygon poly = b2MakePolygon(&hull, 0.0f);
+                    b2CreatePolygonShape(body, &sh, &poly);
+                    break;
+                }
+            }
+            if (s.gate) gate_.push_back(body);
+            ++n_shapes_;
+        }
+    } catch (...) {
+        b2DestroyWorld(world_);   // the destructor does not run for a constructor that throws
+        throw;
+    }
+}
+
+int Board::open_gate() {
+    int n = 0;
+    for (const b2BodyId b : gate_)
+        if (b2Body_IsValid(b)) {
+            b2DestroyBody(b);
+            ++n;
+        }
+    gate_.clear();
+    return n;
 }
 
 Board::~Board() {

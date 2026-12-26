@@ -1,0 +1,68 @@
+# ex_rates.py: dependence on the feed rate and class x rate interaction (descriptive)
+# input: runs/ex, 300 runs; simulator hyperGalton2D 0.1.0 git a2-frozen-35-g2553509 box2d 3.2.0 (double)
+# input: sha256 (first 16) manifest.dat 7fa8916c77197613, sweep.toml c690303b6685a70d, sha of the 300 sha256 of trajectories.dat (in name order) 4ed70a69336111ef
+# paired by arrangement; exact permutations (1024 sign flips / swaps; 184756 class assignments), no Monte Carlo error
+## 1. within a class, between feed rates (paired by arrangement): mean of (rate_b - rate_a) over the 10 arrangements +- SE; exact sign-flip p; Holm over the 3 rate pairs
+mean_dx stealthy low->mid: +0.0053344 +- 0.0666 (from 0.016654 to 0.021988) | p=0.9219 | holm=1.0000
+mean_dx stealthy mid->high: +0.015532 +- 0.109 (from 0.021988 to 0.03752) | p=0.8984 | holm=1.0000
+mean_dx stealthy low->high: +0.020866 +- 0.125 (from 0.016654 to 0.03752) | p=0.8574 | holm=1.0000
+mean_dx fluid low->mid: -0.095196 +- 0.0575 (from 0.63689 to 0.54169) | p=0.1270 | holm=0.3809
+mean_dx fluid mid->high: -0.12008 +- 0.148 (from 0.54169 to 0.42161) | p=0.4844 | holm=0.4844
+mean_dx fluid low->high: -0.21528 +- 0.154 (from 0.63689 to 0.42161) | p=0.2012 | holm=0.4023
+logsd_dx stealthy low->mid: -0.011297 +- 0.00289 (from 2.5618 to 2.5505) | p=0.0117 | holm=0.0234
+logsd_dx stealthy mid->high: -0.016348 +- 0.00504 (from 2.5505 to 2.5341) | p=0.0117 | holm=0.0234
+logsd_dx stealthy low->high: -0.027645 +- 0.00422 (from 2.5618 to 2.5341) | p=0.0020 | holm=0.0059
+logsd_dx fluid low->mid: -0.0065058 +- 0.00262 (from 2.5736 to 2.5671) | p=0.0371 | holm=0.0742
+logsd_dx fluid mid->high: -0.011051 +- 0.0048 (from 2.5671 to 2.5561) | p=0.0410 | holm=0.0742
+logsd_dx fluid low->high: -0.017557 +- 0.00404 (from 2.5736 to 2.5561) | p=0.0059 | holm=0.0176
+transm stealthy low->mid: +0.00013 +- 0.000307 (from 0.98491 to 0.98504) | p=0.6953 | holm=0.6953
+transm stealthy mid->high: -0.00327 +- 0.00116 (from 0.98504 to 0.98177) | p=0.0020 | holm=0.0059
+transm stealthy low->high: -0.00314 +- 0.00111 (from 0.98491 to 0.98177) | p=0.0059 | holm=0.0117
+transm fluid low->mid: -0.00094 +- 0.000363 (from 0.98453 to 0.98359) | p=0.0312 | holm=0.0312
+transm fluid mid->high: -0.00372 +- 0.00149 (from 0.98359 to 0.97987) | p=0.0117 | holm=0.0234
+transm fluid low->high: -0.00466 +- 0.00162 (from 0.98453 to 0.97987) | p=0.0020 | holm=0.0059
+mean_logt stealthy low->mid: -0.027636 +- 0.00192 (from 4.6066 to 4.579) | p=0.0020 | holm=0.0059
+mean_logt stealthy mid->high: -0.035735 +- 0.00288 (from 4.579 to 4.5432) | p=0.0020 | holm=0.0059
+mean_logt stealthy low->high: -0.063371 +- 0.00402 (from 4.6066 to 4.5432) | p=0.0020 | holm=0.0059
+mean_logt fluid low->mid: -0.029988 +- 0.00477 (from 4.6151 to 4.5851) | p=0.0020 | holm=0.0059
+mean_logt fluid mid->high: -0.031807 +- 0.00478 (from 4.5851 to 4.5533) | p=0.0039 | holm=0.0059
+mean_logt fluid low->high: -0.061796 +- 0.00742 (from 4.6151 to 4.5533) | p=0.0020 | holm=0.0059
+sd_logt stealthy low->mid: -0.12064 +- 0.00582 (from 0.47842 to 0.35778) | p=0.0020 | holm=0.0059
+sd_logt stealthy mid->high: -0.1049 +- 0.0099 (from 0.35778 to 0.25289) | p=0.0020 | holm=0.0059
+sd_logt stealthy low->high: -0.22553 +- 0.0131 (from 0.47842 to 0.25289) | p=0.0020 | holm=0.0059
+sd_logt fluid low->mid: -0.13222 +- 0.013 (from 0.49255 to 0.36033) | p=0.0020 | holm=0.0059
+sd_logt fluid mid->high: -0.097179 +- 0.0102 (from 0.36033 to 0.26315) | p=0.0020 | holm=0.0059
+sd_logt fluid low->high: -0.2294 +- 0.0175 (from 0.49255 to 0.26315) | p=0.0020 | holm=0.0059
+## 1b. within a class, grains pooled: KS distance D between two feed rates; p = exact swap of the two rates inside each arrangement (1024 swaps)
+KS dx stealthy low vs mid: D=0.00442 | p=0.3867 | holm=0.5820
+KS dx stealthy mid vs high: D=0.00691 | p=0.2910 | holm=0.5820
+KS dx stealthy low vs high: D=0.01073 | p=0.0605 | holm=0.1816
+KS dx fluid low vs mid: D=0.00648 | p=0.0391 | holm=0.1172
+KS dx fluid mid vs high: D=0.01045 | p=0.1250 | holm=0.1250
+KS dx fluid low vs high: D=0.01290 | p=0.0527 | holm=0.1172
+KS t_exit stealthy low vs mid: D=0.02538 | p=0.0020 | holm=0.0059
+KS t_exit stealthy mid vs high: D=0.07372 | p=0.0020 | holm=0.0059
+KS t_exit stealthy low vs high: D=0.09764 | p=0.0020 | holm=0.0059
+KS t_exit fluid low vs mid: D=0.02284 | p=0.0020 | holm=0.0059
+KS t_exit fluid mid vs high: D=0.06481 | p=0.0020 | holm=0.0059
+KS t_exit fluid low vs high: D=0.08594 | p=0.0020 | holm=0.0059
+## 2. class x rate interaction: per-arrangement slope of the statistic against log10(feed rate) (least squares through the 3 rates; the feed rate spans a factor 10 = 1 decade)
+columns: statistic | slope stealthy +- SE | slope fluid +- SE | fluid - stealthy +- Welch SE | |t| | p exact (184756 assignments) | Holm over the 5 statistics
+mean_dx | +0.021007 +- 0.125 | -0.21551 +- 0.156 | -0.2365 +- 0.2 | |t|=1.180 | p=0.2552 | holm=1.0000
+logsd_dx | -0.027703 +- 0.00427 | -0.017614 +- 0.0041 | +0.01009 +- 0.00592 | |t|=1.703 | p=0.1056 | holm=0.5279
+transm | -0.0031896 +- 0.00113 | -0.0046991 +- 0.00164 | -0.001509 +- 0.00199 | |t|=0.759 | p=0.4645 | holm=1.0000
+mean_logt | -0.06345 +- 0.00403 | -0.061781 +- 0.00742 | +0.001669 +- 0.00844 | |t|=0.198 | p=0.8559 | holm=1.0000
+sd_logt | -0.22513 +- 0.0132 | -0.22871 +- 0.0175 | -0.003573 +- 0.0219 | |t|=0.163 | p=0.8757 | holm=1.0000
+## 3. persistence of the arrangement effect across rates: Pearson r (n = 10 arrangements) of the arrangement value between two rates, by class
+mean_dx stealthy: r(low,mid)=+0.99 r(mid,high)=+0.97 r(low,high)=+0.96   (SE of a null r with n=10 is ~0.33)
+mean_dx fluid: r(low,mid)=+1.00 r(mid,high)=+0.96 r(low,high)=+0.97   (SE of a null r with n=10 is ~0.33)
+logsd_dx stealthy: r(low,mid)=+0.95 r(mid,high)=+0.84 r(low,high)=+0.88   (SE of a null r with n=10 is ~0.33)
+logsd_dx fluid: r(low,mid)=+0.96 r(mid,high)=+0.89 r(low,high)=+0.93   (SE of a null r with n=10 is ~0.33)
+transm stealthy: r(low,mid)=+0.93 r(mid,high)=+0.67 r(low,high)=+0.70   (SE of a null r with n=10 is ~0.33)
+transm fluid: r(low,mid)=+0.88 r(mid,high)=+0.56 r(low,high)=+0.38   (SE of a null r with n=10 is ~0.33)
+mean_logt stealthy: r(low,mid)=+0.98 r(mid,high)=+0.96 r(low,high)=+0.95   (SE of a null r with n=10 is ~0.33)
+mean_logt fluid: r(low,mid)=+0.97 r(mid,high)=+0.76 r(low,high)=+0.73   (SE of a null r with n=10 is ~0.33)
+## 4. scatter between arrangements of the mean dx (sd of the 10 arrangement means), fluid / stealthy; statistic |ln ratio|, exact permutation p (184756 assignments); descriptive
+0.000312891: sd stealthy = 1.365, sd fluid = 1.800, ratio F/S = 1.319 | p = 0.516
+0.000938673: sd stealthy = 1.389, sd fluid = 1.734, ratio F/S = 1.248 | p = 0.544
+0.003128911: sd stealthy = 1.353, sd fluid = 1.575, ratio F/S = 1.165 | p = 0.758

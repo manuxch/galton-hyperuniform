@@ -1,0 +1,16 @@
+# ks_nn.py set=fc: descriptive. Distances d/a to the first neighbour of every obstacle
+# stealthy chi=0.3: 8 patterns, 39200 obstacles; matched fluid: 12 patterns, 58800 obstacles; permutations 20000 (seed 20261206), half-splits 10000; fc (8 + 12 patterns): exact enumeration of the 125970 labellings
+# provenance: inputs: sha256 of the list of the 40 .stats and .obs files 7a58c9c82db9ac1a
+# Monte Carlo standard error of a permutation p: sqrt(p(1-p)/20000) (0.0019 at p=0.08)
+## control: per-pattern mean and standard deviation of d/a (population sd inside the pattern); class mean, standard error over patterns
+mean: stealthy 0.7440 +- 0.0008, fluid 0.7444 +- 0.0010, difference +0.06 %
+sd: stealthy 0.1386 +- 0.0009, fluid 0.1453 +- 0.0008, difference +4.86 %
+## KS two-sample on the pooled d/a, permutation of the class label between patterns
+D = 0.02128; exact p_perm = 1.59e-05 (2 of the 125970 labellings reach it, the observed one included; no Monte Carlo error); null D (exact): median 0.00874, 95th pct 0.01379, 99th pct 0.01574, max 0.02155; check with 20000 random permutations: p = 0.0001 +- 0.0001
+check: D of scipy.stats.ks_2samp 0.02128; asymptotic p 1.11e-09 (treats obstacles as independent; not valid, shown to compare)
+D attained at d/a = 0.8902 (F_stealthy - F_fluid = +0.02128)
+per-pattern mean of d/a: Welch t (fluid - stealthy) = +0.33; permutation two-sided p = 0.743 (exact); null |t| 95th pct 2.13
+per-pattern sd of d/a: Welch t (fluid - stealthy) = +5.63; permutation two-sided p = 0.000103 (exact); null |t| 95th pct 2.14
+## reference scale: D between two random halves of the patterns of one class, times sqrt(n_eff_half / n_eff_full)
+stealthy halves (4 + 4): raw median 0.01204, 95th pct 0.01607; factor 0.645; scaled: median 0.00777, 95th pct 0.01037; ratio median(raw)/median(null) = 1.38 (expected 1.55); share of splits with scaled D >= D_obs: 0.0000
+fluid halves (6 + 6): raw median 0.01003, 95th pct 0.01687; factor 0.791; scaled: median 0.00793, 95th pct 0.01334; ratio median(raw)/median(null) = 1.15 (expected 1.26); share of splits with scaled D >= D_obs: 0.0000

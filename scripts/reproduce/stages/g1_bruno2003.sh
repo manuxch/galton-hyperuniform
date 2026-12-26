@@ -1,4 +1,4 @@
-STAGE_DESC="G1: single-particle test against Bruno et al. (2003), 80 runs of 2000 grains per model; collisions and the event-driven model (Supplement S1, Fig. S1)"
+STAGE_DESC="G1: single-grain test against Bruno et al. (2003), 80 runs of 2000 grains per model; collisions and the event-driven model (Fig. S1; SI S1)"
 STAGE_ARRAYS=0
 STAGE_NEEDS="(none); the digitised Fig. 4 of Bruno et al. for the transient tables (not distributed)"
 

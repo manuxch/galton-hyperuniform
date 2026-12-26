@@ -1,8 +1,7 @@
-"""One style for every figure of the paper (Physical Review E, revtex two-column): STIXGeneral (Times-like, as revtex; bundled with matplotlib), ticks in,
-column widths of PRE, and one colour and marker per family that every figure uses."""
+"""One style for every figure of the paper: STIXGeneral (Times-like, bundled with matplotlib), ticks in, column widths of 8.6 and 17.8 cm, and one colour and marker per family that every figure uses."""
 CM = 1 / 2.54
-ONE = 8.6 * CM       # single column (3.375 in)
-TWO = 17.8 * CM      # double column (7.0 in)
+ONE = 8.6 * CM       # single column
+TWO = 17.8 * CM      # double column
 
 INK, GRID = '#222222', '0.75'
 # Families of arrangements: colour, marker, label. Black is the lattice, a neutral reference rather than a categorical hue.
@@ -16,6 +15,15 @@ FAM = {'lattice': ('#222222', 'o', 'lattice'),
        'fluid': ('#eb6834', 'o', 'matched fluid'),
        'rsa': ('#3a9a5b', 'v', 'RSA')}
 STEALTHY, FLUID, PERTURBED, LATTICE, RSA = '#2a78d6', '#eb6834', '#7a4fd0', '#222222', '#3a9a5b'
+
+
+MARK_ALPHA, LINE_ALPHA = 0.55, 0.75   # translucent marker faces and lines, so that points that coincide remain visible
+
+
+def mark(col, hollow=False):
+    """Colours of a series whose points may overlap others: translucent face, opaque edge, translucent line and error bars."""
+    from matplotlib.colors import to_rgba
+    return dict(color=to_rgba(col, LINE_ALPHA), mfc='none' if hollow else to_rgba(col, MARK_ALPHA), mec=col, mew=0.8)
 
 
 def setup():

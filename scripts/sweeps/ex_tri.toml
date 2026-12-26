@@ -1,0 +1,40 @@
+# The triangular lattice under the conditions of ex.toml: one arrangement, 20 seeds, three feed rates (60 runs).
+
+base = "../../examples/params.in"
+binary = "${HG_BIN_STATIC}/hyperGalton2D"
+galton_stats = "${HG_BIN_STATIC}/galton_stats"
+output = "${HG_RUNS}/ex_tri"
+
+[arrays]
+files = [
+  {glob = "${HG_RUNS}/arrays/t1/rho0.2/lattice/lattice_rho0.2_arr000.obs", label = "d1"},
+]
+seeds_per_array = 20
+seed_base = 2001
+
+[fixed]
+mode = "dense"
+restitution_grain = 0.5
+friction_grain = 0.3
+max_time = 1000
+quiet_window = 200
+rest_window = 20
+rest_speed = 0.001
+trajectory_format = "columnar"
+state_file = "state.dat"
+n_grains = 2000
+n_live = 2000
+injection_x = 159.786959
+injection_spread = 2
+
+[sweep]
+feed_rate = [0.000312891, 0.000938673, 0.003128911]
+
+[slurm]
+template = "../slurm/submit.tpl"
+partition = "general"
+time = "24:00:00"
+mem_per_cpu = "512M"
+max_array = 1001
+runs_per_task = 1
+max_running = 0

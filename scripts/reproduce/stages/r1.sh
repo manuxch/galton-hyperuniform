@@ -1,4 +1,4 @@
-STAGE_DESC="R1 and R1b: robustness of the stealthy-fluid comparisons to the contact model (Sec. V, Supplement S8)"
+STAGE_DESC="R1 and R1b: dependence on the contact coefficients and a second injection sequence (SI S13)"
 STAGE_SWEEPS=(r1_dilute r1_dense r1b)
 STAGE_ARRAYS=0
 STAGE_NEEDS="pilot (arrangements and runs), t7 (arrangements and runs)"

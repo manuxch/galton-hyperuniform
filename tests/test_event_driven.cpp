@@ -2,6 +2,7 @@
 // missed collisions, energy conservation with e_n = e_t = 1, the injection sequence of the Box2D
 // injector, and the trajectory file.
 
+#include <algorithm>
 #include <cmath>
 #include <filesystem>
 #include <format>

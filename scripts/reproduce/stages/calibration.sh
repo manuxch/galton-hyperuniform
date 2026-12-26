@@ -1,4 +1,4 @@
-STAGE_DESC="engine calibration: effective restitution (Supplement S1) and single against double precision (Supplement S2)"
+STAGE_DESC="engine calibration: effective restitution (SI S1) and single against double precision (SI S2)"
 STAGE_ARRAYS=0
 STAGE_NEEDS="(none)"
 

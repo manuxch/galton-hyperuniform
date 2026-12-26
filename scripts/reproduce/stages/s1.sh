@@ -1,4 +1,4 @@
-STAGE_DESC="S1: separation of grain sizes in sheared-lattice and disordered arrangements (Sec. III.D, Fig. 5a-d)"
+STAGE_DESC="S1: exit displacement against grain size in sheared-lattice and disordered arrangements (Fig. S7; SI S10)"
 STAGE_SWEEPS=(s1)
 STAGE_ARRAYS=1
 STAGE_NEEDS="t1 (arrangements)"

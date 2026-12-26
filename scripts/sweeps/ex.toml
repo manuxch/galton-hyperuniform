@@ -1,0 +1,42 @@
+# Dense flow of grains of size d' = 1 fed from a central source of width 4 d: ten stealthy (chi = 0.3) and ten matched fluid arrangements of
+# stage b1, three feed rates, five seeds (300 runs of 2000 grains).
+
+base = "../../examples/params.in"
+binary = "${HG_BIN_STATIC}/hyperGalton2D"
+galton_stats = "${HG_BIN_STATIC}/galton_stats"
+output = "${HG_RUNS}/ex"
+
+[arrays]
+files = [
+  {glob = "${HG_RUNS}/arrays/b1/d1/stealthy/*arr00[0-9]_d1.obs", label = "d1"},
+  {glob = "${HG_RUNS}/arrays/b1/d1/fluid/*arr00[0-9]_d1.obs", label = "d1"},
+]
+seeds_per_array = 5
+seed_base = 1001
+
+[fixed]
+mode = "dense"
+restitution_grain = 0.5
+friction_grain = 0.3
+max_time = 1000
+quiet_window = 200
+rest_window = 20
+rest_speed = 0.001
+trajectory_format = "columnar"
+state_file = "state.dat"
+n_grains = 2000
+n_live = 2000
+injection_x = 159.786959
+injection_spread = 2
+
+[sweep]
+feed_rate = [0.000312891, 0.000938673, 0.003128911]
+
+[slurm]
+template = "../slurm/submit.tpl"
+partition = "general"
+time = "24:00:00"
+mem_per_cpu = "512M"
+max_array = 1001
+runs_per_task = 1
+max_running = 0

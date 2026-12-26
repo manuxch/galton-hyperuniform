@@ -1,4 +1,4 @@
-STAGE_DESC="B1C: confirmation, 16 new stealthy and 16 new matched-fluid arrangements in dense flow at d' = 1.2 (Sec. IV.A, Table IV)"
+STAGE_DESC="B1C: dense flow through 16 new stealthy and 16 new matched-fluid arrangements at d' = 1.2 (Fig. 8; SI S12)"
 STAGE_SWEEPS=(b1c)
 STAGE_ARRAYS=1
 STAGE_NEEDS="t1 (arrangements), b1 (runs, for delta.dat)"

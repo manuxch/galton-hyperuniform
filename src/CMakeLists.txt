@@ -19,6 +19,7 @@ add_library(hg_io STATIC
   obstacles_io.cpp
   params.cpp
   species.cpp
+  static_shapes.cpp
   sha256.cpp
   text.cpp
   trajectory_io.cpp

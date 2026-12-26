@@ -1,4 +1,4 @@
-STAGE_DESC="T8: do the narrow obstacle pairs explain the piling gap left by block and triplets? 96 arrangements per class; the g(r) of the matched fluid (Sec. IV.D, Supplement S4)"
+STAGE_DESC="T8: the same difference with 48 more arrangements per class and with the narrow obstacle pairs matched; the g(r) of the matched fluid (Fig. 8; SI S4, S12)"
 STAGE_SWEEPS=(t8)
 STAGE_ARRAYS=1
 STAGE_NEEDS="t7 (arrangements arr030-077 and runs)"

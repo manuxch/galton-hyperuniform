@@ -1,4 +1,4 @@
-STAGE_DESC="T6: matched fluid with the block of the stealthy and the obstacle triplets of trap holders moved down and up (Sec. IV.C, Table IV, Fig. 6)"
+STAGE_DESC="T6: matched fluid with the n_b of the stealthy and the fraction of triplets phi_3 moved down and up (Fig. 8c; SI S12)"
 STAGE_SWEEPS=(t6)
 STAGE_ARRAYS=1
 STAGE_NEEDS="t1 (arrangements), b1c and t5 (runs)"

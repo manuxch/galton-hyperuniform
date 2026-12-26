@@ -1,4 +1,4 @@
-STAGE_DESC="local descriptors of the arrangements (block, secondary traps, ...) and what sets the piles (Sec. IV.C; exploratory development and validation on B1)"
+STAGE_DESC="local descriptors of the arrangements (block, triplets, secondary traps) and what sets the piles (Fig. 8; SI S12)"
 STAGE_ARRAYS=0
 STAGE_NEEDS="b1, b1c, t3, t4 (arrangements and runs)"
 

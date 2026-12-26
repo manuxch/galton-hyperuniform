@@ -10,7 +10,7 @@ Pairs (e, mu), the same for grain-obstacle and grain-grain contacts: (0.3, 0.3),
 (0.5, 0.3) comes from the twin runs (pilot for the dilute arm, T7 arr030-045 for the dense arm), same arrangements and seeds.
 
   R1-D (dilute)  Ratio of capture probability per V trap, fluid over stealthy, at equal width, trap shape and surroundings (the
-                 model "width+shape+surroundings" of scripts/lx_series/trap_capture.py, paper 1 Eq. 4), pooled over the four pairs:
+                 model "width+shape+surroundings" of scripts/lx_series/trap_capture.py, SI S11), pooled over the four pairs:
                  Poisson regression with one intercept per pair, the shared covariates and one class term; cluster-robust errors by
                  arrangement. Holds if the 95 % interval of the pooled ratio is above 1. Reversed in a pair if that pair's own
                  ratio has its interval below 1.
@@ -24,7 +24,7 @@ Always, descriptive: per pair, the dilute ratio and trapped fraction of each cla
 pairs (Wald test of the class x pair interaction, 3 df); in dense flow, stealthy - fluid in pile share and T_inf at both Phi, the
 change of the pile gap from production on the same arrangements (Welch interval of the per-arrangement changes), and the share
 of the piling advantage left in tlo, (tlo - fluid) / (stealthy - fluid). R1b (if given): per class and Phi, the share of the
-variance between runs that is frozen disorder, sigma_b^2 / (sigma_b^2 + sigma_w^2), with the estimator of paper 1 Eq. 1 on two
+variance between runs that is frozen disorder, sigma_b^2 / (sigma_b^2 + sigma_w^2), with the estimator of SI S6 on two
 seeds per arrangement (T7 seed and R1b seed).
 """
 import argparse
@@ -206,7 +206,7 @@ def share(runs, rate):
 
 
 def split(a, b):
-    """sigma_b^2 / (sigma_b^2 + sigma_w^2) from two runs per arrangement (paper 1, Eq. 1), and the two components."""
+    """sigma_b^2 / (sigma_b^2 + sigma_w^2) from two runs per arrangement (SI S6), and the two components."""
     idx = sorted(set(a) & set(b))
     x = np.array([[a[i], b[i]] for i in idx])
     o, s2 = x.mean(1), x.var(1, ddof=1) / 2           # mean of two runs and the squared error of that mean

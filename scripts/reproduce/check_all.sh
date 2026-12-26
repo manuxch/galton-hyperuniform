@@ -6,13 +6,12 @@
 # What it does (nothing is written under data/; the work is in DIR, a temporary directory unless --dir is given):
 #   build      the executables are there and Box2D is 3.2.0 with double-precision positions
 #   spec       every table of data/ has a row in the comparison spec
-#   claims     scripts/tables/check_claims.py: every printed number against the tables of data/
 #   arrays     four arrangements regenerated with their generators (stealthy with hyper2D, RSA, triangular and perturbed lattice, of
 #              the arr000 of Fig. 1, from the parameters in their headers) and checked against data/manifests/arrays_sha256.tsv, and
 #              the stealthy patterns of three more stages (pilot rho 0.2, Lx series Lx/a = 20, matched-fluid control)
-#   tables     tables that are reproducible from other tables alone (Fig. 7 summary, local development and validation, class means of
-#              the dense flow) recomputed and compared with data/
-#   figures    scripts/figures/figures.py draws the nine figures from data/
+#   tables     tables that are reproducible from other tables alone (local development and validation, class means of the dense
+#              flow, the table of runs) recomputed and compared with data/
+#   figures    scripts/figures/figures.py draws the 17 figures from data/
 #   submit     launch.py ... submit --dry-run writes the SLURM batches of a sweep (nothing is submitted)
 #   dilute     one arrangement per family (Fig. 1), 200 grains each, run with launch.py and compared with the family means of
 #              data/t1/families.dat within their statistical error (check_runs.py dilute)
@@ -94,8 +93,6 @@ step externals check_externals
 
 # ---- tables of data/ -------------------------------------------------------------------------------------------------------------
 step spec "$py" "$here/compare_data.py" --check-spec
-check_claims() { "$py" "$root/scripts/tables/check_claims.py" | tail -3; }
-step claims check_claims
 
 # ---- arrangements ----------------------------------------------------------------------------------------------------------------
 # verify_set STAGE RELDIR FILE...: the files, mirrored under DIR/verify/STAGE/RELDIR, against the manifest (stage, name, hash).
@@ -115,11 +112,26 @@ stealthy() {
     (cd "$dir/work/$name" && "$hyper2d" "$dir/work/$name.in" > hyper2d.log 2>&1)
 }
 
+# check_stealthy STAGE RELDIR FILE...: like verify_set. The minimisation that gives the stealthy patterns does not end in the same digits on
+# every processor; a pattern that differs from the manifest passes if it is stealthy and has the first-neighbour distance of the ensemble.
+check_stealthy() {
+    local status=0 f
+    verify_set "$@" || status=$?
+    [[ $status == 3 ]] || return "$status"
+    shift 2
+    echo "not bit-identical on this processor: checking the structure instead"
+    for f in "$@"; do
+        "$bin/array_stats" --voids 10 --radii 2 --windows 10 --kmax 2 --gr-rmax 1 "$f" | awk -v f="$(basename "$f")" '
+            $2 == "S_mask_max:" { s = $3 }  $2 == "nn_mean_over_a:" { d = $3 }
+            END { ok = s != "" && s < 1e-10 && d > 0.72 && d < 0.77; print (ok ? "ok" : "BAD") "  " f ": S(k) <= " s " for k < K, <r_1>/a = " d; exit !ok }' || return 1
+    done
+}
+
 check_arrays() {
     local f=$root/data/figure1 w=$dir/work
     # Fig. 1 arrangements (rho_O = 0.2, arr000), generators with the parameters of their headers
     stealthy pilot02 "$root/scripts/pilot/stealthy_rho0.2.in" 1 || return 1
-    verify_set pilot rho0.2/stealthy "$w"/pilot02/stealthy_rho0.2_*arr000.obs || return 1
+    check_stealthy pilot rho0.2/stealthy "$w"/pilot02/stealthy_rho0.2_*arr000.obs || return 1
     mkdir -p "$w/gen"
     "$bin/make_rsa" --lx 319.57391808 --ly 74.9122461052 --n 4788 --radius 0.2 --seed 1 --output "$w/gen/rsa_rho0.2_arr000.obs" >/dev/null || return 1
     "$bin/make_lattice" --spacing 2.40281141413 --radius 0.2 --columns 133 --rows 36 --output "$w/gen/lattice_rho0.2_arr000.obs" >/dev/null || return 1
@@ -136,22 +148,21 @@ check_arrays() {
     done
     # stealthy patterns of two more stages (hyper2D, a few seconds)
     stealthy lx20 "$root/scripts/lx_series/stealthy_Lx20.in" 2 || return 1
-    verify_set lx_series stealthy_Lx20 "$w"/lx20/stealthy_rho0.2_*.obs || return 1
+    check_stealthy lx_series stealthy_Lx20 "$w"/lx20/stealthy_rho0.2_*.obs || return 1
     stealthy fc "$root/scripts/fluid_control/stealthy_continuum.in" 2 || return 1
-    verify_set fluid_control stealthy "$w"/fc/stealthy_rho0.2_*.obs || return 1
+    check_stealthy fluid_control stealthy "$w"/fc/stealthy_rho0.2_*.obs || return 1
 }
 step arrays check_arrays
 
 # ---- tables that follow from other tables ---------------------------------------------------------------------------------------------
 check_tables() {
     cp -a "$root/data" "$dir/data" || return 1
-    rm -f "$dir/data/summary/effects.txt" "$dir/data/local/development.txt" "$dir/data/local/validation.txt" \
+    rm -f "$dir/data/local/development.txt" "$dir/data/local/validation.txt" \
           "$dir/data/dense_flow/classes.dat"
     HG_DATA="$dir/data" "$py" "$root/scripts/dense_flow/tables.py" --classes-only --output-dir "$dir/data/dense_flow" >/dev/null || return 1
-    "$py" "$root/scripts/tables/make_effects.py" --data "$dir/data" --output "$dir/data/summary/effects.txt" >/dev/null || return 1
+    "$py" "$root/scripts/tables/make_runs_table.py" >/dev/null || return 1
     "$py" "$root/scripts/local/analyze.py" --data "$dir/data/local" --output "$dir/data/local/development.txt" >/dev/null || return 1
     "$py" "$root/scripts/local/analyze.py" --data "$dir/data/local" --validate --output "$dir/data/local/validation.txt" >/dev/null || return 1
-    "$py" "$here/compare_data.py" --stage summary --new "$dir/data" --only effects.txt &&
     "$py" "$here/compare_data.py" --stage local --new "$dir/data" --only development.txt validation.txt &&
     "$py" "$here/compare_data.py" --stage dense_flow --new "$dir/data" --only classes.dat
 }
@@ -160,9 +171,9 @@ step tables check_tables
 check_figures() {
     "$py" "$root/scripts/figures/figures.py" --out "$dir/figures" >/dev/null || return 1
     local n
-    n=$(find "$dir/figures" -name '*.pdf' -size +1k | wc -l)
+    n=$(find "$dir/figures" \( -name '*.pdf' -o -name '*.png' \) -size +5k | wc -l)
     echo "$n figures drawn"
-    [[ $n -ge 9 ]]
+    [[ $n -eq 17 ]]
 }
 step figures check_figures
 

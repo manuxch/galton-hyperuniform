@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Chain of one stage of paper 1 (level C of REPRODUCING.md): arrangements, sweep, collect, analysis, comparison with data/.
+# Chain of one stage (level C of REPRODUCING.md): arrangements, sweep, collect, analysis, comparison with data/.
 #
 #   scripts/reproduce/run_stage.sh [options] STAGE [STEP ...]
 #   scripts/reproduce/run_stage.sh list
@@ -22,7 +22,7 @@
 set -euo pipefail
 
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-STAGES=(fluid_control pilot lx_series topology t1 t2 s1 x1 b1 b1c t3 t4 t5 t6 t7 t8 local hp2 hp3 dense_flow r1 g1_bruno2003 calibration summary)
+STAGES=(fluid_control pilot lx_series topology t1 t2 ac s1 x1 b1 b1c t3 t4 t5 t6 t7 t8 local hp2 hp3 dense_flow r1 ex crossing_field videos ks g1_bruno2003 keppler calibration)
 
 usage() { sed -n 2,22p "${BASH_SOURCE[0]}"; }
 
@@ -81,7 +81,16 @@ step_arrays() {
         echo "(no arrangements of its own)"
     fi
     if [[ $STAGE_ARRAYS == 1 ]]; then
-        run "$PY" "$SCRIPTS/tables/array_manifest.py" verify "$ARR/$stage" --stage "$stage"
+        local status=0
+        run "$PY" "$SCRIPTS/tables/array_manifest.py" verify "$ARR/$stage" --stage "$stage" || status=$?
+        [[ $status == 0 || $status == 3 ]] || die "$stage: the arrangements are not those of the stage"
+        if [[ $status == 3 ]]; then
+            [[ -z ${BIT_IDENTICAL:-} ]] || die "$stage: arrangements differ from the manifest (BIT_IDENTICAL is set)"
+            mkdir -p "$HG_REPRO"
+            touch "$HG_REPRO/other_arrays"
+            echo "note: some arrangements are not bit-identical to those of the paper (other processor, compiler or C library). They are other"
+            echo "      realisations of the same ensembles: the tables will be compared statistically."
+        fi
     fi
     if [[ $DRY != 1 ]] && ! git -C "$ROOT" diff --quiet -- scripts/sweeps 2>/dev/null; then
         echo "note: the generator rewrote scripts/sweeps; the regenerated sweep differs from the tracked one:"
@@ -136,6 +145,7 @@ step_compare() {
     local skip=()
     if declare -F stage_skip >/dev/null; then mapfile -t skip < <(stage_skip); fi
     "$PY" "$here/compare_data.py" --stage "$stage" --new "$HG_DATA" --ref "$REF_DATA" ${BIT_IDENTICAL:+--bit-identical} \
+        $([[ -f $HG_REPRO/other_arrays ]] && echo --other-arrays) \
         ${skip[@]:+--skip "${skip[@]}"}
 }
 

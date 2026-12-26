@@ -1,0 +1,16 @@
+# ks_nn.py set=t1_0.2: descriptive. Distances d/a to the first neighbour of every obstacle
+# stealthy chi=0.3: 30 patterns, 143640 obstacles; matched fluid: 30 patterns, 143640 obstacles; permutations 20000 (seed 20261206), half-splits 10000; fc (8 + 12 patterns): exact enumeration of the 125970 labellings
+# provenance: inputs: sha256 of the list of the 120 .stats and .obs files 2f840ca0a8f209ad
+# Monte Carlo standard error of a permutation p: sqrt(p(1-p)/20000) (0.0019 at p=0.08)
+## control: per-pattern mean and standard deviation of d/a (population sd inside the pattern); class mean, standard error over patterns
+mean: stealthy 0.7406 +- 0.0008, fluid 0.7447 +- 0.0007, difference +0.56 %
+sd: stealthy 0.1404 +- 0.0006, fluid 0.1455 +- 0.0004, difference +3.63 %
+## KS two-sample on the pooled d/a, permutation of the class label between patterns
+D = 0.02614; p_perm = < 5.0e-05 (0 of 20000 permutations reach it) (Monte Carlo; 20000 permutations); null D: median 0.00547, 95th pct 0.00944, 99th pct 0.01132, max 0.01646
+check: D of scipy.stats.ks_2samp 0.02614; asymptotic p 4.53e-43 (treats obstacles as independent; not valid, shown to compare)
+D attained at d/a = 0.8809 (F_stealthy - F_fluid = +0.02614)
+per-pattern mean of d/a: Welch t (fluid - stealthy) = +3.78; permutation two-sided p = 0.0002 +- 0.0001; null |t| 95th pct 1.98
+per-pattern sd of d/a: Welch t (fluid - stealthy) = +7.31; permutation two-sided p = < 5.0e-05 (0 of 20000 permutations reach it); null |t| 95th pct 2.01
+## reference scale: D between two random halves of the patterns of one class, times sqrt(n_eff_half / n_eff_full)
+stealthy halves (15 + 15): raw median 0.00685, 95th pct 0.01225; factor 0.707; scaled: median 0.00484, 95th pct 0.00866; ratio median(raw)/median(null) = 1.25 (expected 1.41); share of splits with scaled D >= D_obs: 0.0000
+fluid halves (15 + 15): raw median 0.00649, 95th pct 0.01114; factor 0.707; scaled: median 0.00459, 95th pct 0.00788; ratio median(raw)/median(null) = 1.19 (expected 1.41); share of splits with scaled D >= D_obs: 0.0000

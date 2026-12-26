@@ -1,0 +1,29 @@
+# scripts/crossing_field/analyze.py: crossing field of the dense plume, 9 stealthy and 9 fluid arrangements x 5 runs; 48620 assignments of the class label
+# features: finite H0 bars with persistence > 0.76418; kernel 0.25 a; window 2 sd, depth 6-66
+# columns: class arrangement(sha256_body) features_per_run trapped_per_run ell
+arrangement fluid 00a20ec4 40.8 64.2 -0.4369
+arrangement stealthy 1d2e705a 35.2 28.4 -0.4423
+arrangement fluid 39211fc3 35.2 38.0 -0.4692
+arrangement stealthy 3aad3436 34.6 26.4 -0.4334
+arrangement stealthy 5ed87752 29.2 51.2 -0.3225
+arrangement fluid 781ffed9 42.0 50.0 -0.5594
+arrangement stealthy 97e1b31f 36.4 39.2 -0.5208
+arrangement fluid a7d3e0be 44.4 41.0 -0.4643
+arrangement stealthy aadd3693 35.6 44.8 -0.5440
+arrangement stealthy afb47fbd 36.8 31.6 -0.6120
+arrangement stealthy b917106e 41.6 51.4 -0.5801
+arrangement fluid daccf4c8 44.8 37.0 -0.4697
+arrangement fluid e6cf79ca 40.6 33.2 -0.4690
+arrangement fluid e817364a 41.4 42.8 -0.4402
+arrangement fluid e9819e65 42.8 24.2 -0.4012
+arrangement fluid ea4ca14f 44.2 30.6 -0.4112
+arrangement stealthy f3a57537 34.8 29.0 -0.3914
+arrangement stealthy fa4007ba 41.6 33.8 -0.4503
+test arrangement_of_maxima T = -0.0195397 p = 14155/48620 = 0.2911   # mean ell, stealthy - fluid; p one-sided (stealthy more uniform)
+test diagram_distance T = -0.00620114 p = 21944/48620 = 0.4513   # mean W2 between classes - within classes; p one-sided
+test number_of_maxima T = -5.6 p = 220/48620 = 0.0045   # features per run, stealthy - fluid; p two-sided
+mean stealthy features_per_run 36.2 trapped_per_run 37.31 ell -0.4774
+mean fluid features_per_run 41.8 trapped_per_run 40.11 ell -0.4579
+# R(L) = v / v0, class means; L = 2 3 4 6 8 12 16 20 24 28
+R stealthy 0.932 0.864 0.826 0.732 0.671 0.579 0.580 0.580 0.588 0.637
+R fluid 0.924 0.849 0.814 0.735 0.692 0.633 0.581 0.587 0.609 0.633

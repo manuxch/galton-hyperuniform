@@ -12,6 +12,7 @@
 #include <filesystem>
 #include <format>
 #include <iostream>
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -25,6 +26,7 @@
 #include "progress.hpp"
 #include "sha256.hpp"
 #include "simulation.hpp"
+#include "static_shapes.hpp"
 #include "version.hpp"
 
 namespace {
@@ -70,7 +72,14 @@ std::string geometry_summary(const hg::Geometry& g) {
                        g.band_bottom, g.band_bottom, g.band_top, g.band_top, g.top, g.y_inject, g.ghost_margin);
 }
 
-int run_simulation(const hg::Params& p, const hg::Obstacles& obs) {
+/// Same rule for the static-shapes file.
+std::string resolve_shapes_path(const hg::Params& p) {
+    const std::filesystem::path f(*p.shapes_file);
+    if (f.is_absolute()) return f.string();
+    return (std::filesystem::path(p.params_file).parent_path() / f).lexically_normal().string();
+}
+
+int run_simulation(const hg::Params& p, const hg::Obstacles& obs, const hg::StaticShapes* shapes) {
     namespace fs = std::filesystem;
     const fs::path out_dir(p.output.output_dir);
     fs::create_directories(out_dir);
@@ -78,7 +87,7 @@ int run_simulation(const hg::Params& p, const hg::Obstacles& obs) {
     if (p.output.frame_interval > 0) fs::create_directories(frames);
 
     const auto t0 = std::chrono::steady_clock::now();
-    hg::DiluteRun run(p, obs);
+    hg::DiluteRun run(p, obs, shapes);
     std::ofstream log(out_dir / p.output.log_file);
     const auto both = [&](const std::string& line) {
         std::cerr << line;
@@ -89,6 +98,9 @@ int run_simulation(const hg::Params& p, const hg::Obstacles& obs) {
     log << hg::dump_params(p);
     both(geometry_summary(run.board().geometry()));
     both(std::format("# obstacles: {} (+{} ghost images)\n", run.board().n_obstacles(), run.board().n_ghosts()));
+    if (shapes)
+        both(std::format("# static shapes: {} ({} gate), sha256_body {}, bins {}\n", shapes->shapes.size(), shapes->n_gate(), shapes->sha256_body,
+                         shapes->n_bins()));
 
     int frame = 0;
     const auto write_frame = [&](const hg::DiluteRun& r) {
@@ -110,8 +122,11 @@ int run_simulation(const hg::Params& p, const hg::Obstacles& obs) {
         hg::write_trap_visits((out_dir / *p.output.trap_file).string(), run, p, obs, provenance(p));
     if (p.output.collision_file)
         hg::write_collisions((out_dir / *p.output.collision_file).string(), run, p, obs, provenance(p));
+    if (p.output.bins_file) hg::write_bins((out_dir / *p.output.bins_file).string(), run, p, obs, provenance(p));
     if (p.output.state_file) hg::write_state((out_dir / *p.output.state_file).string(), run, p, obs, provenance(p));
     if (!s.stop.empty()) both(std::format("# stop: {} (fed {} of {})\n", s.stop, s.fed, p.n_grains));
+    if (shapes && p.hopper_fill)
+        both(std::format("# hopper: gate removed at t = {:.3f} (largest grain speed {:.3g}), {} shape(s)\n", s.t_release, s.release_max_speed, s.gate_removed));
     const double wall = std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count();
     both(std::format("# done: {} steps, t = {:.3f}, exited {}, trapped {}, wraps {} (forced {}), frames {}, "
                      "wall time {:.2f} s\n",
@@ -162,6 +177,11 @@ int main(int argc, char** argv) {
         const hg::Params p = hg::read_params(params_file);
         const hg::Obstacles obs = hg::read_obstacles(resolve_obstacle_path(p));
         for (const auto& w : obs.warnings) std::cerr << "warning: " << obs.source << ": " << w << '\n';
+        std::optional<hg::StaticShapes> shapes;
+        if (p.shapes_file) {
+            shapes = hg::read_static_shapes(resolve_shapes_path(p));
+            hg::check_against_obstacles(*shapes, obs);
+        }
 
         if (calibrate) {
             const std::vector<double> speeds = {0.001, 0.003, 0.01, 0.03, 0.1, 0.3, 1.0, 3.0, 10.0};
@@ -178,6 +198,9 @@ int main(int argc, char** argv) {
             return 0;
         }
         if (check) {
+            // The same construction as the run (world box of the shapes, gate / hopper_fill rule, bins_file and counting line, injection
+            // clearance), so that a configuration that --check accepts cannot fail at the start of the run. The run is discarded.
+            { const hg::DiluteRun probe(p, obs, shapes ? &*shapes : nullptr); }
             std::cout << std::format("# hyperGalton2D {} (git {}), Box2D {}\n", hg::program_version(),
                                      hg::git_hash(), hg::box2d_version())
                       << "# Effective parameters (" << params_file << ")\n"
@@ -185,9 +208,12 @@ int main(int argc, char** argv) {
                       << hg::dump_params(p) << "# Obstacle file (" << obs.source << ")\n"
                       << obstacle_summary(obs);
             std::cout << geometry_summary(hg::make_geometry(p, obs));
+            if (shapes)
+                std::cout << std::format("# Static shapes file ({})\n# shapes: {} ({} gate)\n# sha256_body: {}\n# bins: {}\n", shapes->source, shapes->shapes.size(),
+                                         shapes->n_gate(), shapes->sha256_body, shapes->n_bins());
             return 0;
         }
-        return run_simulation(p, obs);
+        return run_simulation(p, obs, shapes ? &*shapes : nullptr);
     } catch (const std::exception& e) {
         std::cerr << "hyperGalton2D: error: " << e.what() << '\n';
         return 1;

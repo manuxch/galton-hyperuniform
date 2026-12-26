@@ -1,4 +1,4 @@
-STAGE_DESC="T2: capture per trap against barrier depth and arrival energy; V traps against persistence bars (Sec. III.C, Fig. 4, Supplement S5)"
+STAGE_DESC="T2: capture per trap against trap depth and arrival energy; V traps against persistence bars (Fig. S8; SI S5, S11)"
 STAGE_SWEEPS=(t2_arrival)
 STAGE_ARRAYS=0
 STAGE_NEEDS="lx_series (arrangements, trap_shapes), t1 (arrangements); persistence2D"

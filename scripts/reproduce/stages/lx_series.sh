@@ -1,4 +1,4 @@
-STAGE_DESC="Lx series: 100 stealthy and 100 matched fluids at Lx/a = 20, 40, 80, 160; variance between arrangements and trap capture (Sec. III.B-C, Fig. 3)"
+STAGE_DESC="Lx series: 100 stealthy and 100 matched fluids at Lx/a = 20, 40, 80, 160; variance between arrangements and trap capture (Fig. 3; Fig. S6; SI S8, S11)"
 STAGE_SWEEPS=(lx_series)
 STAGE_ARRAYS=1
 STAGE_NEEDS="fluid_control (the potential)"

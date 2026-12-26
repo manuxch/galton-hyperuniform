@@ -1,4 +1,4 @@
-STAGE_DESC="HP level 3: the free space of the bare arrangement (throat widths, blockable throats; Sec. IV.C)"
+STAGE_DESC="HP level 3: the free space of the bare arrangement (throat widths, blockable throats); covariates read by dense_flow"
 STAGE_ARRAYS=0
 STAGE_NEEDS="local, hp2 (block of the T5 arrangements), b1, b1c, t3-t6 (arrangements and runs)"
 

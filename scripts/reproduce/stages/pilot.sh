@@ -1,4 +1,4 @@
-STAGE_DESC="pilot: 30 stealthy, perturbed-lattice and matched-fluid arrangements at rho_O = 0.2 and 0.1 (Tables I and II, with T1)"
+STAGE_DESC="pilot: 30 stealthy, perturbed-lattice and matched-fluid arrangements at rho_O = 0.2 and 0.1 (part of the nine types of T1; Fig. 2; SI S7)"
 STAGE_SWEEPS=(pilot)
 STAGE_ARRAYS=1
 STAGE_NEEDS="fluid_control (the potentials)"

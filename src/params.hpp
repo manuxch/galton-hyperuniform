@@ -79,6 +79,9 @@ struct OutputParams {
     /// Final state of every grain (one row per grain: species, injection time, exited or trapped, position and
     /// velocity at exit or at the end of the run); none if unset.
     std::optional<std::string> state_file;
+    /// Entry bin and bin at rest of every grain (one row per grain), from the bins declared by the static-shapes file;
+    /// none if unset. Needs shapes_file with bin_edges.
+    std::optional<std::string> bins_file;
 };
 
 /// All parameters of a run.
@@ -144,6 +147,16 @@ struct Params {
     /// Depths below the top of the obstacle band, in d, at which the lateral displacement of each
     /// trajectory is recorded. Strictly increasing.
     std::vector<double> sample_depths;
+
+    /// Extra static shapes (hopper, walls, dividers; format examples/static-shapes-format.md), optional. A relative path is
+    /// taken relative to the parameter file. They use the wall contact coefficients. Needs the obstacle file's boundary
+    /// walls_x. Unset: nothing is added and the run is the same as without this feature.
+    std::optional<std::string> shapes_file;
+    /// Dense mode, with shapes_file: the shapes tagged `gate` close the hopper while the n_grains grains are fed (rain from the
+    /// top at feed_rate, n_live = n_grains) and settle for hopper_settle_time after the last one; then the gate is removed and the
+    /// grains discharge. No grain is ever added after that (no re-injection).
+    bool hopper_fill = false;
+    double hopper_settle_time = 20.0;
 
     ContactPair obstacle;  ///< Grain against obstacle
     ContactPair wall;      ///< Grain against side wall (walls_x only); defaults to `obstacle`

@@ -1,4 +1,4 @@
-STAGE_DESC="T7: does the piling gap between the stealthy and the low-triplet fluid (tlo) exist? 48 new arrangements per class (Sec. IV.C-D, Table IV)"
+STAGE_DESC="T7: the difference left between the stealthy and the fluid with low n_b and phi_3 (tlo): 48 new arrangements per class (Fig. 8; SI S12)"
 STAGE_SWEEPS=(t7)
 STAGE_ARRAYS=1
 STAGE_NEEDS="fluid_control (the potential), pilot (the 30 stealthy references of the fluids), b1c and t6 (runs)"

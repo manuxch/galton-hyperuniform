@@ -29,7 +29,7 @@ been checked. With another processor or compiler a table agrees with the archive
 | Stealthy generator | `hyperuniform2D` 2.2.0 (submodule `external/hyperuniform2D`, tag `v2.2.0`); recorded as `generator_version: 2.2.0` in the arrangement headers |
 | Persistent homology | `persistence2D`: 0.4.2 in `t2` and `topology`, 1.1.0 in `ks` and `crossing_field` (submodule `external/persistence2D`, tag `v1.1.0`). Both versions give the same depths for the 125 626 traps of the Lx series |
 | Run seeds | `scripts/sweeps/*.toml`: `seed_base = 1` except in R1b (2), AC (501), EX (1001) and EX_TRI (2001); `seeds_per_array` as in each sweep file; the seed of a run is derived from them by `scripts/launch.py` and written in the run's header |
-| Arrangement identity | `data/manifests/arrays_sha256.tsv`: `sha256_body` of the 3723 arrangements; each run header records the `sha256_body` of its obstacle file |
+| Arrangement identity | `data/manifests/arrays_sha256.tsv`: `sha256_body` of the 3723 arrangements, whose files are in Zenodo (README, Obstacle arrays); each run header records the `sha256_body` of its obstacle file |
 | Per-run provenance in `data/` | not kept: the trajectory files and run logs are not distributed (`data/manifests/README.md` says why there is no table of expected run hashes) |
 | Run counts and compute | `data/compute/ledger.tsv` (1236.2 core-hours: 1092.44 of simulation and 143.73 of generation; 10 816 runs) |
 

@@ -131,6 +131,9 @@ GCC 16) they are bit-identical. On another processor, the minimisation of the st
 other digits, and so in another realisation of the same ensemble: this is reported, the chain goes on, and `compare` treats every table as `stat`
 (`BIT_IDENTICAL=1` makes it stop instead).
 
+To start from the same arrangements instead of generating them, unpack the archive deposited in Zenodo in `$HG_RUNS` (README, Obstacle
+arrays) and run the stage without its first step: `run_stage.sh STAGE sweep collect analyse compare`.
+
 | Stage | What it reproduces | needs | Tables |
 |---|---|---|---|
 | `fluid_control` | 8 stealthy patterns, the fitted potential (`FIT=1` refits it, 70 min on 12 threads; default: the shipped `.pot`), 12 matched fluids | none | `data/fluid_control` |

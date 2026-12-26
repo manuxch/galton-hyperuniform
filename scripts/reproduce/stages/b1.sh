@@ -15,6 +15,7 @@ stage_analyse() {
     for half in dev confirm all; do
         run "$PY" "$SCRIPTS/b1/flow.py" --dense "$dense" --dilute "$dilute" --half "$half" --output "$d/flow_$half.txt"
     done
+    run "$PY" "$SCRIPTS/b1/survey.py" --dense "$dense" --dilute "$dilute" --output "$d/survey.tsv"
     run "$PY" "$SCRIPTS/b1/tables.py" --dense "$dense" --output "$d/order.dat"
     run "$PY" "$SCRIPTS/b1/size_dependence.py" --dense "$dense" --output "$d/size_dependence.tsv"
     run "$PY" "$SCRIPTS/b1/trap_topology.py" --t1 "$ARR/t1/rho0.2" --array-stats "$HG_BIN/array_stats" --output "$d/trap_h0.txt"

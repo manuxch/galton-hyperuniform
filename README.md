@@ -6,8 +6,9 @@ Code to reproduce the simulations, the analysis and the figures of
 
 It contains the simulator `hyperGalton2D` (discs that fall under gravity through a two-dimensional channel of circular obstacles, with the contacts
 of Box2D 3.2), the generators of the obstacle arrays (stealthy hyperuniform, matched fluid, perturbed and triangular lattices, RSA), the
-definition of every simulation, the analysis and figure scripts, and the tables from which the figures are drawn. The trajectories are not
-distributed because of their size; they are regenerated with the scripts of this repository.
+definition of every simulation, the analysis and figure scripts, and the tables from which the figures are drawn. The obstacle arrays are
+deposited in Zenodo, <https://doi.org/10.5281/zenodo.DATOS>. The trajectories are not distributed because of their size; they are
+regenerated with the scripts of this repository.
 
 | To do this | Run | Time |
 |---|---|---|
@@ -109,8 +110,8 @@ Reduced units everywhere: grain diameter d = 1, gravity g = 1, grain mass m = 1.
   simulations, run with `scripts/launch.py` (locally or as SLURM job arrays) and bundled for a cluster with `scripts/bundle.py`.
 - `scripts/reproduce/`: the reproduction chain (`run_stage.sh`, `check_all.sh`, `compare_data.py`).
 - `data/<stage>/`: the tables that the analyses produced for the paper; the scripts write them again with the same names.
-- `data/figure1/`: the five arrangements of Fig. 1, their V traps and the paths of the sketch. The other obstacle files are not
-  stored: the generators write them again, and `data/manifests/arrays_sha256.tsv` has the hash of each one (3723 files).
+- `data/figure1/`: the five arrangements of Fig. 1, their V traps and the paths of the sketch. The 3723 obstacle files of the paper are not
+  in this repository but in Zenodo (see [Obstacle arrays](#obstacle-arrays)); `data/manifests/arrays_sha256.tsv` has the hash of each one.
 - `data/videos/final_state.npz`: the last frame of the runs of Online Resource 2, from which Fig. 6 is drawn.
 - `data/compute/ledger.tsv`: runs, grains and core-hours of every study.
 - `scripts/figures/figures.py [1 ... 8 S1 ... S9]` writes the figures to `figures/` (`--out DIR` or `HG_FIGURES` to change it).
@@ -123,6 +124,18 @@ Data of other authors are not distributed. The points of Figs. 2 to 5 of Bruno e
 Keppler et al., J. Eng. Mech. 152(4), 04026003 (2026), are needed only to repeat the two comparisons with experiments;
 `data/g1_bruno2003/README.md` and `data/keppler/README.md` say how to supply them. Without the first, Fig. S1 shows our results alone.
 
+## Obstacle arrays
+
+All the arrays of the paper are in the archive `obstacle-arrays-1.0.0.tar.xz` of <https://doi.org/10.5281/zenodo.DATOS> (490 MB unpacked,
+CC BY 4.0). With them a stage starts from exactly the same arrays on any processor, and the step that generates them can be skipped:
+
+    mkdir -p runs && tar -xJf obstacle-arrays-1.0.0.tar.xz -C runs arrays
+    python3 scripts/tables/array_manifest.py verify runs/arrays/t1 --stage t1 --complete
+    scripts/reproduce/run_stage.sh pilot sweep collect
+    scripts/reproduce/run_stage.sh t1 sweep collect analyse compare
+
+`REPRODUCING.md` says which stages each one needs (here, `t1` uses runs of `pilot`).
+
 ## Reproducing the paper
 
 `REPRODUCING.md` describes the three levels (figures from the tables, reduced check, complete reproduction), the cost of each stage and how
@@ -133,7 +146,8 @@ generation of arrays).
 
 ## Citation
 
-`CITATION.cff` has the reference of this software. If you use it, please cite the paper too.
+`CITATION.cff` has the reference of this software. If you use it, please cite the paper too. The obstacle arrays have their own reference,
+<https://doi.org/10.5281/zenodo.DATOS>.
 
 ## Licence
 

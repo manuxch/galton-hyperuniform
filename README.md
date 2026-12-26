@@ -7,7 +7,7 @@ Code to reproduce the simulations, the analysis and the figures of
 It contains the simulator `hyperGalton2D` (discs that fall under gravity through a two-dimensional channel of circular obstacles, with the contacts
 of Box2D 3.2), the generators of the obstacle arrays (stealthy hyperuniform, matched fluid, perturbed and triangular lattices, RSA), the
 definition of every simulation, the analysis and figure scripts, and the tables from which the figures are drawn. The obstacle arrays are
-deposited in Zenodo, <https://doi.org/10.5281/zenodo.DATOS>. The trajectories are not distributed because of their size; they are
+deposited in Zenodo, <https://doi.org/10.5281/zenodo.25671139>. The trajectories are not distributed because of their size; they are
 regenerated with the scripts of this repository.
 
 | To do this | Run | Time |
@@ -126,7 +126,7 @@ Keppler et al., J. Eng. Mech. 152(4), 04026003 (2026), are needed only to repeat
 
 ## Obstacle arrays
 
-All the arrays of the paper are in the archive `obstacle-arrays-1.0.0.tar.xz` of <https://doi.org/10.5281/zenodo.DATOS> (490 MB unpacked,
+All the arrays of the paper are in the archive `obstacle-arrays-1.0.0.tar.xz` of <https://doi.org/10.5281/zenodo.25671139> (490 MB unpacked,
 CC BY 4.0). With them a stage starts from exactly the same arrays on any processor, and the step that generates them can be skipped:
 
     mkdir -p runs && tar -xJf obstacle-arrays-1.0.0.tar.xz -C runs arrays
@@ -147,7 +147,7 @@ generation of arrays).
 ## Citation
 
 `CITATION.cff` has the reference of this software. If you use it, please cite the paper too. The obstacle arrays have their own reference,
-<https://doi.org/10.5281/zenodo.DATOS>.
+<https://doi.org/10.5281/zenodo.25671139>.
 
 ## Licence
 
